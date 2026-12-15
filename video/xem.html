@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video – Đà Nẵng Du Ký</title>
+<style>
+html,body{margin:0;height:100%;background:#0e1a24}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#0e1a24}
+</style></head>
+<body>
+<video id="v" controls playsinline preload="metadata"></video>
+<script>
+/* Trình phát video bài học: xem.html?v=<tên tệp không đuôi> (tệp nằm cùng thư mục) */
+(function () {
+  var ten = (new URLSearchParams(location.search).get('v') || '').replace(/[^a-z0-9-]/gi, '');
+  var v = document.getElementById('v'); if (ten) v.src = ten + '.mp4';
+})();
+</script>
+</body></html>
