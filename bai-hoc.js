@@ -20,7 +20,7 @@ var ITEMS = [];
     '<div class="tabs3" id="tabs3"><button type="button" data-v="bg" class="on">📺 Bài giảng</button><button type="button" data-v="kh">📝 Kế hoạch bài dạy</button><button type="button" data-v="tl">📚 Tài liệu</button></div>' +
     '<div class="lay" id="lay"><aside class="side card" id="side"></aside><section class="main card" id="main">' +
     '<div class="mhead"><a class="ve-fs" href="chu-de.html">‹ Về ba ngọn núi</a><button type="button" class="toc" id="tocBtn" title="Ẩn / hiện mục lục" aria-label="Ẩn hoặc hiện mục lục">☰</button><span class="code" id="mCode"></span><h1 id="mTitle"></h1><span class="kind" id="mKind"></span>' +
-    '<div class="sp"><button type="button" id="prevBtn">‹ <span>Trước</span></button><button type="button" id="nextBtn"><span>Tiếp</span> ›</button><button type="button" id="moRieng" class="chi-gv" title="Mở riêng học liệu trong thẻ mới">↗ <span>Mở riêng</span></button><button type="button" id="fsBtn">⛶ <span>Toàn màn hình</span></button></div></div>' +
+    '<div class="sp"><button type="button" id="prevBtn">‹ <span>Trước</span></button><button type="button" id="nextBtn"><span>Tiếp</span> ›</button><button type="button" id="fsBtn">⛶ <span>Toàn màn hình</span></button></div></div>' +
     '<div class="hdbar" id="hdbar" hidden></div><div class="frame" id="frame"><div class="wait">Đang mở…</div></div><div class="hdp" id="hdp" hidden></div></section></div>');
   /* đưa thanh tab lên ngay dưới đầu trang */
   var top = document.querySelector('.top'); if (top) top.after(document.getElementById('tabs3'), document.getElementById('lay'));
@@ -75,7 +75,6 @@ var ITEMS = [];
   }
   function hdVe(m) {
     var d = HDN[m.id]; hdp.hidden = true;
-    document.getElementById('moRieng').onclick = function () { window.open(m.src, '_blank'); };
     if (!d || VIEW !== 'bg') { hdbar.hidden = true; return; }
     hdbar.hidden = false;
     hdbar.className = 'hdbar' + (anBar ? ' gon' : '');
@@ -189,7 +188,6 @@ var ITEMS = [];
     VIEW = v; document.querySelectorAll('#tabs3 button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
     var nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
     hdbar.hidden = hdp.hidden = true;
-    document.getElementById('moRieng').style.visibility = v === 'bg' ? '' : 'hidden';
     if (v === 'tl') {
       var T = B.TL || [];
       side.innerHTML = '<div class="sh"><span>📚</span><div>Tài liệu<small>' + esc(B.ten) + '</small></div></div><div class="ds" style="display:block">' + (T.length ? T.map(function (d, i) { return '<button type="button" data-tl="' + i + '"><span>📘 ' + esc(d[1]) + '</span></button>'; }).join('') : '') + '</div>';
