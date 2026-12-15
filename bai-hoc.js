@@ -1,0 +1,240 @@
+/* Khung bài học dùng chung cho chu-de-1/2/3.html.
+   Trang chủ đề khai báo trước: window.BH = { so, ten, key, MUC, TL, khbd }
+   - MUC: dãy { g: 'Tên nhóm', gv: 1? } rồi các mục { id, code, t, kind, src, gvOnly?, gv? }
+   - TL: dãy [tên tệp, tên hiển thị, số trang] trong thư mục tai-lieu/ (để trống: chờ cập nhật)
+   - khbd(): trả về HTML kế hoạch bài dạy (không có: chờ soạn) */
+var ITEMS = [];
+(function () {
+  var B = window.BH, esc = DNK.esc;
+  var NHOM = [], g = null;
+  B.MUC.forEach(function (m) {
+    if (m.g) { g = { t: m.g, gv: !!m.gv, ds: [] }; NHOM.push(g); return; }
+    m.nhom = g; g.ds.push(m); ITEMS.push(m);
+  });
+  window.ITEMS = ITEMS;
+  DNK.header('chu-de.html');
+  document.title = 'Chủ đề ' + B.so + ' · Đà Nẵng Du Ký';
+
+  var H = document.body;
+  H.insertAdjacentHTML('afterbegin',
+    '<div class="tabs3" id="tabs3"><button type="button" data-v="bg" class="on">📺 Bài giảng</button><button type="button" data-v="kh">📝 Kế hoạch bài dạy</button><button type="button" data-v="tl">📚 Tài liệu</button></div>' +
+    '<div class="lay" id="lay"><aside class="side card" id="side"></aside><section class="main card" id="main">' +
+    '<div class="mhead"><a class="ve-fs" href="chu-de.html">‹ Về ba ngọn núi</a><button type="button" class="toc" id="tocBtn" title="Ẩn / hiện mục lục" aria-label="Ẩn hoặc hiện mục lục">☰</button><span class="code" id="mCode"></span><h1 id="mTitle"></h1><span class="kind" id="mKind"></span>' +
+    '<div class="sp"><button type="button" id="prevBtn">‹ <span>Trước</span></button><button type="button" id="nextBtn"><span>Tiếp</span> ›</button><button type="button" id="moRieng" class="chi-gv" title="Mở riêng học liệu trong thẻ mới">↗ <span>Mở riêng</span></button><button type="button" id="fsBtn">⛶ <span>Toàn màn hình</span></button></div></div>' +
+    '<div class="hdbar" id="hdbar" hidden></div><div class="frame" id="frame"><div class="wait">Đang mở…</div></div><div class="hdp" id="hdp" hidden></div></section></div>');
+  /* đưa thanh tab lên ngay dưới đầu trang */
+  var top = document.querySelector('.top'); if (top) top.after(document.getElementById('tabs3'), document.getElementById('lay'));
+
+  var side = document.getElementById('side'), frame = document.getElementById('frame'), LAY = document.getElementById('lay'), MAIN = document.getElementById('main');
+  var VIEW = 'bg', TLI = 0, cur = null, seen = DNK.get(B.key + '-seen', {});
+  function gv() { return DNK.role() === 'gv'; }
+  function veMenu() {
+    side.innerHTML = '<div class="sh"><span>📖</span><div>Nội dung chủ đề<small>' + esc(B.ten) + '</small></div></div>' + NHOM.map(function (n, k) {
+      return '<div class="acc' + (n.gv ? ' gvi' : '') + '" data-n="' + k + '"><button type="button" class="gh" aria-expanded="false">' + esc(n.t) + '<span class="chev">›</span></button><div class="ds">' +
+        n.ds.map(function (m) { return '<button type="button" data-id="' + m.id + '"' + (m.gvOnly ? ' class="gvo"' : '') + '><span class="ma">' + (m.code || '•') + '</span><span>' + esc(m.t) + '</span><span class="k"></span></button>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+  function moNhom(k) {
+    side.querySelectorAll('.acc').forEach(function (a) { var on = +a.dataset.n === k; a.classList.toggle('mo', on); a.querySelector('.gh').setAttribute('aria-expanded', on ? 'true' : 'false'); });
+  }
+  function list() { return ITEMS.filter(function (m) { return !m.gvOnly || gv(); }); }
+  function roleUI() { if (!gv() && cur && cur.gvOnly) open(list()[0].id); }
+  window.addEventListener('dnk-role', roleUI);
+  side.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-id]'); if (b) { open(b.dataset.id); if (DT) LAY.classList.add('thu'); return; }
+    var h = e.target.closest('.gh'); if (!h) return;
+    var a = h.parentNode, k = +a.dataset.n;
+    if (a.classList.contains('mo')) { a.classList.remove('mo'); h.setAttribute('aria-expanded', 'false'); return; }
+    moNhom(k);
+    if (!cur || cur.nhom !== NHOM[k]) open(NHOM[k].ds[0].id);
+  });
+  function open(id) {
+    var L = list(), m = L.find(function (x) { return x.id === id; }) || L.find(function (x) { return id && id.indexOf(x.id + '-') === 0; }) || L[0]; cur = m;
+    moNhom(NHOM.indexOf(m.nhom));
+    side.querySelectorAll('.acc').forEach(function (a) { a.classList.toggle('co', +a.dataset.n === NHOM.indexOf(m.nhom)); });
+    side.querySelectorAll('button[data-id]').forEach(function (b) { b.classList.toggle('on', b.dataset.id === m.id); b.classList.toggle('seen', !!seen[b.dataset.id]); });
+    var bt = side.querySelector('button[data-id="' + m.id + '"]'); if (bt) bt.scrollIntoView({ block: 'nearest' });
+    document.getElementById('mCode').textContent = m.code || ''; document.getElementById('mTitle').textContent = m.t; document.getElementById('mKind').textContent = m.kind || '';
+    if (VIEW === 'kh') { veKH(); }
+    else { frame.innerHTML = '<div class="wait">Đang mở…</div><iframe title="' + esc(m.t) + '" allow="fullscreen; autoplay" allowfullscreen></iframe>'; frame.querySelector('iframe').src = m.src; }
+    hdVe(m);
+    seen[m.id] = 1; DNK.set(B.key + '-seen', seen);
+    try { history.replaceState(null, '', '#' + m.id); } catch (e) {}
+    var i = L.indexOf(m), nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
+    nb.hidden = i >= L.length - 1; nb.onclick = function () { open(L[i + 1].id); };
+    pv.hidden = i <= 0; pv.onclick = function () { open(L[i - 1].id); };
+  }
+  /* ---- Hoạt động học tập ngắn: trước – trong – sau khi khám phá ---- */
+  var HDN = window.HDNG || {}, hdbar = document.getElementById('hdbar'), hdp = document.getElementById('hdp'), XONG = DNK.get(B.key + '-nv', {}), anBar = false;
+  try { anBar = sessionStorage.getItem('dnk-hdbar') === '0'; } catch (e) {}
+  function lienKet(d) {
+    var a = [];
+    if (d.tv) a.push('<a href="thu-vien.html#cd' + B.so + '/' + d.tv + '">📚 Xem thêm ảnh ở Thư viện</a>');
+    if (d.tn) a.push('<a href="trai-nghiem.html#tc-' + d.tn + '">🎮 Chơi ở Góc trải nghiệm</a>');
+    return a.length ? '<div class="lk">' + a.join('') + '</div>' : '';
+  }
+  function hdVe(m) {
+    var d = HDN[m.id]; hdp.hidden = true;
+    document.getElementById('moRieng').onclick = function () { window.open(m.src, '_blank'); };
+    if (!d || VIEW !== 'bg') { hdbar.hidden = true; return; }
+    hdbar.hidden = false;
+    hdbar.className = 'hdbar' + (anBar ? ' gon' : '');
+    hdbar.innerHTML = '<span class="rg">🐉</span><span class="tt"><b>Trước khi khám phá:</b> ' + esc(d.r) + '</span>' +
+      '<button type="button" class="nvb' + (XONG[m.id] ? ' xong' : '') + '" id="nvBtn">' + (XONG[m.id] ? '✓ Câu hỏi nhanh' : '✏️ Câu hỏi nhanh') + '</button>' +
+      '<button type="button" class="chi-gv" id="dapAn">👁 Đáp án</button><button type="button" class="an" id="anBar" title="Thu gọn">' + (anBar ? '▾' : '✕') + '</button>';
+    hdbar.querySelector('#nvBtn').onclick = function () { hdMo(m, false); };
+    hdbar.querySelector('#dapAn').onclick = function () { hdMo(m, true); };
+    hdbar.querySelector('#anBar').onclick = function () { anBar = !anBar; try { sessionStorage.setItem('dnk-hdbar', anBar ? '0' : '1'); } catch (e) {} hdVe(m); };
+  }
+  function hdMo(m, dapAn) {
+    var d = HDN[m.id]; if (!d) return;
+    if (!hdp.hidden && hdp.dataset.id === m.id && hdp.dataset.da === (dapAn ? '1' : '0')) { hdp.hidden = true; return; }
+    hdp.dataset.id = m.id; hdp.dataset.da = dapAn ? '1' : '0'; hdp.hidden = false;
+    hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕</button><div class="k">' + (dapAn ? 'Đáp án và ghi nhớ' : 'Sau khi khám phá · Câu hỏi nhanh') + '</div><p class="q">' + esc(d.q) + '</p><div class="op">' +
+      d.o.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + String.fromCharCode(65 + i) + '. ' + esc(o) + '</button>'; }).join('') + '</div><div class="kq"></div>';
+    hdp.querySelector('.x').onclick = function () { hdp.hidden = true; };
+    var kq = hdp.querySelector('.kq');
+    function hien(dung) {
+      hdp.querySelectorAll('[data-o]').forEach(function (b) { b.disabled = true; if (+b.dataset.o === d.a) b.classList.add('dung'); });
+      kq.innerHTML = (dung === null ? '' : '<p class="' + (dung ? 'ok' : 'no') + '">' + (dung ? 'Đúng rồi!' : 'Chưa đúng. Đáp án đúng được tô xanh.') + '</p>') + '<div class="nho"><b>Ghi nhớ:</b> ' + esc(d.nho) + '</div>' + lienKet(d) +
+        (dung === false ? '<button type="button" class="lai">↺ Làm lại</button>' : '');
+      var l = kq.querySelector('.lai'); if (l) l.onclick = function () { hdp.dataset.id = ''; hdMo(m, false); };
+    }
+    if (dapAn) { hien(null); return; }
+    hdp.querySelectorAll('[data-o]').forEach(function (b) {
+      b.onclick = function () {
+        var dung = +b.dataset.o === d.a; if (!dung) b.classList.add('sai');
+        if (dung) { XONG[m.id] = 1; DNK.set(B.key + '-nv', XONG); var nb = document.getElementById('nvBtn'); if (nb) { nb.classList.add('xong'); nb.textContent = '✓ Câu hỏi nhanh'; } }
+        hien(dung);
+      };
+    });
+  }
+  /* ---- Kế hoạch bài dạy: giáo án của tôi (tự soạn, tự lưu) + giáo án mẫu (tham khảo) ---- */
+  var KHMAU = false, KEY_GA = B.key + '-giao-an';
+  function khungTrong() {
+    function o(ph) { return '<p data-ph="' + ph + '"></p>'; }
+    function r(t) { return '<tr><td><p data-ph="' + t + '"></p></td><td><p></p></td></tr>'; }
+    return '<h2>Kế hoạch bài dạy</h2><p>' + esc(B.ten) + '</p>' +
+      '<h3>I. Yêu cầu cần đạt</h3>' + o('Nhập yêu cầu cần đạt…') +
+      '<h3>II. Đồ dùng dạy học</h3>' + o('Nhập đồ dùng của giáo viên và học sinh…') +
+      '<h3>III. Các hoạt động dạy học chủ yếu</h3><table><tr><th style="width:55%">Hoạt động của giáo viên</th><th>Hoạt động của học sinh</th></tr>' +
+      r('1. Khởi động…') + r('2. Khám phá…') + r('3. Luyện tập…') + r('4. Vận dụng…') + '</table>' +
+      '<h3>IV. Điều chỉnh sau bài dạy</h3>' + o('……');
+  }
+  function mauHTML() { return B.khbd ? B.khbd() : '<div class="kh"><h2>Kế hoạch bài dạy</h2><p class="tam">Chưa có giáo án mẫu cho chủ đề này.</p></div>'; }
+  function vanBanWord(noiDung, ten) {
+    return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + esc(ten) + '</title>' +
+      '<style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.4}h2{font-size:16pt;text-align:center;margin:0 0 4pt}h3{font-size:13pt;margin:12pt 0 4pt}h4{font-size:13pt;margin:8pt 0 2pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:4pt 6pt;vertical-align:top}th{background:#eeeeee}td.hd,td.hd2,td.sub{font-weight:bold;background:#f5f5f5}.ans{color:#1d6b3a}.print,.chi-in{display:none}</style></head><body>' + noiDung + '</body></html>';
+  }
+  function sachHTML(el) { var c = el.cloneNode(true); c.querySelectorAll('.print, button').forEach(function (x) { x.remove(); }); c.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); }); c.querySelectorAll('[data-ph]').forEach(function (x) { x.removeAttribute('data-ph'); });
+    c.querySelectorAll('table').forEach(function (t) { t.setAttribute('border', '1'); t.setAttribute('cellspacing', '0'); t.setAttribute('cellpadding', '6'); t.setAttribute('width', '100%'); t.style.cssText = 'border-collapse:collapse;width:100%'; });
+    c.querySelectorAll('th, td').forEach(function (x) { x.style.border = '1px solid #000'; x.style.verticalAlign = 'top'; });
+    return c.innerHTML; }
+  function taiWord(el, tenTep) {
+    var html = vanBanWord(sachHTML(el), tenTep), bl = new Blob(['﻿', html], { type: 'application/msword' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(bl); a.download = tenTep + '.doc'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function inRa(el) {
+    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+    f.contentDocument.open(); f.contentDocument.write(vanBanWord(sachHTML(el), 'Kế hoạch bài dạy')); f.contentDocument.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(function () { f.remove(); }, 2000); }, 300);
+  }
+  function veKH() {
+    if (!frame.querySelector('.khw')) {
+      frame.innerHTML = '<div class="khw"><div class="khbar"><b>Giáo án của tôi</b><span class="luu" id="gaLuu"></span><span class="sp"></span>' +
+        '<button type="button" id="gaMau">👁 Giáo án mẫu</button><button type="button" id="gaDung" hidden>Dùng mẫu làm khung</button>' +
+        '<button type="button" id="gaWord">⬇ Tải về Word</button><button type="button" id="gaIn">🖨 In</button></div>' +
+        '<div class="khc"><div class="toi"><div class="fmt"><button type="button" data-c="bold" title="Chữ đậm"><b>B</b></button><button type="button" data-c="italic" title="Chữ nghiêng"><i>I</i></button><button type="button" data-c="insertUnorderedList">• Gạch đầu dòng</button><button type="button" data-c="dong">+ Thêm dòng bảng</button></div>' +
+        '<div class="ed" id="gaEd" contenteditable="true" spellcheck="false"></div></div>' +
+        '<div class="mau" id="gaMauV" hidden><div class="mhd">Giáo án mẫu · chỉ để tham khảo</div>' + mauHTML() + '</div></div></div>';
+      var ed = document.getElementById('gaEd'), luu = document.getElementById('gaLuu'), t = 0;
+      ed.innerHTML = DNK.get(KEY_GA, '') || khungTrong();
+      ed.addEventListener('input', function () { DNK.set(KEY_GA, ed.innerHTML); luu.textContent = 'Đang lưu…'; clearTimeout(t); t = setTimeout(function () { luu.textContent = '✓ Đã tự lưu'; }, 500); });
+      frame.querySelectorAll('.fmt button').forEach(function (b) {
+        b.onmousedown = function (e) { e.preventDefault(); };
+        b.onclick = function () {
+          if (b.dataset.c !== 'dong') { document.execCommand(b.dataset.c); ed.dispatchEvent(new Event('input')); return; }
+          var sel = getSelection(), n = sel.rangeCount ? sel.getRangeAt(0).startContainer : null, tb = n && (n.nodeType === 1 ? n : n.parentNode).closest && (n.nodeType === 1 ? n : n.parentNode).closest('table');
+          if (!tb || !ed.contains(tb)) { var all = ed.querySelectorAll('table'); tb = all[all.length - 1]; }
+          if (!tb) return; var tr = document.createElement('tr'); tr.innerHTML = '<td><p><br></p></td><td><p><br></p></td>';
+          var dong = n && (n.nodeType === 1 ? n : n.parentNode).closest && (n.nodeType === 1 ? n : n.parentNode).closest('tr');
+          if (dong && tb.contains(dong)) dong.after(tr); else (tb.tBodies[0] || tb).appendChild(tr);
+          ed.dispatchEvent(new Event('input'));
+        };
+      });
+      var mv = document.getElementById('gaMauV'), bm = document.getElementById('gaMau'), bd = document.getElementById('gaDung');
+      function hienMau(on) { KHMAU = on; mv.hidden = !on; bd.hidden = !on; frame.querySelector('.khc').classList.toggle('hai', on); bm.textContent = on ? '👁 Ẩn giáo án mẫu' : '👁 Giáo án mẫu'; bm.classList.toggle('on', on); if (on) toMau(); }
+      bm.onclick = function () { hienMau(!KHMAU); };
+      bd.onclick = function () {
+        if (DNK.get(KEY_GA, '') && !bd.dataset.arm) { bd.dataset.arm = 1; bd.textContent = 'Bấm lần nữa để thay giáo án đang soạn'; setTimeout(function () { delete bd.dataset.arm; bd.textContent = 'Dùng mẫu làm khung'; }, 4000); return; }
+        delete bd.dataset.arm; bd.textContent = 'Dùng mẫu làm khung';
+        ed.innerHTML = sachHTML(mv.querySelector('.kh')); ed.querySelectorAll('.tam, .meta').forEach(function (x) { if (x.classList.contains('tam')) x.remove(); });
+        ed.dispatchEvent(new Event('input')); ed.scrollTop = 0;
+      };
+      document.getElementById('gaWord').onclick = function () { taiWord(ed, 'Giao-an-Chu-de-' + B.so); };
+      document.getElementById('gaIn').onclick = function () { inRa(ed); };
+      var tm = document.createElement('button'); tm.type = 'button'; tm.className = 'taimau'; tm.textContent = '⬇ Tải giáo án mẫu (Word)'; tm.onclick = function () { taiWord(mv.querySelector('.kh'), 'Giao-an-mau-Chu-de-' + B.so); };
+      mv.querySelector('.mhd').appendChild(tm);
+      hienMau(false);
+    } else if (KHMAU) toMau();
+  }
+  function toMau() {
+    var mv = document.getElementById('gaMauV'), kh = mv && mv.querySelector('.kh'), id = cur && cur.id; if (!kh || !id) return;
+    kh.querySelectorAll('tr.hl').forEach(function (r) { r.classList.remove('hl'); });
+    kh.querySelectorAll('tr.m-' + id).forEach(function (r) { r.classList.add('hl'); });
+    var a = kh.querySelector('#kh-' + id); if (a) mv.scrollTo({ top: a.getBoundingClientRect().top - mv.getBoundingClientRect().top + mv.scrollTop - 40, behavior: 'smooth' });
+  }
+  function setView(v) {
+    VIEW = v; document.querySelectorAll('#tabs3 button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+    var nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
+    hdbar.hidden = hdp.hidden = true;
+    document.getElementById('moRieng').style.visibility = v === 'bg' ? '' : 'hidden';
+    if (v === 'tl') {
+      var T = B.TL || [];
+      side.innerHTML = '<div class="sh"><span>📚</span><div>Tài liệu<small>' + esc(B.ten) + '</small></div></div><div class="ds" style="display:block">' + (T.length ? T.map(function (d, i) { return '<button type="button" data-tl="' + i + '"><span>📘 ' + esc(d[1]) + '</span></button>'; }).join('') : '') + '</div>';
+      side.querySelectorAll('[data-tl]').forEach(function (b) { b.onclick = function () { openTL(+b.dataset.tl); }; });
+      nb.hidden = pv.hidden = true;
+      if (T.length) openTL(TLI < T.length ? TLI : 0);
+      else { document.getElementById('mCode').textContent = ''; document.getElementById('mTitle').textContent = 'Tài liệu'; document.getElementById('mKind').textContent = ''; frame.innerHTML = '<div class="cho"><div><b>Đang chờ cập nhật tài liệu</b>Tài liệu giáo dục địa phương cho chủ đề này sẽ được bổ sung sau.</div></div>'; }
+      return;
+    }
+    veMenu(); open(cur ? cur.id : '');
+  }
+  function openTL(i) {
+    TLI = i; var d = B.TL[i];
+    side.querySelectorAll('[data-tl]').forEach(function (b) { b.classList.toggle('on', +b.dataset.tl === i); });
+    document.getElementById('mCode').textContent = ''; document.getElementById('mTitle').textContent = d[1]; document.getElementById('mKind').textContent = d[2] + ' trang';
+    var h = '<div class="tl"><a class="btn tl-dl" download href="tai-lieu/' + d[0] + '.pdf">⬇ Tải file PDF</a>';
+    for (var p = 1; p <= d[2]; p++) h += '<img loading="lazy" id="tlp-' + p + '" src="tai-lieu/' + d[0] + '/' + (p < 10 ? '0' : '') + p + '.webp" alt="Trang ' + p + '">';
+    frame.innerHTML = h + '</div>';
+    if (d[3] > 1) { document.getElementById('mKind').textContent = 'Nội dung chủ đề từ trang ' + d[3] + ' / ' + d[2]; var tl = frame.querySelector('.tl'), im = document.getElementById('tlp-' + d[3]); for (var q = 1; q <= d[3]; q++) document.getElementById('tlp-' + q).loading = 'eager'; setTimeout(function () { tl.scrollTop = im.offsetTop - 50; }, 400); }
+  }
+  document.querySelectorAll('#tabs3 button').forEach(function (b) { b.onclick = function () { setView(b.dataset.v); }; });
+  /* toàn màn hình cho học liệu đang mở */
+  var fsB = document.getElementById('fsBtn');
+  function dangFS() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  fsB.onclick = function () { try { if (dangFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (MAIN.requestFullscreen || MAIN.webkitRequestFullscreen).call(MAIN); } catch (e) {} };
+  function fsUI() { var on = dangFS(); fsB.innerHTML = on ? '✕ <span>Thóat toàn màn hình</span>' : '⛶ <span>Toàn màn hình</span>'; fsB.classList.toggle('fs-on', on); }
+  document.addEventListener('fullscreenchange', fsUI); document.addEventListener('webkitfullscreenchange', fsUI);
+  function tocSet(t) { LAY.classList.toggle('thu', t); if (!DT) DNK.set('cd-thu', t ? 1 : 0); }
+  document.getElementById('tocBtn').onclick = function () { tocSet(!LAY.classList.contains('thu')); };
+  var DT = window.matchMedia && matchMedia('(max-width: 760px)').matches;
+  if (DT) LAY.classList.add('thu'); else tocSet(!!DNK.get('cd-thu', 0));
+  function buoc(d) { if (VIEW !== 'bg') return; var b = document.getElementById(d > 0 ? 'nextBtn' : 'prevBtn'); if (!b.hidden) b.click(); }
+  document.addEventListener('keydown', function (e) {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); buoc(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); buoc(-1); }
+  });
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d) return;
+    if (d.dnk === 'next') buoc(1);
+    if (d.dnk === 'prev') buoc(-1);
+    if (d.dnk === 'go' && d.id) open(d.id);
+    if (d.type === 'museum-practice' && gv()) open('luyen-tap');
+    if (d.sb === 'full') fsB.click();
+    if (d.sb === 'close' || d === 'dd-close') { if (dangFS()) fsB.click(); else location.href = 'chu-de.html'; }
+  });
+  veMenu(); open((location.hash || '').slice(1));
+})();

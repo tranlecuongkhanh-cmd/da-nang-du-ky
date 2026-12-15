@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập Chủ đề 3 · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { flex: 1; width: min(920px, 100%); margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 24px; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.head h1 { font-size: 1.45rem; flex: 1; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #e3dccb; }
+.dots i.on { background: var(--sun); box-shadow: 0 0 0 3px rgba(255,197,41,.35); }
+.dots i.ok { background: var(--leaf); }
+.dots i.sai { background: var(--coral); }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: clamp(16px, 3vw, 26px); display: flex; flex-direction: column; gap: 14px; }
+.kieu { align-self: flex-start; font: 700 .82rem var(--font-b); color: var(--teal); background: rgba(31,94,115,.09); padding: 4px 12px; border-radius: 999px; }
+.de { font: 700 1.22rem/1.45 var(--font-d); color: var(--ink); margin: 0; }
+.goi-y { color: var(--muted); font-size: .95rem; margin: -6px 0 0; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opt { text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; font-size: 1.02rem; }
+.opt.chon { border-color: var(--teal-2); background: rgba(46,125,148,.08); }
+.opt.ok { border-color: var(--leaf); background: rgba(63,155,91,.12); }
+.opt.sai { border-color: var(--coral); background: rgba(232,106,74,.1); }
+.tf { display: flex; flex-direction: column; gap: 8px; }
+.tf-row { display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px 8px 14px; }
+.tf-row span { flex: 1; font-size: 1.02rem; }
+.tf-row.ok { border-color: var(--leaf); } .tf-row.sai { border-color: var(--coral); }
+.ds { width: 46px; height: 40px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: 800 1.05rem var(--font-d); }
+.ds.chon { background: var(--teal); color: #fff; border-color: var(--teal); }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #FBF4E4; border-radius: 14px; min-height: 54px; }
+.tu { border: 2px solid var(--sun-d); background: #FFF6D6; border-radius: 12px; padding: 8px 12px; font-size: 1rem; font-weight: 600; }
+.tu.dung { visibility: hidden; }
+.slot { display: inline-flex; align-items: center; justify-content: center; min-width: 120px; min-height: 40px; padding: 4px 10px; border: 2px dashed var(--teal-2); border-radius: 10px; background: #fff; font-weight: 600; vertical-align: middle; cursor: pointer; }
+.slot.co { border-style: solid; background: rgba(46,125,148,.08); }
+.slot.ok { border-color: var(--leaf); background: rgba(63,155,91,.12); }
+.slot.sai { border-color: var(--coral); background: rgba(232,106,74,.1); }
+.slot.cho { box-shadow: 0 0 0 3px rgba(255,197,41,.6); }
+.doan { font-size: 1.1rem; line-height: 2.4; }
+.hang { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.hang:last-child { border-bottom: 0; }
+.hang .ten { min-width: 200px; flex: 1; font-size: 1.02rem; }
+.hang .slot { flex: 1.6; min-width: 220px; justify-content: flex-start; text-align: left; }
+.so { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 800 1rem var(--font-d); flex-shrink: 0; }
+.nghe { display: flex; flex-direction: column; gap: 10px; }
+.nghe .hang .loa { border: 0; background: var(--sun); color: #3a2a00; border-radius: 12px; padding: 9px 14px; font-weight: 700; }
+.nghe .hang .slot { flex: 0 1 220px; min-width: 160px; justify-content: center; }
+.the { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(640px, 100%); margin: 0 auto; }
+.th { aspect-ratio: 1/1; perspective: 800px; border: 0; padding: 0; background: none; }
+.th .in { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.th.lat .in, .th.xong .in { transform: rotateY(180deg); }
+.th .mat { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.th .sau { background: linear-gradient(135deg, var(--teal), var(--teal-2)); color: #fff; font: 800 2rem var(--font-d); }
+.th .truoc { transform: rotateY(180deg); background: #fff; border: 3px solid var(--line); padding: 8px; text-align: center; font: 700 1.05rem/1.3 var(--font-d); color: var(--teal); }
+.th .truoc img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+.th.xong .truoc { border-color: var(--leaf); }
+.lat-tt { color: var(--muted); font-size: .95rem; }
+.song { width: 100%; height: auto; display: block; background: #EAF4F1; border-radius: 14px; }
+textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border-radius: 14px; padding: 12px; font: 1.02rem/1.5 var(--font-b); resize: vertical; }
+.minh { display: block; width: 100%; max-height: 240px; object-fit: cover; border-radius: 14px; cursor: zoom-in; }
+.nho { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; flex-shrink: 0; cursor: zoom-in; }
+.opt.co-anh { display: flex; flex-direction: column; gap: 8px; padding: 8px; text-align: center; }
+.opt.co-anh img { width: 100%; height: 120px; object-fit: contain; background: #F7F1E3; border-radius: 10px; }
+.tu img, .slot img { display: block; width: 72px; height: 50px; object-fit: cover; border-radius: 7px; margin: 0 auto 4px; pointer-events: none; }
+.slot img { width: 44px; height: 32px; margin: 0 8px 0 0; display: inline-block; vertical-align: middle; }
+.sb { width: 100%; height: 360px; border: 0; border-radius: 14px; background: #F3EBD9; display: block; }
+#phong { position: fixed; inset: 0; background: rgba(10,20,25,.82); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 20px; }
+#phong.hien { display: flex; } #phong img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+.kq { border-radius: 14px; padding: 12px 14px; font-size: 1rem; line-height: 1.5; display: none; }
+.kq.hien { display: block; }
+.kq.ok { background: rgba(63,155,91,.12); color: #22603a; }
+.kq.sai { background: rgba(232,106,74,.1); color: #8a3a26; }
+.kq.tt { background: rgba(31,94,115,.08); color: var(--teal); }
+.nut { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 999px; padding: 11px 22px; font: 700 1.02rem var(--font-b); background: var(--teal); color: #fff; }
+.btn.phu { background: #fff; color: var(--teal); border: 2px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.ket { text-align: center; align-items: center; }
+.ket .diem { font: 800 3.4rem/1 var(--font-d); color: var(--teal); }
+@media (max-width: 620px) {
+  .the { gap: 6px; }
+  .th .truoc { font-size: .72rem; padding: 4px; border-width: 2px; }
+  .th .sau { font-size: 1.4rem; }
+  .hang .ten, .hang .slot { min-width: 0; flex-basis: 100%; }
+  .hang .so + .slot, .nghe .hang .slot { flex: 1 1 0; flex-basis: 0; min-width: 0; }
+  .head h1 { font-size: 1.2rem; }
+  .sb { height: 250px; }
+  .opt.co-anh img { height: 90px; }
+  .nho { width: 52px; height: 40px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><h1>Luyện tập Chủ đề 3</h1><div class="dots" id="dots"></div></div>
+  <div class="card" id="card"></div>
+</div>
+<div id="phong"><img alt=""></div>
+<script>
+/* Luyện tập Chủ đề 3 – 10 câu, mỗi câu một hình thức. Câu 10 là câu tự luận, không chấm điểm. */
+var CAU = [
+  { k: 'mot', kieu: 'Trắc nghiệm', anh: 'anh-cd1/song-thu-bon.webp', de: 'Sông Thu Bồn bắt nguồn từ đâu?',
+    o: ['Bán đảo Sơn Trà', 'Khối núi Ngọc Linh', 'Đèo Hải Vân', 'Núi Ngũ Hành Sơn'], a: 1,
+    gt: 'Sông Thu Bồn khởi nguồn từ khối núi Ngọc Linh, chảy qua nhiều xã, phường rồi đổ ra Biển Đông qua Cửa Đại.' },
+  { k: 'ds', kieu: 'Đúng hay sai', anhO: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/ms-thap.webp', 'anh-cd1/phuoc-kieu-cong.webp', 'anh-cd1/my-son-thap-gach.webp'], de: 'Em chọn Đ (đúng) hoặc S (sai) cho mỗi câu.',
+    o: ['Hòn Kẽm Đá Dừng nằm ở vùng thượng nguồn sông Thu Bồn.', 'Khu đền tháp Mỹ Sơn được xây chủ yếu bằng gỗ.', 'Làng đúc đồng Phước Kiều có lịch sử hơn 400 năm.', 'Mỹ Sơn được UNESCO công nhận Di sản văn hóa thế giới năm 2009.'], a: [1, 0, 1, 0],
+    gt: 'Đền tháp Mỹ Sơn xây chủ yếu bằng gạch nung. Mỹ Sơn được UNESCO công nhận ngày 04/12/1999.' },
+  { k: 'dien', kieu: 'Điền từ', anh: 'kinh-te/anh/danh-ca-thu-bon.webp', de: 'Chọn từ trong khung, điền vào chỗ trống.',
+    doan: 'Sông Thu Bồn là trục {0} đường thủy tự nhiên, bồi đắp {1} cho hai bờ, rồi đổ ra Biển Đông qua {2}.',
+    bank: ['Cửa Đại', 'phù sa', 'giao thông'], a: ['giao thông', 'phù sa', 'Cửa Đại'],
+    gt: 'Sông Thu Bồn là trục giao thông đường thủy tự nhiên, bồi đắp phù sa cho hai bờ, rồi đổ ra Biển Đông qua Cửa Đại.' },
+  { k: 'hang', kieu: 'Nối cột', anhT: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/my-son-toan-canh.webp', 'anh-cd1/phuoc-kieu-cong.webp'], de: 'Chọn lời giới thiệu phù hợp cho mỗi địa danh.',
+    ten: ['Hòn Kẽm Đá Dừng', 'Khu đền tháp Mỹ Sơn', 'Làng Phước Kiều'],
+    bank: ['Trung tâm tôn giáo của các vương triều Chăm-pa', 'Làng nghề đúc đồng hơn 400 năm', 'Hai vách đá vôi dựng đứng bên sông Thu Bồn'],
+    a: ['Hai vách đá vôi dựng đứng bên sông Thu Bồn', 'Trung tâm tôn giáo của các vương triều Chăm-pa', 'Làng nghề đúc đồng hơn 400 năm'],
+    gt: 'Hòn Kẽm Đá Dừng: hai vách đá vôi bên sông. Mỹ Sơn: trung tâm tôn giáo Chăm-pa. Phước Kiều: làng đúc đồng hơn 400 năm.' },
+  { k: 'hang', kieu: 'Sắp xếp thứ tự', anhB: { 'Tạo mẫu': 'anh-cd1/qt-1.webp', 'Làm khuôn': 'anh-cd1/qt-2.webp', 'Nấu đồng': 'anh-cd1/qt-3.webp', 'Rót đồng vào khuôn': 'anh-cd1/qt-4.webp', 'Làm nguội và hoàn thiện': 'anh-cd1/qt-5.webp' }, de: 'Sắp xếp các công đoạn đúc đồng theo đúng thứ tự.', goi: 'Bấm lần lượt các công đoạn trong khung, từ bước 1 đến bước 5.',
+    ten: ['Bước 1', 'Bước 2', 'Bước 3', 'Bước 4', 'Bước 5'], so: true,
+    bank: ['Rót đồng vào khuôn', 'Tạo mẫu', 'Nấu đồng', 'Làm nguội và hoàn thiện', 'Làm khuôn'],
+    a: ['Tạo mẫu', 'Làm khuôn', 'Nấu đồng', 'Rót đồng vào khuôn', 'Làm nguội và hoàn thiện'],
+    gt: 'Tạo mẫu → Làm khuôn → Nấu đồng → Rót đồng vào khuôn → Làm nguội và hoàn thiện.' },
+  { k: 'nhieu', kieu: 'Chọn nhiều đáp án', de: 'Những sản phẩm nào là sản phẩm truyền thống của làng Phước Kiều?', goi: 'Chọn tất cả các ý đúng.',
+    o: ['Cồng', 'Chiêng', 'Thổ cẩm Cơ Tu', 'Chuông đồng', 'Đá mĩ nghệ Non Nước'], a: [0, 1, 3], anhO: ['anh-cd1/sp-cong.webp', 'anh-cd1/sp-chieng.webp', 'kinh-te/anh/tho-cam-co-tu.webp', 'anh-cd1/sp-chuong.webp', 'kinh-te/anh/non-nuoc.webp'],
+    gt: 'Sản phẩm truyền thống của Phước Kiều là cồng, chiêng, chuông đồng. Thổ cẩm là nghề của đồng bào Cơ Tu, đá mĩ nghệ là nghề của làng Non Nước.' },
+  { k: 'nghe', kieu: 'Nghe âm thanh', de: 'Bấm nghe từng âm thanh. Mỗi âm thanh là tiếng của nhạc cụ nào?', goi: 'Tiếng trầm, ngân dài là cồng. Tiếng trong, cao hơn là chiêng.',
+    bank: ['cồng', 'chiêng', 'chuông đồng'], anhB: { 'cồng': 'anh-cd1/sp-cong.webp', 'chiêng': 'anh-cd1/sp-chieng.webp', 'chuông đồng': 'anh-cd1/sp-chuong.webp' },
+    gt: 'Âm thanh do máy mô phỏng tiếng cồng, chiêng, chuông đồng.' },
+  { k: 'lat', kieu: 'Lật thẻ tìm cặp', de: 'Lật 2 thẻ mỗi lượt để tìm cặp hình và tên đúng của hình đó.',
+    cap: [['kinh-te/anh/hon-kem-da-dung.webp', 'Hòn Kẽm Đá Dừng', 'Hai vách đá vôi dựng đứng ở thượng nguồn sông Thu Bồn.'],
+      ['anh-cd1/my-son-toan-canh.webp', 'Khu đền tháp Mỹ Sơn', 'Các đền tháp gạch nằm trong thung lũng khép kín.'],
+      ['anh-cd1/dk-apsara.webp', 'Vũ nữ Apsara', 'Hình tượng vũ nữ trong điêu khắc Chăm-pa ở Mỹ Sơn.'],
+      ['anh-cd1/sp-cong.webp', 'Cái cồng', 'Cồng có núm tròn ở giữa, tiếng trầm, ngân dài.']] },
+  { k: 'song', kieu: 'Quan sát sa bàn', de: 'Quan sát sa bàn sông Thu Bồn. Mỗi điểm 1, 2, 3 là nơi nào?', goi: 'Kéo để xoay sa bàn, lăn chuột hoặc chụm hai ngón để phóng to. Bấm tên trong khung để điền vào ô 1, 2, 3.', anhB: { 'Khối núi Ngọc Linh': 'anh-cd1/dd-ngoc-linh-1.webp', 'Hòn Kẽm Đá Dừng': 'kinh-te/anh/hon-kem-da-dung.webp' },
+    bank: ['Cửa Đại', 'Hòn Kẽm Đá Dừng', 'Khối núi Ngọc Linh'], a: ['Khối núi Ngọc Linh', 'Hòn Kẽm Đá Dừng', 'Cửa Đại'],
+    gt: 'Khối núi Ngọc Linh (nơi bắt nguồn) → Hòn Kẽm Đá Dừng (thượng nguồn) → Cửa Đại (đổ ra Biển Đông).' },
+  { k: 'viet', kieu: 'Vận dụng', anh: 'anh-cd1/phuoc-kieu-san-pham.webp', de: 'Theo em, làng đúc đồng Phước Kiều có ý nghĩa gì với người dân và với thành phố Đà Nẵng? Viết 2–3 câu.',
+    gt: 'Gợi ý: Làng nghề giữ gìn nghề thủ công truyền thống xứ Quảng, tạo việc làm và thu nhập cho người dân, đồng thời thu hút khách du lịch đến tham quan.' }
+];
+
+var i = 0, kq = [], st = {};
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function tron(a) { a = a.slice(); for (var j = a.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[r]; a[r] = t; } return a; }
+
+function veDots() { $('#dots').innerHTML = CAU.map(function (c, j) { return '<i class="' + (j === i ? 'on' : kq[j] === true ? 'ok' : kq[j] === false ? 'sai' : '') + '"></i>'; }).join(''); }
+
+/* ---- Âm thanh cồng, chiêng, chuông (mô phỏng bằng máy, cùng cách với trò Em làm thợ đúc đồng) ---- */
+var AC, NB;
+function ac() { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); NB = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); var d = NB.getChannelData(0); for (var j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1; } if (AC.state === 'suspended') AC.resume(); return AC; }
+function noise(dur, f, q, vol, att) { var c = ac(), t = c.currentTime, s = c.createBufferSource(); s.buffer = NB; var fl = c.createBiquadFilter(); fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; var g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (att || .005)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(c.destination); s.start(t, Math.random()); s.stop(t + dur + .05); }
+function go(kind) {
+  var c = ac(), t = c.currentTime, out = c.createGain(); out.gain.value = .6; out.connect(c.destination);
+  var P = { chuong: { f: 466, p: [[.5, .35, 5.5], [1, 1, 4.5], [1.19, .45, 3.2], [1.5, .4, 2.6], [2, .35, 2.1], [2.5, .18, 1.5], [2.67, .2, 1.3], [3.01, .12, 1], [4.2, .08, .6]] },
+    cong: { f: 196, p: [[1, 1, 4.2], [1.004, .7, 4.2], [2, .32, 2.2], [2.76, .22, 1.6], [3.5, .1, 1.1], [5.1, .06, .5]], glide: .985 },
+    chieng: { f: 165, p: [[1, .5, 2.8], [1.47, .55, 2.5], [1.95, .5, 2.1], [2.6, .42, 1.8], [3.3, .35, 1.5], [4.1, .3, 1.2], [5.3, .22, .9], [6.6, .15, .7]], glide: 1.03, sh: 1 } }[kind];
+  P.p.forEach(function (x) { var o = c.createOscillator(), g = c.createGain(), f = P.f * x[0]; if (P.glide) { o.frequency.setValueAtTime(f * P.glide, t); o.frequency.exponentialRampToValueAtTime(f, t + .7); } else o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(x[1] * .25, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + x[2]); o.connect(g); g.connect(out); o.start(t); o.stop(t + x[2] + .1); });
+  noise(.07, kind === 'chuong' ? 3200 : 1200, .7, .3);
+  if (P.sh) noise(1.8, 2900, 1.2, .07, .06);
+}
+
+/* ---- Ô trống + khung từ: bấm từ để điền vào ô trống, bấm ô đã điền để trả từ về ---- */
+function oTrong(n) { return '<span class="slot" data-s="' + n + '">&nbsp;</span>'; }
+function khungTu(bank, anh) { return '<div class="bank">' + tron(bank).map(function (w) { return '<button class="tu" data-w="' + esc(w) + '">' + (anh && anh[w] ? '<img src="' + anh[w] + '" alt="">' : '') + esc(w) + '</button>'; }).join('') + '</div>'; }
+function ganDien(card) {
+  var cho = null;
+  card.querySelectorAll('.slot').forEach(function (s) {
+    s.onclick = function () {
+      if (st.xong) return;
+      if (s.dataset.v) { var c = card.querySelector('.tu[data-w="' + CSS.escape(s.dataset.v) + '"]'); if (c) c.classList.remove('dung'); delete s.dataset.v; s.innerHTML = '&nbsp;'; s.classList.remove('co'); }
+      card.querySelectorAll('.slot').forEach(function (x) { x.classList.remove('cho'); }); cho = s; s.classList.add('cho'); capNhat();
+    };
+  });
+  card.querySelectorAll('.tu').forEach(function (c) {
+    c.onclick = function () {
+      if (st.xong) return;
+      var s = (cho && !cho.dataset.v) ? cho : card.querySelector('.slot:not([data-v])'); if (!s) return;
+      s.dataset.v = c.dataset.w; s.innerHTML = (c.querySelector('img') ? '<img src="' + c.querySelector('img').getAttribute('src') + '" alt="">' : '') + esc(c.dataset.w); s.classList.add('co'); s.classList.remove('cho'); c.classList.add('dung'); cho = null; capNhat();
+    };
+  });
+}
+function giaTri(card) { return [].map.call(card.querySelectorAll('.slot'), function (s) { return s.dataset.v || ''; }); }
+
+function ve() {
+  veDots(); st = {};
+  var c = CAU[i], card = $('#card'), h = '<span class="kieu">Câu ' + (i + 1) + ' · ' + c.kieu + '</span><p class="de">' + esc(c.de) + '</p>' + (c.goi ? '<p class="goi-y">' + esc(c.goi) + '</p>' : '') + (c.anh ? '<img class="minh zoom" src="' + c.anh + '" alt="">' : '');
+  if (c.k === 'mot' || c.k === 'nhieu') h += '<div class="opts">' + c.o.map(function (o, j) { return '<button class="opt' + (c.anhO ? ' co-anh' : '') + '" data-j="' + j + '">' + (c.anhO ? '<img src="' + c.anhO[j] + '" alt="">' : '') + '<span>' + String.fromCharCode(65 + j) + '. ' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  if (c.k === 'ds') h += '<div class="tf">' + c.o.map(function (o, j) { return '<div class="tf-row" data-j="' + j + '">' + (c.anhO ? '<img class="nho zoom" src="' + c.anhO[j] + '" alt="">' : '') + '<span>' + String.fromCharCode(97 + j) + ') ' + esc(o) + '</span><button class="ds" data-v="1">Đ</button><button class="ds" data-v="0">S</button></div>'; }).join('') + '</div>';
+  if (c.k === 'dien') h += '<div class="doan">' + esc(c.doan).replace(/\{(\d)\}/g, function (m, n) { return oTrong(n); }) + '</div>' + khungTu(c.bank);
+  if (c.k === 'hang') h += '<div>' + c.ten.map(function (t, j) { return '<div class="hang">' + (c.so ? '<span class="so">' + (j + 1) + '</span>' : (c.anhT ? '<img class="nho zoom" src="' + c.anhT[j] + '" alt="">' : '') + '<span class="ten">' + esc(t) + '</span>') + oTrong(j) + '</div>'; }).join('') + '</div>' + khungTu(c.bank, c.anhB);
+  if (c.k === 'nghe') {
+    st.thuTu = tron(['cong', 'chieng', 'chuong']);
+    h += '<div class="nghe">' + st.thuTu.map(function (x, j) { return '<div class="hang"><button class="loa" data-k="' + x + '">🔊 Âm thanh ' + (j + 1) + '</button>' + oTrong(j) + '</div>'; }).join('') + '</div>' + khungTu(c.bank, c.anhB);
+  }
+  if (c.k === 'lat') {
+    var bo = []; c.cap.forEach(function (p, j) { bo.push({ j: j, img: p[0] }, { j: j, ten: p[1] }); });
+    st.bo = tron(bo); st.lat = []; st.cap = 0; st.luot = 0;
+    h += '<div class="the">' + st.bo.map(function (b, n) { return '<button class="th" data-n="' + n + '"><div class="in"><div class="mat sau">?</div><div class="mat truoc">' + (b.img ? '<img src="' + b.img + '" alt="">' : esc(b.ten)) + '</div></div></button>'; }).join('') + '</div><p class="lat-tt" id="latTT">Đã tìm được 0/4 cặp.</p>';
+  }
+  if (c.k === 'song') {
+    h += '<iframe class="sb" id="sb" src="sa-ban/song-thu-bon.html?nhung=1&cauhoi=1" title="Sa bàn sông Thu Bồn" loading="lazy"></iframe>'
+      + '<div>' + [1, 2, 3].map(function (n, j) { return '<div class="hang"><span class="so" style="background:#E86A4A">' + n + '</span>' + oTrong(j) + '</div>'; }).join('') + '</div>' + khungTu(c.bank, c.anhB);
+  }
+  if (c.k === 'viet') h += '<textarea id="viet" placeholder="Em viết câu trả lời vào đây…"></textarea>';
+  h += '<div class="kq" id="kq"></div><div class="nut">' + (i > 0 ? '<button class="btn phu" id="lui">‹ Câu trước</button>' : '') + (c.k === 'lat' ? '' : '<button class="btn" id="ktra" disabled>' + (c.k === 'viet' ? 'Xem gợi ý' : 'Kiểm tra') + '</button>') + '<button class="btn" id="tiep" style="display:none">' + (i === CAU.length - 1 ? 'Xem kết quả' : 'Câu tiếp ›') + '</button></div>';
+  card.innerHTML = h;
+
+  if (c.k === 'mot') card.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { if (st.xong) return; card.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('chon'); }); b.classList.add('chon'); capNhat(); }; });
+  if (c.k === 'nhieu') card.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { if (st.xong) return; b.classList.toggle('chon'); capNhat(); }; });
+  if (c.k === 'ds') card.querySelectorAll('.tf-row').forEach(function (r) { r.querySelectorAll('.ds').forEach(function (b) { b.onclick = function () { if (st.xong) return; r.querySelectorAll('.ds').forEach(function (x) { x.classList.remove('chon'); }); b.classList.add('chon'); capNhat(); }; }); });
+  if (c.k === 'nghe') card.querySelectorAll('.loa').forEach(function (b) { b.onclick = function () { go(b.dataset.k); }; });
+  if (['dien', 'hang', 'nghe', 'song'].indexOf(c.k) >= 0) ganDien(card);
+  if (c.k === 'lat') card.querySelectorAll('.th').forEach(function (b) { b.onclick = function () { latThe(b); }; });
+  if (c.k === 'viet') $('#viet').oninput = capNhat;
+  if ($('#ktra')) $('#ktra').onclick = kiemTra;
+  $('#tiep').onclick = function () { i++; if (i >= CAU.length) ketQua(); else ve(); };
+  if ($('#lui')) $('#lui').onclick = function () { i--; ve(); };
+}
+
+function capNhat() {
+  var c = CAU[i], card = $('#card'), du = false;
+  if (c.k === 'mot') du = !!card.querySelector('.opt.chon');
+  if (c.k === 'nhieu') du = !!card.querySelector('.opt.chon');
+  if (c.k === 'ds') du = card.querySelectorAll('.ds.chon').length === c.o.length;
+  if (['dien', 'hang', 'nghe', 'song'].indexOf(c.k) >= 0) du = giaTri(card).every(Boolean);
+  if (c.k === 'viet') du = $('#viet').value.trim().length > 0;
+  $('#ktra').disabled = !du;
+  var bk = card.querySelector('.bank'); if (bk) bk.style.display = bk.querySelector('.tu:not(.dung)') ? '' : 'none';
+}
+
+function kiemTra() {
+  var c = CAU[i], card = $('#card'), dung = true; st.xong = true;
+  if (c.k === 'mot') card.querySelectorAll('.opt').forEach(function (b, j) { if (j === c.a) b.classList.add('ok'); else if (b.classList.contains('chon')) { b.classList.add('sai'); dung = false; } });
+  if (c.k === 'nhieu') card.querySelectorAll('.opt').forEach(function (b, j) { var phai = c.a.indexOf(j) >= 0, chon = b.classList.contains('chon'); if (phai) b.classList.add('ok'); if (chon && !phai) b.classList.add('sai'); if (phai !== chon) dung = false; });
+  if (c.k === 'ds') card.querySelectorAll('.tf-row').forEach(function (r, j) { var v = +r.querySelector('.ds.chon').dataset.v, ok = v === c.a[j]; r.classList.add(ok ? 'ok' : 'sai'); if (!ok) dung = false; });
+  if (['dien', 'hang', 'song', 'nghe'].indexOf(c.k) >= 0) {
+    var dap = c.k === 'nghe' ? st.thuTu.map(function (x) { return { cong: 'cồng', chieng: 'chiêng', chuong: 'chuông đồng' }[x]; }) : c.a;
+    card.querySelectorAll('.slot').forEach(function (s, j) { var ok = s.dataset.v === dap[j]; s.classList.add(ok ? 'ok' : 'sai'); if (!ok) dung = false; });
+    if (c.k === 'song' && $('#sb')) $('#sb').contentWindow.postMessage({ dnk: 'lo-ten' }, '*');
+    if (c.k === 'nghe') c.gtLuot = 'Đáp án: ' + dap.map(function (x, j) { return 'âm thanh ' + (j + 1) + ' là ' + x; }).join(', ') + '. ' + c.gt;
+  }
+  var k = $('#kq');
+  if (c.k === 'viet') { k.className = 'kq hien tt'; k.textContent = c.gt; kq[i] = null; }
+  else { kq[i] = dung; k.className = 'kq hien ' + (dung ? 'ok' : 'sai'); k.textContent = (dung ? 'Chính xác! ' : 'Chưa đúng rồi. ') + (c.gtLuot || c.gt); }
+  $('#ktra').style.display = 'none'; $('#tiep').style.display = ''; veDots();
+}
+
+function latThe(b) {
+  var c = CAU[i]; if (st.khoa || b.classList.contains('lat') || b.classList.contains('xong')) return;
+  b.classList.add('lat'); st.lat.push(b);
+  if (st.lat.length < 2) return;
+  st.luot++; var x = st.bo[+st.lat[0].dataset.n], y = st.bo[+st.lat[1].dataset.n];
+  if (x.j === y.j) {
+    st.lat.forEach(function (t) { t.classList.remove('lat'); t.classList.add('xong'); }); st.lat = []; st.cap++;
+    var k = $('#kq'); k.className = 'kq hien ok'; k.textContent = c.cap[x.j][1] + ': ' + c.cap[x.j][2];
+    $('#latTT').textContent = 'Đã tìm được ' + st.cap + '/4 cặp.';
+    if (st.cap === c.cap.length) { kq[i] = true; $('#latTT').textContent = 'Em đã tìm đủ 4 cặp sau ' + st.luot + ' lượt lật!'; $('#tiep').style.display = ''; veDots(); }
+  } else {
+    st.khoa = true; setTimeout(function () { st.lat.forEach(function (t) { t.classList.remove('lat'); }); st.lat = []; st.khoa = false; }, 900);
+  }
+}
+
+function ketQua() {
+  i = CAU.length; veDots();
+  var cham = kq.filter(function (x) { return x !== null && x !== undefined; }), dung = cham.filter(Boolean).length;
+  $('#card').className = 'card ket';
+  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/9</div><p class="de">' + (dung >= 8 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 5 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
+  $('#lai').onclick = function () { i = 0; kq = []; $('#card').className = 'card'; ve(); };
+}
+document.addEventListener('click', function (e) { var t = e.target; if (t.classList && t.classList.contains('zoom')) { $('#phong img').src = t.getAttribute('src'); $('#phong').classList.add('hien'); } });
+$('#phong').onclick = function () { this.classList.remove('hien'); };
+/* Khi mở trong khung bài học, tên bài đã có ở thanh trên nên ẩn bớt tiêu đề. */
+if (window.self !== window.top) { $('.head h1').style.visibility = 'hidden'; }
+ve();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề 1 · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="bai-hoc.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script src="khbd-cd1.js"></script>
+<script>
+/* Chủ đề 1. Mỗi mục: src là trang học liệu mở trong khung; gv là nội dung cho kế hoạch bài dạy. */
+var MUC = [
+  { g: 'Khởi động', gv: 1 },
+  { id: 'khoi-dong', gvOnly: 1, code: '', t: 'Rồng Nhỏ và bạn Bin', kind: 'Video tương tác', src: 'chude1.html?nhung=1#khoi-dong',
+    gv: { mt: ['Tạo hứng thú, gợi nhu cầu tìm hiểu về thành phố Đà Nẵng.'], kd: 'Cho cả lớp xem đoạn trò chuyện giữa Rồng Nhỏ và bạn Bin, rồi đoán ba địa danh được nhắc đến.', hoi: [['Em đã từng đến địa danh nào của Đà Nẵng? Em ấn tượng điều gì?', 'Học sinh tự kể; giáo viên ghi các địa danh lên bảng để dẫn vào bài.']], tk: 'Đà Nẵng có nhiều cảnh đẹp và điều thú vị đang chờ các em khám phá.' } },
+  { g: '1.1. Vị trí địa lí' },
+  { id: 'ban-do-vn', code: '', t: 'Đà Nẵng ở đâu trên bản đồ?', kind: 'Trò chơi bản đồ', src: 'chude1.html?nhung=1#ban-do-vn',
+    gv: { mt: ['Xác định được vị trí thành phố Đà Nẵng trên bản đồ hành chính Việt Nam.'], kd: 'Chiếu bản đồ, mời một học sinh lên kéo Rồng Nhỏ thả vào vị trí Đà Nẵng.', hoi: [['Đà Nẵng nằm ở miền nào của nước ta?', 'Khu vực Nam Trung Bộ.'], ['Đà Nẵng có giáp biển không? Giáp biển nào?', 'Có, phía đông giáp Biển Đông.']], tk: 'Đà Nẵng nằm ở khu vực Nam Trung Bộ, phía đông giáp Biển Đông.' } },
+  { id: '1-1', code: '1.1', t: 'Vị trí địa lí', kind: 'Video', src: 'video/xem.html?v=vi-tri-dia-li-da-nang',
+    gv: { mt: ['Nêu được các phía tiếp giáp của thành phố Đà Nẵng.', 'Biết Đà Nẵng là đầu mối giao thông quan trọng của miền Trung.'], kd: 'Cho cả lớp xem video Vị trí địa lí; hỏi: Nếu đi từ Đà Nẵng ra Huế, em đi về hướng nào?', hoi: [['Phía tây Đà Nẵng giáp nước nào?', 'Nước Cộng hoà Dân chủ Nhân dân Lào.'], ['Kể tên các đầu mối giao thông của Đà Nẵng.', 'Cảng hàng không Quốc tế Đà Nẵng, cảng biển nước sâu, Khu kinh tế mở Chu Lai, các trục giao thông huyết mạch.']],
+      nv: [['Ghép đúng các phía tiếp giáp: Bắc – ?, Tây – ?, Nam – ?, Đông – ?', 'Bắc: thành phố Huế. Tây: nước CHDCND Lào. Nam: tỉnh Quảng Ngãi. Đông: Biển Đông.'], ['Đà Nẵng mới được thành lập từ ngày nào? Có bao nhiêu xã, phường, đặc khu?', 'Ngày 01/7/2025; gồm 94 đơn vị hành chính cấp xã (23 phường, 70 xã, 01 đặc khu Hoàng Sa).']],
+      tk: 'Đà Nẵng nằm ở Nam Trung Bộ, giáp Huế, Lào, Quảng Ngãi và Biển Đông; là đầu mối giao thông, động lực phát triển của miền Trung.' } },
+  { g: '1.2. Đặc điểm tự nhiên' },
+  { id: '1-2-1', code: '1.2.1', t: 'Địa hình', kind: 'Sa bàn 3D', src: 'sa-ban/dia-hinh.html',
+    gv: { mt: ['Mô tả được địa hình đa dạng, thấp dần từ tây sang đông.', 'Kể được một số khu bảo tồn thiên nhiên.'], kd: 'Xoay sa bàn từ phía tây sang phía đông, hỏi học sinh độ cao thay đổi thế nào.', hoi: [['Địa hình Đà Nẵng gồm những dạng nào?', 'Đồi núi cao, trung du và dải đồng bằng ven biển.'], ['Vùng núi cao tập trung ở phía nào?', 'Phía tây.']],
+      nv: [['Tìm trên sa bàn 3 khu bảo tồn thiên nhiên.', 'Ví dụ: Sơn Trà, Bà Nà – Núi Chúa, Cù Lao Chàm, Ngọc Linh, Sông Thanh, Nông Sơn.']], tk: 'Địa hình đa dạng, thấp dần từ tây sang đông: núi cao – trung du – đồng bằng ven biển.' } },
+  { id: '1-2-2', code: '1.2.2', t: 'Khí hậu', kind: 'Sa bàn 3D', src: 'sa-ban/khi-hau.html',
+    gv: { mt: ['Nêu được đặc điểm khí hậu nhiệt đới gió mùa, hai mùa mưa – khô.'], kd: 'Hỏi: Ở Đà Nẵng, tháng nào hay có bão?', hoi: [['Khí hậu Đà Nẵng có mấy mùa?', 'Hai mùa: mùa mưa và mùa khô.'], ['Kể các hiện tượng thời tiết cực đoan.', 'Bão lũ, nắng nóng gay gắt, nước biển dâng.']],
+      nv: [['Điền từ: Khí hậu chia thành 2 mùa rõ rệt là mùa ..... và mùa .....', 'mưa – khô.']], tk: 'Khí hậu nhiệt đới gió mùa, nóng quanh năm, có mùa mưa và mùa khô.' } },
+  { id: '1-2-3', code: '1.2.3', t: 'Sông ngòi', kind: 'Mô hình 3D', src: 'mo-hinh-moi/song-ngoi.html',
+    gv: { mt: ['Kể tên một số sông lớn; biết sông bắt nguồn từ Trường Sơn, chảy ra Biển Đông.'], kd: 'Để mô hình tự chạy một lượt, học sinh quan sát hướng chảy của dòng nước.', hoi: [['Sông ngòi Đà Nẵng bắt nguồn từ đâu, đổ ra đâu?', 'Từ sườn đông dãy Trường Sơn, đổ ra Biển Đông.'], ['Sông nào chảy qua trung tâm thành phố?', 'Sông Hàn.']],
+      nv: [['Kể tên 3 phụ lưu của sông Thu Bồn – Vu Gia.', 'Ví dụ: sông Vu Gia, Vĩnh Điện, Túy Loan, sông Yên, sông Cái, sông Quá Giáng.'], ['Sông ngòi mang lại lợi ích gì?', 'Tưới tiêu, bồi đắp phù sa cho đồng bằng, giao thông đường thủy, du lịch.']], tk: 'Mạng lưới sông dày, chảy từ Trường Sơn ra Biển Đông; tiêu biểu là sông Hàn, sông Thu Bồn.' } },
+  { id: '1-2-4', code: '1.2.4', t: 'Thực vật, động vật', kind: 'Rừng 360°', src: 'mo-hinh-moi/rung.html',
+    gv: { mt: ['Kể được một số loài thực vật, động vật quý hiếm.', 'Có ý thức bảo vệ rừng và động vật hoang dã.'], kd: 'Mở bản đồ khám phá, cho học sinh chọn khu muốn đến trước.', hoi: [['Vì sao voọc chà vá chân nâu được gọi là "Nữ hoàng linh trưởng"?', 'Vì bộ lông rực rỡ nhiều màu sắc.'], ['Loài dược liệu nào được gọi là "quốc bảo"?', 'Sâm Ngọc Linh.']],
+      nv: [['Tìm mỗi khu một loài và nói nơi sống của loài đó.', 'Sơn Trà: voọc, cây đa ngàn năm; Bà Nà: trầm hương, pơmu; Ngọc Linh: sâm Ngọc Linh, mang lớn; Cù Lao Chàm: san hô, cỏ biển.']], tk: 'Đà Nẵng có thực vật, động vật phong phú, nhiều loài quý hiếm cần được bảo vệ.' } },
+  { g: '1.3. Dân cư' },
+  { id: '1-3', code: '1.3', t: 'Cư dân Đà Nẵng', kind: 'Video', src: 'video/xem.html?v=cu-dan-da-nang',
+    gv: { mt: ['Nêu được số dân, các dân tộc cùng sinh sống; phẩm chất người dân xứ Quảng.'], kd: 'Hỏi: Em biết dân tộc nào sống ở Đà Nẵng? Rồi cho cả lớp xem video Cư dân Đà Nẵng.', hoi: [['Dân số Đà Nẵng khoảng bao nhiêu?', 'Hơn 3 triệu người (3,065 triệu, tính đến 01/7/2025).'], ['Kể tên 3 dân tộc thiểu số ở Đà Nẵng.', 'Cơ Tu, Xơ Đăng, Tày, Giẻ Triêng, Cor, Chăm…']],
+      nv: [['Người dân xứ Quảng có những đức tính nào?', 'Chân chất, thật thà, cần cù, chịu thương chịu khó, giàu tình cảm, tháo vát, thông minh.']], tk: 'Đà Nẵng có hơn 3 triệu dân, nhiều dân tộc chung sống đoàn kết.' } },
+  { g: '1.4. Hoạt động kinh tế' },
+  { id: '1-4', code: '1.4', t: 'Bản đồ kinh tế Đà Nẵng', kind: 'Khám phá và thử thách', src: 'ban-do-kt/index.html',
+    gv: { mt: ['Kể được một số hoạt động kinh tế chủ yếu: nông nghiệp, công nghiệp, du lịch, kinh tế biển, nghề truyền thống.', 'Chỉ được trên bản đồ nơi diễn ra các hoạt động kinh tế; nhận xét được phần lớn các điểm nằm ở vùng đồng bằng ven biển.'], kd: 'Hỏi: Bố mẹ, người thân của em làm nghề gì? Rồi bấm ▶ Xem bài để sa bàn chạy lần lượt năm ngành.',
+      hoi: [['Kể một mô hình nông nghiệp hiện đại ở Đà Nẵng.', 'Trồng rau thủy canh, nông nghiệp hữu cơ, vùng chuyên canh rau, hoa.'], ['Khu kinh tế nào đóng góp lớn nhất cho công nghiệp?', 'Khu kinh tế mở Chu Lai (trên 60% giá trị sản xuất công nghiệp).'], ['Kể 3 điểm du lịch nổi tiếng.', 'Biển Mỹ Khê, Bà Nà – Cầu Vàng, phố cổ Hội An, Cù Lao Chàm, Hòn Kẽm Đá Dừng…'], ['Kể tên một cảng biển của Đà Nẵng.', 'Cảng Tiên Sa.']],
+      nv: [['Quan sát bản đồ: phần lớn các điểm kinh tế nằm ở vùng nào? Vì sao?', 'Vùng đồng bằng ven biển, vì đất bằng phẳng, đông dân, giao thông thuận lợi, gần biển và cảng.'], ['Nối nghề với làng nghề: Đá mĩ nghệ, Đúc đồng, Gốm, Thổ cẩm – Non Nước, Phước Kiều, Thanh Hà, người Cơ Tu.', 'Đá mĩ nghệ – Non Nước; Đúc đồng – Phước Kiều; Gốm – Thanh Hà; Thổ cẩm – người Cơ Tu.']],
+      tk: 'Kinh tế Đà Nẵng đa dạng: nông nghiệp, công nghiệp, du lịch, kinh tế biển, làng nghề; phần lớn tập trung ở vùng đồng bằng ven biển.' } },
+  { g: '1.5. Bảo vệ môi trường' },
+  { id: '1-5', code: '1.5', t: 'Bãi biển xanh', kind: 'Trò chơi giả lập', src: 'mo-hinh-moi/bai-bien.html',
+    gv: { mt: ['Nêu được việc nên làm, không nên làm để bảo vệ môi trường.', 'Biết phân loại rác.'], kd: 'Chiếu bãi biển bẩn, hỏi: Điều gì đã xảy ra với bãi biển?', hoi: [['Vì sao phải phân loại rác tại nguồn?', 'Để tái chế, giảm ô nhiễm, giữ môi trường sạch.'], ['Hòn đảo nào nói "không" với túi ni lông?', 'Cù Lao Chàm.']],
+      nv: [['Phân loại rác vào đúng thùng: hữu cơ, tái chế, còn lại.', 'Thực hiện ngay trong trò chơi Bãi biển xanh.']], tk: 'Mỗi người cùng giữ gìn môi trường: bỏ rác đúng nơi, trồng cây, tiết kiệm điện nước.' } },
+  { g: 'Luyện tập', gv: 1 },
+  { id: 'luyen-tap', gvOnly: 1, code: '', t: 'Luyện tập Chủ đề 1', kind: 'Bài tập tương tác', src: 'chude1.html?nhung=1#luyen-tap' },
+  { g: 'Vận dụng', gv: 1 },
+  { id: 'van-dung', code: '', t: 'Bưu thiếp Đà Nẵng', kind: 'Vận dụng cả lớp', gvOnly: 1, src: 'chude1.html?nhung=1#van-dung',
+    gv: { mt: ['Vận dụng hiểu biết để giới thiệu về quê hương.'], kd: 'Chia nhóm, mỗi nhóm làm một bưu thiếp giới thiệu một nét đẹp của Đà Nẵng.', hoi: [['Nhóm em chọn giới thiệu điều gì? Vì sao?', 'Học sinh trình bày, các nhóm khác nhận xét.']], tk: 'Em tự hào và có trách nhiệm giới thiệu, giữ gìn vẻ đẹp quê hương.' } }
+];
+var TL = [['dn-sau-sap-nhap', 'TP Đà Nẵng (sau sáp nhập)', 37], ['dn-truoc-sap-nhap', 'TP Đà Nẵng (trước sáp nhập)', 13], ['quang-nam', 'Tỉnh Quảng Nam', 36]];
+var HD = [
+  ['khoi-dong', '1. Khởi động', 'Tạo hứng thú, gợi nhu cầu tìm hiểu về thành phố Đà Nẵng; kết nối hiểu biết của học sinh với chủ đề.'],
+  ['ban-do-vn', 'Hoạt động 1. Tìm hiểu vị trí địa lí (1.1)', 'Xác định được vị trí Đà Nẵng trên bản đồ Việt Nam; nêu được các phía tiếp giáp và vai trò đầu mối giao thông.', ['ban-do-vn', '1-1']],
+  ['1-2-1', 'Hoạt động 2. Tìm hiểu đặc điểm tự nhiên (1.2)', 'Nêu được đặc điểm địa hình, khí hậu, sông ngòi, thực vật và động vật của Đà Nẵng.', ['1-2-1', '1-2-2', '1-2-3', '1-2-4']],
+  ['1-3', 'Hoạt động 3. Tìm hiểu dân cư và con người (1.3)', 'Nêu được số dân, các dân tộc cùng sinh sống và đức tính của người dân xứ Quảng.', ['1-3']],
+  ['1-4', 'Hoạt động 4. Tìm hiểu hoạt động kinh tế (1.4)', 'Kể được một số hoạt động kinh tế chủ yếu: nông nghiệp, công nghiệp, du lịch, kinh tế biển, nghề truyền thống.', ['1-4']],
+  ['1-5', 'Hoạt động 5. Bảo vệ môi trường (1.5)', 'Nêu được việc nên làm, không nên làm để bảo vệ môi trường; biết phân loại rác.', ['1-5']]
+];
+function khbd() {
+  function M(id) { return ITEMS.find(function (x) { return x.id === id; }) || {}; }
+  function li(a) { return (a || []).map(function (x) { return '<li>' + x + '</li>'; }).join(''); }
+  function phut(ids) { return ids.reduce(function (t, id) { return t + ((KH[id] || {}).tg || 0); }, 0); }
+  function hang(id, cls) { return ' class="m-' + id + (cls ? ' ' + cls : '') + '"'; }
+  function khoi(id, ten) {
+    var m = M(id), g = m.gv || {}, k = KH[id] || {}, r = '';
+    if (ten) r += '<tr' + hang(id) + ' id="kh-' + id + '"><td class="sub" colspan="2">' + ten + '<small style="display:block;font-weight:500;color:var(--muted)">Học liệu: ' + ((k.dd || [])[0] || m.kind) + '</small></td></tr>';
+    r += '<tr' + hang(id) + (ten ? '' : ' id="kh-' + id + '"') + '><td>' + (g.kd ? '– ' + g.kd : '') + (k.xem || []).map(function (x) { return '<br>– ' + x; }).join('') + '</td><td>– Quan sát trên màn hình, lắng nghe thuyết minh.<br>– Ghi thông tin chính vào vở hoặc phiếu học tập.</td></tr>';
+    if (g.hoi) r += '<tr' + hang(id) + '><td>Câu hỏi gợi mở:' + g.hoi.map(function (q, i) { return '<br>– Câu ' + (i + 1) + ': ' + q[0]; }).join('') + '</td><td>– Trả lời cá nhân.' + g.hoi.map(function (q, i) { return '<br>– Dự kiến câu ' + (i + 1) + ': <span class="ans">' + q[1] + '</span>'; }).join('') + '</td></tr>';
+    if (g.nv) r += '<tr' + hang(id) + '><td>Nhiệm vụ khám phá (nhóm đôi):' + g.nv.map(function (q) { return '<br>– ' + q[0]; }).join('') + '<br>– Mời đại diện nhóm trình bày, các nhóm khác nhận xét, bổ sung.</td><td>– Thảo luận nhóm, quan sát lại học liệu.' + g.nv.map(function (q) { return '<br>– Dự kiến: <span class="ans">' + q[1] + '</span>'; }).join('') + '</td></tr>';
+    if (g.tk) r += '<tr' + hang(id) + '><td>Chốt: ' + g.tk + '</td><td>– Lắng nghe, nhắc lại ý chính.</td></tr>';
+    return r;
+  }
+  var h = '<div class="kh"><button class="btn ghost print chi-in" type="button">🖨 In kế hoạch</button><h2>Kế hoạch bài dạy</h2><p class="meta">Môn Lịch sử và Địa lí lớp 4 – Nội dung giáo dục địa phương<br>Chủ đề 1. Thiên nhiên và con người Đà Nẵng</p>';
+  h += '<h3>I. Yêu cầu cần đạt</h3><h4>1. Năng lực đặc thù</h4><ul>'
+    + '<li>Nhận thức khoa học Lịch sử và Địa lí: mô tả được vị trí địa lí, các phía tiếp giáp của thành phố Đà Nẵng; nêu được đặc điểm địa hình, khí hậu, sông ngòi, thực vật và động vật; nêu được số dân, các dân tộc và đức tính của người dân; kể được một số hoạt động kinh tế chủ yếu.</li>'
+    + '<li>Tìm hiểu Lịch sử và Địa lí: xác định được vị trí Đà Nẵng trên bản đồ Việt Nam; khai thác được thông tin từ bản đồ, sa bàn, mô hình 3D, video, số liệu đơn giản.</li>'
+    + '<li>Vận dụng kiến thức, kĩ năng đã học: đề xuất được việc làm bảo vệ môi trường, phân loại rác đúng cách; giới thiệu được một nét đẹp của quê hương.</li></ul>';
+  h += '<h4>2. Năng lực chung</h4><ul><li>Tự chủ và tự học: tự quan sát học liệu, tự trả lời câu hỏi, tự đánh giá.</li><li>Giao tiếp và hợp tác: trao đổi nhóm đôi, nhóm 4; trình bày trước lớp.</li><li>Giải quyết vấn đề và sáng tạo: vận dụng hiểu biết vào tình huống thực tế, làm sản phẩm giới thiệu quê hương.</li></ul>';
+  h += '<h4>3. Phẩm chất</h4><ul><li>Yêu nước: yêu quý, tự hào về thiên nhiên và con người Đà Nẵng.</li><li>Trách nhiệm: có ý thức giữ gìn cảnh quan, bảo vệ môi trường và động vật hoang dã.</li><li>Chăm chỉ: tích cực tìm hiểu, sưu tầm thông tin về quê hương.</li></ul>';
+  var dd = []; ITEMS.forEach(function (m) { var k = KH[m.id]; if (k && k.dd) dd.push(k.dd[0]); });
+  h += '<h3>II. Đồ dùng dạy học</h3><h4>1. Giáo viên</h4><ul><li>Website Đà Nẵng Du Ký, máy chiếu hoặc tivi, loa.</li><li>Học liệu trên website:<ul>' + li(dd) + '</ul></li><li>Bản đồ hành chính Việt Nam, bản đồ hành chính thành phố Đà Nẵng.</li><li>Phiếu học tập, giấy bìa và bút màu cho hoạt động vận dụng.</li></ul>';
+  h += '<h4>2. Học sinh</h4><ul><li>Tài liệu giáo dục địa phương lớp 4 thành phố Đà Nẵng.</li><li>Vở ghi, bút chì, bút màu.</li><li>Ảnh, tranh sưu tầm về Đà Nẵng (nếu có).</li></ul>';
+  h += '<h3>III. Các hoạt động dạy học chủ yếu</h3><table><tr><th style="width:52%">Hoạt động của giáo viên</th><th>Hoạt động của học sinh</th></tr>';
+  HD.forEach(function (d, n) {
+    if (n === 1) h += '<tr><td class="hd" colspan="2">2. Khám phá<small>Mục tiêu: hình thành kiến thức mới về thiên nhiên và con người Đà Nẵng qua 5 hoạt động.</small></td></tr>';
+    var ids = d[3] || [d[0]], t = phut(ids);
+    h += '<tr' + (n === 0 ? hang('khoi-dong') : '') + '><td class="' + (n === 0 ? 'hd' : 'hd2') + '" colspan="2">' + d[1] + (t ? ' · khoảng ' + t + ' phút' : '') + '<small>Mục tiêu: ' + d[2] + '</small></td></tr>';
+    if (n === 0) { h += khoi('khoi-dong'); return; }
+    ids.forEach(function (id, i) { var m = M(id); h += khoi(id, ids.length > 1 ? String.fromCharCode(97 + i) + ') ' + m.t + (m.code ? ' (' + m.code + ')' : '') : ''); });
+  });
+  var lt = []; ITEMS.forEach(function (m) { var k = KH[m.id]; if (k && k.lt && m.id !== 'khoi-dong' && m.id !== 'van-dung') lt = lt.concat(k.lt); });
+  h += '<tr><td class="hd" colspan="2">3. Luyện tập<small>Mục tiêu: củng cố kiến thức của cả chủ đề.</small></td></tr>';
+  h += '<tr><td>Tổ chức cho học sinh làm các bài tập:' + lt.map(function (x) { return '<br>– ' + x; }).join('') + '<br>– Có thể cho học sinh làm bài Kiểm tra Chủ đề 1 trên website.<br>– Nhận xét, tuyên dương.</td><td>– Làm bài cá nhân hoặc nhóm đôi.<br>– Chữa bài, tự đánh giá và đánh giá bạn.</td></tr>';
+  var v = M('van-dung'), kv = KH['van-dung'] || {}, gv = v.gv || {};
+  h += '<tr' + hang('van-dung') + ' id="kh-van-dung"><td class="hd" colspan="2">4. Vận dụng<small>Mục tiêu: ' + ((gv.mt || [''])[0]) + '</small></td></tr>';
+  h += '<tr' + hang('van-dung') + '><td>– ' + (gv.kd || '') + (kv.xem || []).map(function (x) { return '<br>– ' + x; }).join('') + (kv.lt || []).map(function (x) { return '<br>– ' + x; }).join('') + '</td><td>– Thảo luận nhóm, chọn nội dung, trang trí bưu thiếp.<br>– Trưng bày, giới thiệu sản phẩm của nhóm.</td></tr>';
+  var vd = []; ['1-1', '1-2-4', '1-5'].forEach(function (id) { if (KH[id] && KH[id].vd) vd.push(KH[id].vd); }); if (kv.vd) vd.push(kv.vd);
+  h += '<tr' + hang('van-dung') + '><td>Giao nhiệm vụ về nhà (chọn một):' + vd.map(function (x) { return '<br>– ' + x; }).join('') + '<br>– Nhận xét chung, dặn dò.</td><td>– Ghi nhớ nhiệm vụ, thực hiện ở nhà.</td></tr></table>';
+  h += '<h3>IV. Điều chỉnh sau bài dạy</h3><div class="dc">…………………………………………………………………………………………</div></div>';
+  return h;
+}
+window.BH = { so: 1, ten: 'Chủ đề 1. Thiên nhiên và con người Đà Nẵng', key: 'cd1', MUC: MUC, TL: TL, khbd: khbd };
+</script>
+<script src="hoat-dong.js"></script>
+<script src="bai-hoc.js"></script>
+</body>
+</html>

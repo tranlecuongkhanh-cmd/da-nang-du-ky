@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sảnh · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+html, body { height: 100%; overflow: hidden; }
+body { background: #8fc6ee; }
+.top { position: absolute; left: 0; right: 0; top: 0; background: transparent; backdrop-filter: none; }
+#flat { position: fixed; inset: 0; overflow: hidden; }
+#flat { background: linear-gradient(#5aa6e6, #8fc6ee 40%, #d9c2a4 60%, #cdb291); }
+#flat img { position: absolute; display: block; max-width: none; }
+body.xoay #flat { display: none; }
+body:not(.xoay) .edge, body:not(.xoay) .hint { display: none !important; }
+.mode { position: fixed; right: 14px; bottom: 16px; z-index: 6; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: #163E7A; font: 700 .95rem var(--font-b); padding: 10px 16px; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(0,0,0,.5); }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.hs { position: fixed; left: 0; top: 0; width: 230px; height: 230px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 3; border-radius: 30px; transform-origin: 50% 50%; }
+.hs { border-radius: 50%; transition: background .25s, box-shadow .25s; }
+.hs::before { content: ""; position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,230,120,0) 0%, rgba(255,230,120,.05) 38%, rgba(255,214,90,.75) 58%, rgba(255,200,70,.4) 76%, rgba(255,190,60,0) 100%); opacity: 0; transform: scale(.7); transition: opacity .3s, transform .4s; pointer-events: none; filter: blur(6px); }
+.hs:hover::before, .hs:focus-visible::before, .hs.sang::before { opacity: 1; transform: scale(1); animation: toa 2.2s ease-in-out infinite; }
+@keyframes toa { 50% { transform: scale(1.1); } }
+.hs:hover, .hs:focus-visible, .hs.sang { outline: none; }
+.hs .ten { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap; background: rgba(255,255,255,.95); color: #163E7A; font: 800 .95rem var(--font-b); padding: 4px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.hs:hover .ten, .hs:focus-visible .ten, .hs.sang .ten { opacity: 1; }
+.hs .go { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(180deg, #FFC64A, #F59E0B); color: #3a2400; font: 800 1.05rem var(--font-d); letter-spacing: .06em; padding: 8px 22px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 6px 0 #C27803, 0 14px 22px -10px rgba(0,0,0,.5); animation: nhun 1.8s ease-in-out infinite; }
+.hs:hover .go { background: linear-gradient(180deg, #FFD36B, #FFB020); }
+@keyframes nhun { 50% { transform: translateX(-50%) translateY(-4px); } }
+.bang { position: fixed; left: 0; top: 0; z-index: 3; white-space: nowrap; background: linear-gradient(#F6E2B8, #E9C98C); color: #4A2E12; border: 3px solid #8A5A2B; border-radius: 10px; padding: 6px 18px; font: 800 1.35rem var(--font-d); box-shadow: 0 8px 14px -8px rgba(0,0,0,.5); pointer-events: none; transform-origin: 50% 50%; }
+.edge { position: fixed; top: 50%; z-index: 4; border: 0; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--teal); font: 800 .95rem var(--font-b); padding: 9px 15px; cursor: pointer; box-shadow: 0 8px 18px -8px rgba(0,0,0,.5); }
+.edge.l { left: 12px; } .edge.r { right: 12px; }
+.quick { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; display: flex; gap: 6px; background: rgba(255,255,255,.92); padding: 6px; border-radius: 999px; box-shadow: 0 12px 26px -12px rgba(0,0,0,.5); }
+.quick button { border: 0; background: none; border-radius: 999px; padding: 9px 16px; font: 700 .95rem var(--font-b); color: #163E7A; cursor: pointer; white-space: nowrap; }
+.quick button.on { background: #1D63C9; color: #fff; }
+.rong { position: fixed; left: 14px; bottom: 74px; width: clamp(90px, 10vw, 140px); z-index: 4; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)); animation: bay 3.2s ease-in-out infinite; }
+@keyframes bay { 50% { transform: translateY(-8px); } }
+.bub { position: fixed; left: calc(20px + clamp(90px, 10vw, 140px)); bottom: 120px; z-index: 4; max-width: min(340px, 42vw); background: #fff; border: 3px solid #FFC529; border-radius: 18px; padding: 10px 14px; font-size: 1rem; line-height: 1.45; color: var(--ink); box-shadow: 0 12px 26px -12px rgba(0,0,0,.5); }
+.bub { cursor: pointer; }
+.bub .bo { display: inline-block; margin-left: 10px; border: 0; background: #EEF3F7; color: #476072; border-radius: 999px; padding: 2px 10px; font: 700 .8rem var(--font-b); cursor: pointer; vertical-align: middle; }
+.rong { cursor: pointer; }
+.hint { position: fixed; right: 14px; bottom: 78px; z-index: 4; background: rgba(0,0,0,.45); color: #fff; font-size: .82rem; border-radius: 10px; padding: 5px 10px; }
+.load { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #cfe7fb; color: var(--teal); font: 800 1.3rem var(--font-d); transition: opacity .6s; }
+.load.off { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .quick { left: 8px; right: 8px; transform: none; overflow-x: auto; } .bub { display: none; } .hint { display: none; } .rong { bottom: 70px; } .hs .bang { font-size: .95rem; } .hs .go { font-size: .9rem; padding: 6px 14px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="flat"><img id="fimg" src="sanh/pano-sanh.webp" alt="Sảnh: Khám phá, Thư viện, Góc trải nghiệm, Hồ sơ học tập"></div>
+<canvas id="c" hidden></canvas>
+<button type="button" class="mode" id="mode">🖼 Xem phẳng</button>
+<div id="spots"></div>
+<img class="rong" src="anh-cd1/rong-chao.webp" alt="Rồng Nhỏ">
+<div class="bub" id="bub"></div>
+<div class="hint">Kéo để nhìn quanh</div>
+<div class="quick" id="quick"></div>
+<div class="load" id="load">Đang mở sảnh…</div>
+<script src="chung.js"></script>
+<script src="giong-doc.js"></script>
+<script>DNK.header('sanh.html');</script>
+<script type="module">
+import * as THREE from 'three';
+const PH = DNK.phien() || {}, GV = PH.vaitro === 'gv';
+const ANH = GV ? 'sanh/pano-sanh-gv.webp' : 'sanh/pano-sanh.webp';
+if (GV) document.getElementById('fimg').src = ANH;
+// Vị trí trên ảnh 360° (u: ngang 0–1, v: dọc 0–1) của 4 khu
+const SPOTS = [
+  { id: 'kp', ten: 'Khám phá', u: .2, v: .52, href: 'chu-de.html', noi: 'Khám phá: ba ngọn núi của ba chủ đề đang chờ bạn chinh phục!' },
+  { id: 'tv', ten: 'Thư viện', u: .44, v: .5, href: 'thu-vien.html', noi: 'Thư viện: ảnh, video, bản đồ và sổ tay kiến thức về Đà Nẵng.' },
+  { id: 'tn', ten: 'Góc trải nghiệm', u: .58, v: .5, href: 'trai-nghiem.html', noi: 'Góc trải nghiệm: vừa chơi trò chơi vừa vận dụng điều đã học.' },
+  GV ? { id: 'lop', ten: 'Lớp của tôi', u: .8, v: .51, href: 'lop-hoc.html', noi: 'Lớp của tôi: tạo lớp, phát mã lớp và xem kết quả của học sinh.' }
+     : { id: 'kt', ten: 'Hồ sơ học tập', u: .8, v: .51, href: 'kiem-tra.html', noi: 'Hồ sơ học tập: làm bài kiểm tra chủ đề và xem mình tiến bộ thế nào.' }
+];
+const CHAO = 'Chào bạn! Hôm nay bạn muốn đến khu nào?';
+const bub = document.getElementById('bub'); bub.textContent = CHAO;
+/* Lời giới thiệu sảnh của Rồng Nhỏ: [khu được nhắc tới, lời thoại] */
+const GT = [
+  [-1, 'Xin chào! Rồng Nhỏ chào mừng bạn đến với sảnh Đà Nẵng Du Ký bên bờ sông Hàn.'],
+  [-1, 'Ở đây có bốn khu. Bạn bấm vào tấm biển nào thì sẽ đến khu đó nhé.'],
+  [0, 'Khám phá: leo ba ngọn núi tri thức để học về thiên nhiên, con người, lịch sử, văn hóa và di sản Đà Nẵng.'],
+  [1, 'Thư viện: xem lại tranh ảnh, video, sa bàn và mô hình 3D.'],
+  [2, 'Góc trải nghiệm: tham gia các hoạt động và trò chơi về quê hương.'],
+  [3, GV ? 'Lớp của tôi: tạo lớp, phát mã lớp cho học sinh và xem kết quả bài kiểm tra.' : 'Hồ sơ học tập: làm bài kiểm tra chủ đề để xem mình đã nhớ được bao nhiêu điều.'],
+  [-1, 'Kéo màn hình để nhìn quanh sảnh. Bắt đầu hành trình thôi!']
+];
+let gtI = -1, gtTok = 0;
+const cho = ms => new Promise(r => setTimeout(r, ms));
+function gtKet() { gtI = -1; gtTok++; try { GiongDoc.stop(); } catch (e) {} SPOTS.forEach(s => s.el && s.el.classList.remove('gt')); bub.textContent = CHAO; }
+function gtNoi(i) {
+  if (i >= GT.length) { gtKet(); return; }
+  gtI = i; const tok = ++gtTok, [k, t] = GT[i];
+  bub.innerHTML = ''; bub.append(t); const bo = document.createElement('button'); bo.type = 'button'; bo.className = 'bo'; bo.textContent = 'Bỏ qua'; bo.onclick = e => { e.stopPropagation(); gtKet(); }; bub.append(bo);
+  SPOTS.forEach((s, j) => s.el && s.el.classList.toggle('gt', j === k));
+  if (k >= 0) { if (XOAY) turn(k, true); }
+  Promise.all([GiongDoc.speak(t), cho(Math.max(2600, t.length * 62))]).then(() => { if (tok === gtTok) gtNoi(i + 1); });
+}
+bub.onclick = () => { if (gtI >= 0) gtNoi(gtI + 1); };
+document.querySelector('.rong').onclick = () => gtNoi(0);
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(85, 1, 1, 1100);
+const g = new THREE.SphereGeometry(500, 72, 48); g.scale(-1, 1, 1);
+const tex = new THREE.TextureLoader().load(ANH);
+const fimg = document.querySelector('#flat img'); fimg.complete ? document.getElementById('load').classList.add('off') : fimg.onload = () => document.getElementById('load').classList.add('off');
+tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex })));
+const dir = (u, v) => { const th = v * Math.PI, ph = u * Math.PI * 2; return new THREE.Vector3(Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)); };
+const yawOf = u => { const d = dir(u, .5); return Math.atan2(d.z, d.x); };
+let XOAY = false, yaw = yawOf(.5), pitch = .1, fov = 85, drag = null, idle = performance.now(), goal = null;
+
+// điểm đến
+const box = document.getElementById('spots'), quick = document.getElementById('quick');
+SPOTS.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.setAttribute('aria-label', 'Vào ' + s.ten);
+  b.innerHTML = '<span class="ten">' + s.ten + '</span>';
+  if (s.bang) { const t = document.createElement('div'); t.className = 'bang'; t.textContent = s.ten; box.appendChild(t); s.bEl = t; s.bD = dir(s.bang[0], s.bang[1]); }
+  b.onclick = () => { location.href = s.href; };
+  b.onmouseenter = b.onfocus = () => { if (gtI < 0) bub.textContent = s.noi; };
+  b.onmouseleave = b.onblur = () => { if (gtI < 0) bub.textContent = CHAO; };
+  box.appendChild(b);
+  const e = document.createElement('button'); e.type = 'button'; e.className = 'edge'; e.style.display = 'none'; box.appendChild(e);
+  e.onclick = () => turn(i);
+  s.el = b; s.edge = e; s.d = dir(s.u, s.v);
+  const q = document.createElement('button'); q.type = 'button'; q.textContent = s.ten; q.onclick = () => { if (!XOAY || q.classList.contains('on')) location.href = s.href; else turn(i); }; quick.appendChild(q); s.q = q;
+});
+function turn(i, im) { goal = { yaw: yawOf(SPOTS[i].u), t0: performance.now(), y0: yaw }; let d = goal.yaw - yaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.d = d; if (!im) { if (gtI >= 0) gtKet(); bub.textContent = SPOTS[i].noi + ' Bấm vào để vào nhé.'; } idle = performance.now(); }
+
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; goal = null; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointermove', e => { if (!drag) return; const k = fov / innerHeight * Math.PI / 180; yaw = drag.yaw + (e.clientX - drag.x) * k; pitch = Math.max(-.6, Math.min(.9, drag.pitch + (e.clientY - drag.y) * k)); idle = performance.now(); });
+canvas.addEventListener('pointerup', () => { drag = null; canvas.style.cursor = 'grab'; idle = performance.now(); });
+canvas.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(50, Math.min(100, fov + (e.deltaY > 0 ? 4 : -4))); }, { passive: false });
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') yaw -= .12; if (e.key === 'ArrowRight') yaw += .12; idle = performance.now(); });
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const v3 = new THREE.Vector3(), fw = new THREE.Vector3();
+let last = performance.now();
+// Toàn cảnh phẳng: cả 4 khu hiện cùng lúc
+function flat() {
+  const W = innerWidth, H = innerHeight, iw = fimg.naturalWidth || 2576, ih = fimg.naturalHeight || 1288, top = 64, bot = 70;
+  // phóng sao cho dải giữa (v .33–.76) lấp chiều cao còn lại, nhưng không nhỏ hơn chiều rộng màn hình phần u .12–.88
+  const k = Math.min((H - top - bot) / (ih * .43), W / (iw * .74));
+  const w = iw * k, h = ih * k; fimg.style.width = w + 'px'; fimg.style.height = h + 'px';
+  const cy = top + (H - top - bot) / 2, oy = Math.min(0, Math.max(H - h, cy - h * .545)), ox = W / 2 - w / 2;
+  fimg.style.transform = 'none'; fimg.style.left = ox + 'px'; fimg.style.top = oy + 'px';
+  const sc = Math.max(.7, Math.min(1.6, w / 2576 * 1.9));
+  SPOTS.forEach(s => { s.el.style.display = ''; s.el.style.transform = `translate(${ox + s.u * w - 115}px, ${oy + s.v * h - 115}px) scale(${sc})`; s.edge.style.display = 'none'; s.el.classList.toggle('sang', gtI >= 0 && GT[gtI][0] === SPOTS.indexOf(s));
+    if (s.bEl) { s.bEl.style.display = ''; s.bEl.style.transform = `translate(${ox + s.bang[0] * w}px, ${oy + s.bang[1] * h}px) translate(-50%, -50%) scale(${sc})`; } s.q.classList.remove('on'); });
+}
+function datXoay(x) { XOAY = x; document.body.classList.toggle('xoay', XOAY); canvas.hidden = !XOAY; document.getElementById('mode').textContent = XOAY ? '🖼 Xem phẳng' : '🔄 Xoay 360°'; }
+document.getElementById('mode').onclick = function () { datXoay(!XOAY); if (gtI < 0) bub.textContent = XOAY ? 'Kéo để nhìn quanh sảnh nhé!' : CHAO; };
+datXoay(true);
+if (!DNK.get('sanh-gt', 0)) { DNK.set('sanh-gt', 1); setTimeout(() => gtNoi(0), 900); }
+function loop(now) {
+  if (!XOAY) { flat(); requestAnimationFrame(loop); return; }
+  const dt = Math.min(50, now - last); last = now;
+  if (goal) { const p = Math.min(1, (now - goal.t0) / 900), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; yaw = goal.y0 + goal.d * e; if (p >= 1) goal = null; }
+  else if (!drag && now - idle > 6000) yaw += dt * .00003;
+  camera.fov = fov; camera.updateProjectionMatrix();
+  fw.set(Math.cos(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch));
+  camera.lookAt(fw); renderer.render(scene, camera);
+  const w = innerWidth, h = innerHeight, sc = Math.max(.6, Math.min(1.5, (85 / fov) * Math.min(1, h / 820) * 1.1));
+  let best = -1, bd = 9;
+  SPOTS.forEach((s, i) => {
+    v3.copy(s.d).multiplyScalar(400).project(camera);
+    const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.2;
+    s.el.style.display = vis ? '' : 'none';
+    if (vis) { s.el.style.transform = `translate(${(v3.x + 1) / 2 * w - 115}px, ${(1 - v3.y) / 2 * h - 115}px) scale(${sc})`; if (Math.abs(v3.x) < bd) { bd = Math.abs(v3.x); best = i; } }
+    if (s.bEl) { v3.copy(s.bD).multiplyScalar(400).project(camera); const bv = v3.z < 1 && Math.abs(v3.x) < 1.1; s.bEl.style.display = bv ? '' : 'none'; if (bv) s.bEl.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -50%) scale(${sc})`; }
+    if (!vis) { let a = Math.atan2(s.d.z, s.d.x) - yaw; while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; const r = a > 0; s.edge.className = 'edge ' + (r ? 'r' : 'l'); s.edge.textContent = r ? s.ten + ' ▶' : '◀ ' + s.ten; s.edge.style.top = (44 + i * 6) + '%'; s.edge.style.display = ''; }
+    else s.edge.style.display = 'none';
+  });
+  SPOTS.forEach((s, i) => { const on = gtI >= 0 ? GT[gtI][0] === i : i === best && bd < .35; s.q.classList.toggle('on', on); s.el.classList.toggle('sang', on); });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+setTimeout(() => document.getElementById('load').classList.add('off'), 6000);
+</script>
+</body>
+</html>

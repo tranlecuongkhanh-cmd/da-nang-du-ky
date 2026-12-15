@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script>(function(){try{if(!localStorage.getItem('dnk-phien')){var u=new URL('index.html#dang-nhap',location.href).href;try{(window.top!==window?window.top:window).location.replace(u)}catch(e){location.replace(u)}}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chủ đề · Đà Nẵng Du Ký</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pangolin&display=swap" rel="stylesheet">
+<style>
+  /* Bố cục: dùng tranh minh hoạ của giáo viên làm khung cảnh. Mỗi mỏm núi trong tranh gắn một chủ đề:
+     Mỗi mỏm đá là một chủ đề: dải băng cuộn ghi tên ở đỉnh, nút THAM GIA ở chân núi.
+     Menu, màu, phông chữ giống trang chủ. */
+  :root {
+    --sky-top: #FBEED9;
+    --sky-low: #FBF4E4;
+    --paper: #FBEED9;
+    --teal: #1F5E73;
+    --gold-line: #D9A845;
+    --sky: #E6F4FD;
+    --sea: #1565C0;
+    --sun: #FFC529;
+    --sun-deep: #E9A800;
+    --btn-a: #FFD45C;
+    --btn-b: #F59E0B;
+    --btn-edge: #7A3E0C;
+    --parch: #F6DFB0;
+    --parch-deep: #D9AE6A;
+    --parch-ink: #6B3A10;
+    --sand: #FBF7EE;
+    --ink: #1E3550;
+    --ink-soft: #5B7088;
+    --card: #FFFFFF;
+    --font-display: 'Baloo 2', 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+    --font-hand: 'Pangolin', 'Be Vietnam Pro', cursive;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sun-deep); outline-offset: 3px; border-radius: 12px; }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  /* ===== THANH MENU (giống trang chủ) ===== */
+  .nav-shell { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 14px 0; }
+  .nav {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 999px;
+    padding: 8px 10px 8px 14px; box-shadow: 0 10px 30px -12px rgba(21, 101, 192, 0.35);
+  }
+  .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
+  .logo-badge { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(180deg, #CDEBFB, #FFF3C9); overflow: hidden; display: grid; place-items: center; }
+  .logo-badge img { width: 54px; margin-top: 10px; }
+  .logo-text { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1; color: var(--sea); white-space: nowrap; }
+  .logo-text span { color: var(--sun-deep); }
+  .nav-links { display: flex; gap: 4px; margin: 0 auto; list-style: none; padding: 0; }
+  .nav-links a { display: flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem; color: var(--ink); padding: 8px 12px; border-radius: 999px; position: relative; }
+  .nav-links a svg { width: 18px; height: 18px; color: var(--sea); }
+  .nav-links a:hover { background: var(--sky); }
+  .nav-links a.active { color: var(--sea); }
+  .nav-links a.active::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--sun); }
+  .btn-sun {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
+    background: var(--sun); color: #fff; font-weight: 700; font-size: 0.95rem;
+    padding: 10px 20px; border-radius: 999px; text-decoration: none; flex-shrink: 0;
+    box-shadow: 0 6px 16px -6px rgba(233, 168, 0, 0.7); text-shadow: 0 1px 1px rgba(160, 110, 0, 0.35);
+  }
+  .btn-sun svg { width: 18px; height: 18px; }
+  .btn-sun:hover { background: var(--sun-deep); }
+
+  /* ===== TIÊU ĐỀ ===== */
+  .stage { position: relative; margin-top: -76px; background: var(--paper); }
+  .stage-head { padding-top: 104px; padding-bottom: 6px; }
+  .stage-head .inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .stage-head .eyebrow { font-family: var(--font-hand); color: #B9831C; font-size: 1.15rem; line-height: 1.2; }
+  .stage-head h1 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 800; color: var(--teal); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; text-shadow: 0 3px 0 rgba(217, 168, 69, 0.4); }
+  .stage-head p { margin: 0; max-width: 46ch; color: #4A5650; font-size: 0.98rem; line-height: 1.5; min-width: 0; }
+
+  /* ===== TRANH MINH HOẠ + CÁC CHỦ ĐỀ =====
+     Toạ độ --x, --y tính theo % bức tranh nên luôn bám đúng mỏm núi khi co giãn. */
+  .range-scroller { position: relative; }
+  .scene {
+    position: relative; width: 100%; max-width: 1800px; margin: 0 auto;
+    aspect-ratio: 2048 / 768;
+    background: url('chu-de-bg.webp') center / cover no-repeat;
+    container-type: inline-size;
+  }
+  .scene::before { /* hoà mép trên của tranh vào nền */
+    content: ""; position: absolute; inset: 0 0 auto; height: 8%;
+    background: linear-gradient(180deg, var(--paper), rgba(251, 238, 217, 0));
+    pointer-events: none;
+  }
+  /* vùng bấm vô hình phủ lên mỏm núi */
+  .spot { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: translate(-50%, -50%); border-radius: 45% 45% 20% 20%; z-index: 3; }
+  /* quầng sáng khi rê chuột vào mỏm núi */
+  .halo {
+    position: absolute; left: var(--x); top: var(--y); width: calc(var(--w) * 1.35); height: calc(var(--h) * 1.25);
+    transform: translate(-50%, -50%) scale(.9); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 205, 80, 0) 52%, rgba(255, 205, 80, 0.55) 72%, rgba(255, 205, 80, 0) 100%);
+    opacity: 0; pointer-events: none; z-index: 2;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .halo.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* Dải băng cuộn ghi tên chủ đề */
+  .banner {
+    position: absolute; left: var(--x); top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 15.5cqw; z-index: 5;
+    text-align: center; text-decoration: none;
+    animation: bannerBob 4.5s ease-in-out infinite; animation-delay: var(--d, 0s);
+  }
+  .banner svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+  .banner .inner { display: block; padding: 0.9cqw 2.4cqw 1.1cqw; }
+  .banner .lbl { display: block; font-family: var(--font-display); font-weight: 800; letter-spacing: 0.08em; color: #B07A1E; font-size: max(10px, 0.95cqw); line-height: 1.1; }
+  .banner .name { display: block; font-family: var(--font-display); font-weight: 800; color: var(--teal); font-size: max(12px, 1.35cqw); line-height: 1.1; text-wrap: balance; }
+  @keyframes bannerBob { 0%,100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 0.5cqw)); } }
+
+  /* Nút THAM GIA */
+  .join {
+    position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+    z-index: 7; white-space: nowrap; text-decoration: none;
+    font-family: var(--font-display); font-weight: 800; letter-spacing: 0.04em;
+    font-size: max(13px, 1.45cqw); line-height: 1; color: #fff;
+    padding: 0.85cqw 2.6cqw 0.75cqw;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--btn-a), var(--btn-b));
+    border: 0.25cqw solid var(--btn-edge);
+    box-shadow: 0 0.45cqw 0 var(--btn-edge), 0 0.9cqw 1.4cqw -0.4cqw rgba(0, 0, 0, 0.45), inset 0 0.25cqw 0 rgba(255, 255, 255, 0.55);
+    text-shadow: 0 0.15cqw 0 rgba(122, 62, 12, 0.85);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .join:hover, .join.lit { transform: translate(-50%, calc(-50% - 0.25cqw)); filter: brightness(1.06); }
+  .join:active { transform: translate(-50%, calc(-50% + 0.35cqw)); box-shadow: 0 0.1cqw 0 var(--btn-edge), 0 0.4cqw 0.8cqw -0.4cqw rgba(0, 0, 0, 0.45), inset 0 0.25cqw 0 rgba(255, 255, 255, 0.55); }
+  .join.final { background: linear-gradient(180deg, #6FC0FF, #1565C0); border-color: #0B3A75; box-shadow: 0 0.45cqw 0 #0B3A75, 0 0.9cqw 1.4cqw -0.4cqw rgba(0, 0, 0, 0.45), inset 0 0.25cqw 0 rgba(255, 255, 255, 0.5); text-shadow: 0 0.15cqw 0 rgba(11, 58, 117, 0.9); }
+
+  /* Rồng Nhỏ ở góc dưới bên trái */
+  .guide { position: absolute; left: 0.8%; bottom: 0.5%; width: 9cqw; z-index: 8; filter: drop-shadow(0 0.8cqw 1cqw rgba(60, 50, 20, 0.35)); animation: hop 3.8s ease-in-out infinite; transform-origin: bottom center; }
+  @keyframes hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.5cqw) rotate(-2deg); } }
+  .bubble {
+    position: absolute; left: 9.6%; bottom: 3%; z-index: 8;
+    width: 19cqw; background: #FFFBF0; color: var(--teal);
+    border: 0.18cqw solid var(--gold-line);
+    font-family: var(--font-hand); font-size: max(12px, 1.15cqw); line-height: 1.3;
+    padding: 0.7cqw 1.1cqw; border-radius: 1.4cqw 1.4cqw 1.4cqw 0.3cqw;
+    box-shadow: 0 0.6cqw 1.2cqw -0.5cqw rgba(60, 50, 20, 0.35);
+    transition: transform .2s ease;
+  }
+
+  .swipe-hint { display: none; }
+  .wave-bottom { display: block; width: 100%; height: 40px; background: var(--sand); }
+
+  footer svg.waves { display: block; width: 100%; height: 100px; margin-top: -10px; }
+  .foot-band { background: var(--sea); color: #E6F4FD; text-align: center; padding-block: 6px 26px; font-size: 0.88rem; }
+  .foot-band b { color: var(--sun); font-family: var(--font-display); font-size: 1.1rem; }
+
+  @media (max-width: 1080px) { .nav-links { display: none; } }
+  @media (max-width: 760px) {
+    .stage-head { padding-top: 96px; }
+    .range-scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+    .scene { width: 1000px; max-width: none; }
+    .swipe-hint { display: block; text-align: center; color: var(--teal); font-weight: 700; font-size: 0.85rem; padding-block: 2px 8px; }
+  }
+  @media (max-width: 460px) {
+    .logo-text { font-size: 1.2rem; }
+    .btn-sun .lbl { display: none; }
+    .btn-sun { padding: 10px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .banner, .guide { animation: none; }
+    .halo, .bubble, .join { transition: none; }
+  }
+  /* ===== THANH MENU TRÊN MÀN HÌNH HẸP: chỉ còn biểu tượng, hẹp hơn nữa thì gom vào nút ☰ ===== */
+  .nav { position: relative; z-index: 30; }
+  .nav-menu-btn { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(31,94,115,.18); background: #fff; color: #1F5E73; place-items: center; padding: 0; cursor: pointer; flex-shrink: 0; margin-left: auto; }
+  .nav-menu-btn svg { width: 22px; height: 22px; }
+  @media (max-width: 1080px) {
+    .nav-links { display: flex !important; gap: 2px; margin: 0 auto; }
+    .nav-links a { font-size: 0 !important; gap: 0 !important; padding: 9px 11px !important; }
+    .nav-links a svg { width: 22px !important; height: 22px !important; }
+    .nav-links a.active::after { left: 8px !important; right: 8px !important; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none !important; }
+    .nav-menu-btn { display: grid; }
+    .nav-menu-btn + .nav-actions { margin-left: 0 !important; }
+    .nav.menu-open .nav-links { display: flex !important; flex-direction: column; align-items: stretch; position: absolute; top: calc(100% + 8px); right: 8px; margin: 0; min-width: 210px; background: #fff; border-radius: 18px; padding: 8px; box-shadow: 0 18px 40px -12px rgba(21,70,100,.35); border: 1px solid rgba(31,94,115,.12); }
+    .nav.menu-open .nav-links a { font-size: 1rem !important; gap: 10px !important; padding: 11px 14px !important; }
+    .nav.menu-open .nav-links a.active::after { display: none; }
+    .nav.menu-open .nav-links a.active { background: #FFF3C9; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="nav-shell gutter">
+  <nav class="nav wrap" aria-label="Menu chính">
+    <a class="logo" href="index.html" title="Về trang chủ">
+      <span class="logo-badge"><img src="mascot.webp" alt=""></span>
+      <span class="logo-text">Đà Nẵng <span>Du Ký</span></span>
+    </a>
+    
+    <a class="btn-sun" href="sanh.html" style="margin-left:14px;margin-right:auto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="lbl">Về sảnh</span>
+    </a>
+  </nav>
+</div>
+
+<!-- Hình dải băng cuộn dùng chung cho 4 chủ đề -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F2E0B8"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D4A23F"/><stop offset=".5" stop-color="#FFF0C4"/><stop offset="1" stop-color="#C08C2E"/>
+    </linearGradient>
+    <symbol id="scroll" viewBox="0 0 300 80" preserveAspectRatio="none">
+      <path d="M22 10 Q150 2 278 10 L278 70 Q150 62 22 70 Z" fill="url(#parch)" stroke="#D9A845" stroke-width="2.5"/>
+      <rect x="6" y="4" width="20" height="72" rx="10" fill="url(#roll)" stroke="#A9782A" stroke-width="2"/>
+      <rect x="274" y="4" width="20" height="72" rx="10" fill="url(#roll)" stroke="#A9782A" stroke-width="2"/>
+    </symbol>
+    <symbol id="puff" viewBox="0 0 120 50">
+      <path d="M12 44h96a14 14 0 0 0 0-28 22 22 0 0 0-40-8 18 18 0 0 0-30 10A14 14 0 0 0 12 44z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="stage" id="chu-de">
+  <div class="stage-head gutter">
+    <div class="wrap inner">
+      <div>
+        <div class="eyebrow">Hành trình Đà Nẵng Du Ký</div>
+        <h1>Ba ngọn núi tri thức</h1>
+      </div>
+      <p>Mỗi ngọn núi là một chủ đề. Em chọn mỏm núi muốn chinh phục và bấm THAM GIA nhé!</p>
+    </div>
+  </div>
+
+  <div class="swipe-hint" aria-hidden="true">Vuốt ngang để xem cả bức tranh →</div>
+
+  <div class="range-scroller">
+    <div class="scene" role="img" aria-label="Tranh minh hoạ Đà Nẵng: các mỏm núi đá, biển, Cầu Rồng và thành phố">
+
+      <!-- ===== 4 CHỦ ĐỀ GẮN VỚI 4 MỎM NÚI TRONG TRANH =====
+           --x, --y: tâm mỏm núi (% bức tranh); --w, --h: cỡ vùng bấm.
+           Dải băng (banner) đặt trên đỉnh, nút THAM GIA đặt dưới chân núi.
+           href: trang nội dung của chủ đề (sẽ làm sau). -->
+      <div class="halo" data-i="0" style="--x:15%; --y:50%; --w:21cqw; --h:24cqw"></div>
+      <div class="halo" data-i="1" style="--x:37%; --y:52%; --w:19cqw; --h:28cqw"></div>
+      <div class="halo" data-i="2" style="--x:69.5%; --y:60%; --w:17cqw; --h:22cqw"></div>
+
+      <a class="spot" data-i="0" href="chu-de-1.html" tabindex="-1" aria-hidden="true" style="--x:15%; --y:50%; --w:18cqw; --h:15cqw"></a>
+      <a class="spot" data-i="1" href="chu-de-2.html" tabindex="-1" aria-hidden="true" style="--x:37%; --y:52%; --w:15cqw; --h:19cqw"></a>
+      <a class="spot" data-i="2" href="chu-de-3.html" tabindex="-1" aria-hidden="true" style="--x:69.5%; --y:60%; --w:14cqw; --h:14cqw"></a>
+
+      <a class="banner" data-i="0" href="chu-de-1.html" style="--x:15%; --y:31%; --d:0s">
+        <svg aria-hidden="true"><use href="#scroll"/></svg>
+        <span class="inner"><span class="lbl">CHỦ ĐỀ 1</span><span class="name">Thiên nhiên và con người Đà Nẵng</span></span>
+      </a>
+      <a class="banner" data-i="1" href="chu-de-2.html" style="--x:37%; --y:22%; --d:.6s">
+        <svg aria-hidden="true"><use href="#scroll"/></svg>
+        <span class="inner"><span class="lbl">CHỦ ĐỀ 2</span><span class="name">Lịch sử và văn hóa truyền thống</span></span>
+      </a>
+      <a class="banner" data-i="2" href="chu-de-3.html" style="--x:69.5%; --y:36%; --d:1.2s">
+        <svg aria-hidden="true"><use href="#scroll"/></svg>
+        <span class="inner"><span class="lbl">CHỦ ĐỀ 3</span><span class="name">Di sản và thắng cảnh quê hương</span></span>
+      </a>
+
+      <a class="join" data-i="0" href="chu-de-1.html" style="--x:15%; --y:67%" aria-label="Tham gia chủ đề 1: Thiên nhiên và con người">THAM GIA</a>
+      <a class="join" data-i="1" href="chu-de-2.html" style="--x:37%; --y:78%" aria-label="Tham gia chủ đề 2: Lịch sử và văn hóa truyền thống">THAM GIA</a>
+      <a class="join" data-i="2" href="chu-de-3.html" style="--x:69.5%; --y:80%" aria-label="Tham gia chủ đề 3: Di sản và thắng cảnh quê hương">THAM GIA</a>
+
+      <img class="guide" src="mascot.webp" alt="Rồng Nhỏ">
+      <div class="bubble" id="bubble" aria-live="polite">Em chọn ngọn núi nào? Rê chuột vào từng chủ đề, mình kể cho em nghe!</div>
+    </div>
+  </div>
+
+  <svg class="wave-bottom" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1440 V12 C 1200 36 900 4 640 22 S 200 30 0 10 Z" fill="#FDE8BF"/>
+  </svg>
+</main>
+
+<footer>
+  <svg class="waves" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 200 20 420 100 700 62 S 1180 20 1440 54 V110 H0 Z" fill="#FFC529" opacity=".85"/>
+    <path d="M0 78 C 260 40 520 112 820 76 S 1240 50 1440 80 V110 H0 Z" fill="#1565C0"/>
+  </svg>
+  <div class="foot-band gutter">
+    <b>Đà Nẵng Du Ký</b><br>
+    Học liệu số Giáo dục địa phương lớp 4 · Thành phố Đà Nẵng
+  </div>
+</footer>
+
+<script>
+  // ===== RỒNG NHỎ GIỚI THIỆU CHỦ ĐỀ KHI RÊ CHUỘT =====
+  // TALK: câu Rồng Nhỏ nói cho từng chủ đề. Muốn đổi lời thì sửa ở đây.
+  var TALK = [
+    'Chủ đề 1 đưa em đi xem núi rừng, sông biển và con người Đà Nẵng!',
+    'Chủ đề 2 kể chuyện lễ hội, làng nghề và các danh nhân quê mình.',
+    'Chủ đề 3 dẫn em thăm những di sản và thắng cảnh nổi tiếng.'
+  ];
+  var DEFAULT_TALK = (window.matchMedia && matchMedia('(hover: none)').matches) ? 'Em chọn ngọn núi nào? Chạm vào từng chủ đề, mình kể cho em nghe!' : 'Em chọn ngọn núi nào? Rê chuột vào từng chủ đề, mình kể cho em nghe!';
+  (function () { var bb = document.getElementById('bubble'); if (bb) bb.textContent = DEFAULT_TALK; })();
+  var bubble = document.getElementById('bubble');
+  var current = -1;
+  function setHot(i) {
+    if (i === current) return;
+    current = i;
+    document.querySelectorAll('.halo').forEach(function (el) { el.classList.toggle('on', +el.dataset.i === i); });
+    document.querySelectorAll('.join').forEach(function (el) { el.classList.toggle('lit', +el.dataset.i === i); });
+    bubble.textContent = i >= 0 ? TALK[i] : DEFAULT_TALK;
+    bubble.style.transform = i >= 0 ? 'scale(1.04)' : '';
+  }
+  document.querySelectorAll('.spot, .banner, .join').forEach(function (el) {
+    el.addEventListener('pointerenter', function () { setHot(+el.dataset.i); });
+    el.addEventListener('pointerleave', function () { setHot(-1); });
+    el.addEventListener('focus', function () { setHot(+el.dataset.i); });
+    el.addEventListener('blur', function () { setHot(-1); });
+  });
+</script>
+
+
+</body>
+</html>

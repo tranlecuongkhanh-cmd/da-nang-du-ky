@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ học tập · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+.head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.head img { width: 100px; }
+.head h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.head p { margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; }
+.cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+.panel { padding: 20px 22px; }
+.panel h2 { font-size: 1.45rem; margin-bottom: 10px; }
+.id { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.id input { flex: 1; min-width: 200px; border: 2px solid var(--line); border-radius: 14px; padding: 11px 14px; font: 600 1.05rem var(--font-b); }
+.id input:focus { outline: none; border-color: var(--sun); }
+.mode { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: .9rem; }
+.mode.lop { background: #E3F4EA; color: #24703f; } .mode.khach { background: #FFF1CC; color: #7a5600; }
+.topic { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; background: #fff; }
+.topic img { width: 84px; height: 64px; object-fit: cover; border-radius: 10px; }
+.topic div { flex: 1; } .topic b { display: block; color: var(--teal); font-size: 1.05rem; } .topic span { color: var(--muted); font-size: .9rem; }
+.topic .btn { white-space: nowrap; }
+table.cmp { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.cmp th, .cmp td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.cmp th { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.cmp td.n { text-align: center; font-weight: 700; }
+.up { color: #24703f; font-weight: 800; } .down { color: var(--coral); font-weight: 800; }
+.badge { display: inline-block; background: var(--leaf); color: #fff; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .9rem; margin-top: 8px; }
+.gvbox { display: none; margin-top: 18px; background: #EAF3F6; border-radius: 18px; padding: 16px 18px; }
+html[data-role=gv] .gvbox { display: block; }
+/* màn làm bài */
+.quiz { position: fixed; inset: 0; z-index: 70; background: var(--bg); display: none; flex-direction: column; }
+.quiz.on { display: flex; }
+.qtop { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #fff; }
+.qtop b { font: 800 1.2rem var(--font-d); color: var(--teal); }
+.prog { flex: 1; height: 12px; border-radius: 8px; background: #E7EEF0; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--sun); transition: width .4s; }
+.qbody { flex: 1; overflow: auto; display: grid; place-items: center; padding: 18px; }
+.q { width: min(980px, 100%); }
+.q .part { color: var(--sun-d); font-weight: 800; letter-spacing: .05em; font-size: .85rem; text-transform: uppercase; }
+.q h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); margin: 6px 0 16px; }
+.q .pic { display: block; width: min(560px, 100%); aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; margin: 0 auto 16px; box-shadow: var(--shadow); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.opt { border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 14px 16px; font: 700 clamp(1.02rem, 1.6vw, 1.2rem) var(--font-b); color: var(--ink); text-align: left; display: flex; gap: 10px; align-items: center; }
+.opt:hover { border-color: var(--sun); }
+.opt i { font-style: normal; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: #EEF3F4; display: grid; place-items: center; color: var(--teal); font-weight: 800; }
+.opt.ok { border-color: var(--leaf); background: #E9F7EE; } .opt.ok i { background: var(--leaf); color: #fff; }
+.opt.no { border-color: var(--coral); background: #FDEDE8; } .opt.no i { background: var(--coral); color: #fff; }
+.opt[disabled] { cursor: default; }
+.fb { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 1.05rem; line-height: 1.5; display: none; }
+.fb.on { display: block; } .fb.ok { background: #E9F7EE; } .fb.no { background: #FDEDE8; }
+.qfoot { padding: 12px 18px; border-top: 1px solid var(--line); background: #fff; display: flex; justify-content: flex-end; gap: 10px; }
+.res { text-align: center; width: min(820px, 100%); }
+.res img { width: 130px; }
+.res .big { font: 800 clamp(3rem, 8vw, 5rem) var(--font-d); color: var(--teal); line-height: 1; }
+.res .rv { text-align: left; margin-top: 16px; }
+.res .rv a { color: var(--teal); font-weight: 700; }
+.send { margin-top: 10px; font-size: .95rem; color: var(--muted); }
+@media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .topic { flex-wrap: wrap; } .topic img { width: 64px; height: 52px; } .topic div { flex: 1 1 calc(100% - 80px); } .topic .btn { margin-left: 76px; } .head { gap: 10px; } .head img { width: 64px; } }
+.lopnote { margin: 6px 0 0; font-weight: 600; color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="anh-cd1/rong-kinh-lup.webp" alt=""><div><h1>Hồ sơ học tập</h1><p>Làm bài kiểm tra sau mỗi chủ đề. Lần đầu được lưu lại, các lần sau so sánh để thấy em tiến bộ.</p><p class="lopnote" id="lopNote"></p></div></div>
+  <div class="cols">
+    <section class="card panel">
+      <h2>Bài kiểm tra chủ đề</h2>
+      <div class="id"><span class="mode" id="mode"></span><input id="ten" maxlength="40" placeholder="Nhập họ và tên của em" autocomplete="name"></div>
+      <div id="topics"></div>
+    </section>
+    <section class="card panel" id="ho-so" style="scroll-margin-top:90px">
+      <h2>Tiến bộ của em</h2>
+      <div id="hoso"></div>
+      <p style="margin-top:14px"><button class="btn ghost" type="button" id="xoa">Xóa kết quả trên máy này</button></p>
+    </section>
+  </div>
+  <div class="gvbox"><h2 style="font-size:1.3rem">Dành cho thầy cô</h2><p style="margin:6px 0 12px;line-height:1.55">Kết quả bài kiểm tra chủ đề của học sinh vào lớp bằng mã lớp được gửi về trang Lớp của tôi. Mỗi thầy cô chỉ xem được lớp của mình.</p><a class="btn teal" href="lop-hoc.html">Mở Lớp của tôi ›</a></div>
+</div>
+<div class="quiz" id="quiz">
+  <div class="qtop"><b id="qtt">Bài kiểm tra</b><div class="prog"><i id="qpr"></i></div><span id="qno" class="muted"></span><button class="btn ghost" type="button" id="qx">✕ Thoát</button></div>
+  <div class="qbody"><div class="q" id="q"></div></div>
+  <div class="qfoot" id="qfoot"></div>
+</div>
+<script src="chung.js"></script>
+<script src="firebase-cau-hinh.js"></script>
+<script src="tai-khoan.js"></script>
+<script>
+DNK.header('kiem-tra.html');
+var esc = DNK.esc;
+/* Bộ câu Luyện tập Chủ đề 1 (lấy từ Luyện tập cũ: câu 2, 3, 5, 6, 8) */
+var BO = {
+  cd1: { t: 'Chủ đề 1 · Thiên nhiên và con người Đà Nẵng', img: 'son-tra', parts: [
+    { k: 'mcq', t: 'Vị trí và hành chính', link: ['1-1', 'Vị trí địa lí'], qs: [
+      { q: 'Thành phố Đà Nẵng nằm ở khu vực nào của nước ta?', o: ['Trung du và miền núi phía Bắc', 'Nam Trung Bộ', 'Bắc Trung Bộ'], a: 1 },
+      { q: 'Thành phố Đà Nẵng mới được thành lập từ ngày nào?', o: ['01/01/2025', '01/7/2025', '02/9/2025'], a: 1 },
+      { q: 'Trung tâm thành phố Đà Nẵng đặt tại phường nào?', o: ['Sơn Trà', 'Hải Châu', 'Hội An'], a: 1 },
+      { q: 'Thành phố Đà Nẵng có bao nhiêu đơn vị hành chính cấp xã?', o: ['64', '94', '124'], a: 1 } ] },
+    { k: 'img', t: 'Cảnh thiên nhiên', link: ['1-2-1', 'Địa hình'], qs: [
+      { q: 'Đây là cảnh nào?', img: 'song-han', o: ['Sông Hàn', 'Bà Nà', 'Hồ Phú Ninh', 'Bán đảo Sơn Trà'], a: 0 },
+      { q: 'Đây là cảnh nào?', img: 'ba-na', o: ['Sông Hàn', 'Bà Nà', 'Hồ Phú Ninh', 'Bán đảo Sơn Trà'], a: 1 },
+      { q: 'Đây là cảnh nào?', img: 'ho-phu-ninh', o: ['Sông Hàn', 'Bà Nà', 'Hồ Phú Ninh', 'Bán đảo Sơn Trà'], a: 2 },
+      { q: 'Đây là cảnh nào?', img: 'son-tra', o: ['Sông Hàn', 'Bà Nà', 'Hồ Phú Ninh', 'Bán đảo Sơn Trà'], a: 3 } ] },
+    { k: 'tf', t: 'Dân cư và con người', link: ['1-3', 'Dân cư và con người'], qs: [
+      { q: 'Ở Đà Nẵng chỉ có người Kinh sinh sống.', o: ['Đúng', 'Sai'], a: 1, why: 'Còn có người Cơ Tu, Xơ Đăng, Tày, Giẻ Triêng, Cor, Chăm…' },
+      { q: 'Người Cơ Tu, Xơ Đăng, Chăm là những dân tộc cùng sinh sống ở Đà Nẵng.', o: ['Đúng', 'Sai'], a: 0, why: 'Các dân tộc anh em cùng sinh sống lâu đời.' },
+      { q: 'Các dân tộc ở Đà Nẵng sống tách biệt, không đoàn kết với nhau.', o: ['Đúng', 'Sai'], a: 1, why: 'Các dân tộc cùng chung sống đoàn kết.' },
+      { q: 'Người dân Đà Nẵng chân chất, thật thà, cần cù và giàu tình cảm.', o: ['Đúng', 'Sai'], a: 0, why: 'Đó là cốt cách của người dân xứ Quảng.' } ] },
+    { k: 'mcq', t: 'Dân số', link: ['1-3', 'Dân cư và con người'], qs: [
+      { q: 'Dân số thành phố Đà Nẵng (tính đến ngày 01/7/2025) khoảng bao nhiêu người?', o: ['Khoảng 1,5 triệu người', 'Hơn 3 triệu người', 'Khoảng 5 triệu người'], a: 1, why: 'Dân số thành phố hơn 3,065 triệu người.' } ] },
+    { k: 'img', t: 'Hoạt động kinh tế', link: ['1-4', 'Hoạt động kinh tế'], qs: [
+      { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'rau-thuy-canh', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 0 },
+      { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'kcn-hoa-cam', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 1 },
+      { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'my-khe', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 2 },
+      { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'tau-thuyen', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 3 } ] }
+  ] }
+};
+var TOPICS = [
+  ['cd1', 'Chủ đề 1', 'Thiên nhiên và con người Đà Nẵng', 'card-c1', '17 câu · khoảng 10 phút'],
+  ['cd2', 'Chủ đề 2', 'Lịch sử và văn hóa truyền thống', 'card-c2', 'Đang chuyển sang khu này – tạm làm ở trang luyện tập', 'chude2.html?nhung=1#luyen-tap'],
+  ['cd3', 'Chủ đề 3', 'Di sản và thắng cảnh quê hương', 'card-c3', 'Đang soạn']
+];
+var PH = DNK.phien() || {}, lop = PH.lop || null, tenEl = document.getElementById('ten');
+tenEl.value = PH.ten || ''; tenEl.readOnly = true; tenEl.title = 'Đăng xuất để đổi';
+document.getElementById('mode').className = 'mode ' + (lop ? 'lop' : 'khach');
+document.getElementById('mode').textContent = lop ? '👥 Lớp ' + lop.ten + ' · mã ' + lop.ma : PH.vaitro === 'gv' ? '👩‍🏫 Giáo viên làm thử – chỉ lưu trên máy này' : '🧳 Học tự do – kết quả chỉ lưu trên máy này';
+var KQKEY = 'kq:' + (lop ? lop.ma + ':' + PH.stt : (PH.vaitro || 'hs'));
+function KQ() { return DNK.get(KQKEY, {}); }
+function paintTopics() {
+  document.getElementById('topics').innerHTML = TOPICS.map(function (t) {
+    var r = KQ()[t[0]], st = r ? 'Đã làm ' + r.n + ' lần' : '';
+    var act = BO[t[0]] ? '<button class="btn" type="button" data-go="' + t[0] + '">' + (r ? 'Làm lại' : 'Bắt đầu') + '</button>' : (t[5] ? '<a class="btn ghost" href="' + t[5] + '">Mở bài</a>' : '<span class="muted">Sắp có</span>');
+    return '<div class="topic"><img src="' + t[3] + '.webp" alt=""><div><b>' + t[1] + ': ' + t[2] + '</b><span>' + t[4] + (st ? ' · ' + st : '') + '</span></div>' + act + '</div>';
+  }).join('');
+}
+function pct(r) { return Math.round(r.dung / r.tong * 100); }
+function diem(r) { return (Math.round(r.dung / r.tong * 100) / 10).toLocaleString('vi-VN'); }
+function cmpTable(id) {
+  var r = KQ()[id]; if (!r) return '';
+  var a = r.a, b = r.b, parts = BO[id].parts;
+  var h = '<table class="cmp"><tr><th>Phần</th><th style="text-align:center">Lần 1</th>' + (b ? '<th style="text-align:center">Lần gần nhất</th><th></th>' : '') + '</tr>';
+  parts.forEach(function (p, i) {
+    var x = a.p[i] + '/' + p.qs.length, y = b ? b.p[i] + '/' + p.qs.length : '', d = b ? b.p[i] - a.p[i] : 0;
+    h += '<tr><td>' + esc(p.t) + '</td><td class="n">' + x + '</td>' + (b ? '<td class="n">' + y + '</td><td>' + (d > 0 ? '<span class="up">▲ +' + d + '</span>' : d < 0 ? '<span class="down">▼ ' + d + '</span>' : '–') + '</td>' : '') + '</tr>';
+  });
+  h += '<tr><td><b>Điểm</b></td><td class="n">' + diem(a) + '</td>' + (b ? '<td class="n">' + diem(b) + '</td><td></td>' : '') + '</tr></table>';
+  if (b && b.dung > a.dung) h += '<span class="badge">🌟 Em đã tiến bộ so với lần 1!</span>';
+  else if (b && b.dung === a.dung && b.dung === b.tong) h += '<span class="badge">🌟 Hai lần đều đúng hết, giỏi quá!</span>';
+  return h;
+}
+function paintHoso() {
+  var k = KQ(), h = '';
+  Object.keys(BO).forEach(function (id) { if (!k[id]) return; h += '<p style="margin:4px 0 8px"><b style="color:var(--teal)">' + esc(BO[id].t) + '</b><br><span class="muted">Lần 1: ' + new Date(k[id].a.at).toLocaleString('vi-VN') + (k[id].b ? ' · Lần gần nhất (lần ' + k[id].n + '): ' + new Date(k[id].b.at).toLocaleString('vi-VN') : '') + '</span></p>' + cmpTable(id); });
+  document.getElementById('hoso').innerHTML = h || '<p class="muted">Em chưa làm bài kiểm tra nào. Kết quả lần đầu sẽ được lưu ở đây.</p>';
+}
+function twice(b, msg, fn) { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = b.dataset.txt; fn(); return; } b.dataset.txt = b.textContent; b.dataset.arm = 1; b.textContent = msg; setTimeout(function () { if (b.dataset.arm) { delete b.dataset.arm; b.textContent = b.dataset.txt; } }, 4000); }
+document.getElementById('xoa').onclick = function () { twice(this, 'Bấm lần nữa để xóa', function () { DNK.set(KQKEY, {}); paintTopics(); paintHoso(); }); };
+
+/* ---- làm bài ---- */
+var quiz = document.getElementById('quiz'), qEl = document.getElementById('q'), foot = document.getElementById('qfoot'), S = null;
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function start(id) {
+    var B = BO[id], list = [];
+  B.parts.forEach(function (p, pi) { p.qs.forEach(function (q) { list.push({ pi: pi, q: q }); }); });
+  // giữ thứ tự các phần, xáo câu trong từng phần
+  var byPart = B.parts.map(function (_, pi) { return shuffle(list.filter(function (x) { return x.pi === pi; })); });
+  S = { id: id, B: B, list: [].concat.apply([], byPart), i: 0, right: B.parts.map(function () { return 0; }), wrong: [] };
+  document.getElementById('qtt').textContent = 'Bài kiểm tra · ' + B.t.split(' · ')[0];
+  quiz.classList.add('on'); document.body.style.overflow = 'hidden'; show();
+}
+function show() {
+  var it = S.list[S.i], q = it.q, p = S.B.parts[it.pi];
+  document.getElementById('qpr').style.width = (S.i / S.list.length * 100) + '%';
+  document.getElementById('qno').textContent = 'Câu ' + (S.i + 1) + '/' + S.list.length;
+  var order = q.o.map(function (_, j) { return j; }); if (p.k !== 'tf') shuffle(order);
+  qEl.innerHTML = '<div class="part">' + esc(p.t) + '</div><h2>' + esc(q.q) + '</h2>' + (q.img ? '<img class="pic" src="anh-cd1/' + q.img + '.webp" alt="">' : '') +
+    '<div class="opts">' + order.map(function (j, n) { return '<button class="opt" type="button" data-j="' + j + '"><i>' + 'ABCD'[n] + '</i>' + esc(q.o[j]) + '</button>'; }).join('') + '</div><div class="fb" id="fb"></div>';
+  foot.innerHTML = '';
+  qEl.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { pick(+b.dataset.j); }; });
+}
+function pick(j) {
+  var it = S.list[S.i], q = it.q, ok = j === q.a;
+  qEl.querySelectorAll('.opt').forEach(function (b) { b.disabled = true; var k = +b.dataset.j; if (k === q.a) b.classList.add('ok'); else if (k === j) b.classList.add('no'); });
+  if (ok) S.right[it.pi]++; else S.wrong.push(it.pi);
+  var fb = document.getElementById('fb'); fb.className = 'fb on ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = (ok ? '✅ Chính xác!' : '❌ Chưa đúng. Đáp án: <b>' + esc(q.o[q.a]) + '</b>.') + (q.why ? ' ' + esc(q.why) : '');
+  foot.innerHTML = '<button class="btn teal" type="button" id="nx">' + (S.i < S.list.length - 1 ? 'Câu tiếp ›' : 'Xem kết quả') + '</button>';
+  document.getElementById('nx').onclick = function () { S.i++; if (S.i < S.list.length) show(); else done(); };
+  document.getElementById('nx').focus();
+}
+function done() {
+  var tong = S.list.length, dung = S.right.reduce(function (a, b) { return a + b; }, 0);
+  var rec = { at: Date.now(), dung: dung, tong: tong, p: S.right.slice() };
+  var k = KQ(), lan; if (!k[S.id]) { k[S.id] = { n: 1, a: rec }; lan = 1; } else { lan = ++k[S.id].n; k[S.id].b = rec; }
+  DNK.set(KQKEY, k);
+  document.getElementById('qpr').style.width = '100%';
+  var weak = []; S.B.parts.forEach(function (p, i) { if (S.right[i] < p.qs.length) weak.push(p); });
+  var pose = dung === tong ? 'rong-vui' : dung >= tong * .7 ? 'rong-chao' : 'rong-ngac-nhien';
+  qEl.innerHTML = '<div class="res"><img src="anh-cd1/' + pose + '.webp" alt=""><div class="big">' + diem(rec) + '<small style="font-size:.35em"> điểm</small></div><p style="font-size:1.15rem;margin:6px 0">Em làm đúng ' + dung + '/' + tong + ' câu · Lần làm thứ ' + lan + '</p>' +
+    (lan > 1 ? '<div style="text-align:left;margin-top:14px">' + cmpTable(S.id) + '</div>' : '<p class="muted">Đây là kết quả lần 1, được lưu lại để so sánh với các lần sau.</p>') +
+    (weak.length ? '<div class="rv card" style="padding:14px 18px"><b>Em nên ôn lại:</b><ul style="margin:6px 0 0;line-height:1.7">' + weak.map(function (p) { return '<li>' + esc(p.t) + ' – <a href="chu-de-1.html#' + p.link[0] + '">' + esc(p.link[1]) + ' ›</a></li>'; }).join('') + '</ul></div>' : '') +
+    '<p class="send" id="send"></p></div>';
+  foot.innerHTML = '<button class="btn ghost" type="button" id="again">Làm lại</button><button class="btn teal" type="button" id="close">Về Hồ sơ học tập</button>';
+  document.getElementById('again').onclick = function () { start(S.id); };
+  document.getElementById('close').onclick = closeQuiz;
+  sendResult(rec, lan);
+}
+function sendResult(rec, lan) {
+  var el = document.getElementById('send');
+  if (!lop) { el.textContent = PH.vaitro === 'gv' ? 'Giáo viên làm thử: kết quả chỉ lưu trên máy này.' : 'Học tự do: kết quả chỉ lưu trên máy này.'; return; }
+  if (!TK.co()) { el.textContent = 'Trang chưa kết nối hệ thống lớp học, kết quả được lưu trên máy này.'; return; }
+  var data = { stt: PH.stt, cd: S.id, chude: S.B.t, lan: lan, dung: rec.dung, tong: rec.tong, diem: Math.round(rec.dung / rec.tong * 100) / 10, chitiet: S.B.parts.map(function (p, i) { return p.t + ': ' + rec.p[i] + '/' + p.qs.length; }).join('; ') };
+  el.textContent = 'Đang gửi kết quả cho thầy cô…';
+  TK.guiKetQua(lop.ma, data)
+    .then(function () { el.textContent = '✔ Đã gửi kết quả về lớp ' + lop.ten + '.'; })
+    .catch(function () { el.textContent = 'Chưa gửi được kết quả (máy chưa có mạng hoặc trang đang chạy ở bản xem thử). Kết quả vẫn được lưu trên máy này.'; });
+}
+function closeQuiz() { quiz.classList.remove('on'); document.body.style.overflow = ''; paintTopics(); paintHoso(); }
+document.getElementById('qx').onclick = function () { if (!S || S.i === 0 || S.i >= S.list.length) closeQuiz(); else twice(this, 'Bấm lần nữa để thoát (không lưu)', closeQuiz); };
+document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) start(g.dataset.go); });
+paintTopics(); paintHoso();
+function toHoso() { if (location.hash === '#ho-so') { var h = document.getElementById('ho-so'); h.scrollIntoView({ behavior: 'smooth' }); h.style.boxShadow = '0 0 0 4px #FFC529'; setTimeout(function () { h.style.boxShadow = ''; }, 1600); } }
+addEventListener('hashchange', function () { location.reload(); }); setTimeout(toHoso, 300);
+(function () { var P = DNK.phien() || {}, n = document.getElementById('lopNote'); if (!n || P.vaitro === 'gv') return;
+  n.textContent = P.lop ? 'Lớp ' + P.lop.ten + ' · kết quả được gửi cho thầy cô.' : 'Kết quả lưu trên máy này. Vào lớp bằng mã lớp để gửi kết quả cho thầy cô.'; })();
+</script>
+</body>
+</html>

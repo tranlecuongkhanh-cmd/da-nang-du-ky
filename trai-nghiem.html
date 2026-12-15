@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc trải nghiệm · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+body { background: #9fd8f2 url(anh-tn/nen-bien-song-han.webp) center bottom / cover fixed no-repeat; }
+body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 40%); pointer-events: none; z-index: -1; }
+.wrap > .head, h2.sec { background: rgba(255,255,255,.86); border-radius: 20px; padding: 10px 16px; display: inline-flex; box-shadow: 0 10px 24px -16px rgba(0,0,0,.5); }
+.wrap > .head { display: flex; width: fit-content; }
+.g, .nv, .form { background: rgba(255,255,255,.95); }
+/* Rồng Nhỏ giới thiệu trò chơi */
+.gt-ov { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(10,30,40,.55); padding: 16px; }
+.gt-ov[hidden] { display: none; }
+.gt-box { width: min(720px, 96vw); background: #fff; border: 4px solid #FFC529; border-radius: 28px; padding: 22px 24px; display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); animation: gtIn .35s ease; }
+@keyframes gtIn { from { transform: translateY(20px) scale(.96); opacity: 0; } }
+.gt-box img { width: 150px; animation: bayL 3s ease-in-out infinite; } @keyframes bayL { 50% { transform: translateY(-8px); } }
+.gt-box h3 { margin: 0 0 6px; font: 800 1.7rem var(--font-d); color: var(--teal); }
+.gt-box p { margin: 0 0 14px; font-size: 1.08rem; line-height: 1.6; color: var(--ink); }
+.gt-box .row { margin: 0; }
+@media (max-width: 600px) { .gt-box { grid-template-columns: 1fr; text-align: center; } .gt-box img { margin: 0 auto; width: 110px; } }
+.head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.head img { width: 100px; }
+.head h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.head p { margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; }
+h2.sec { font-size: 1.6rem; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+h2.sec small { font: 600 .95rem var(--font-b); color: var(--muted); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+.tabs button { border: 0; border-radius: 999px; padding: 10px 18px; font: 700 1rem var(--font-b); background: #fff; color: var(--teal); cursor: pointer; box-shadow: 0 6px 16px -12px rgba(0,0,0,.5); }
+.tabs button.on { background: var(--teal); color: #fff; }
+.view[hidden] { display: none !important; }
+/* 3 thẻ chủ đề */
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.th { position: relative; border: 0; padding: 0; border-radius: 24px; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3; background: #ccc center/cover; box-shadow: var(--shadow); transition: transform .15s; text-align: left; }
+.th:hover { transform: translateY(-4px); }
+.th::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.72)); }
+.th b { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; color: #fff; font: 800 clamp(1.35rem, 2.2vw, 1.75rem)/1.15 var(--font-d); text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.th i { position: absolute; right: 14px; top: 14px; z-index: 1; font-style: normal; background: rgba(255,255,255,.92); color: var(--teal); border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: .85rem; }
+.th.c1 { border-bottom: 6px solid #2E9E57; } .th.c2 { border-bottom: 6px solid #E0782B; } .th.c3 { border-bottom: 6px solid #8E5BD0; }
+.back { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; color: #163E7A; border-radius: 999px; padding: 8px 16px; font: 700 .95rem var(--font-b); cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+.g { padding: 0; border: 1px solid var(--line); background: #fff; border-radius: 20px; overflow: hidden; text-align: left; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .15s; cursor: pointer; color: inherit; text-decoration: none; }
+.g:hover { transform: translateY(-3px); }
+.g .im { aspect-ratio: 16 / 10; background: #ddd center/cover; position: relative; }
+.g .im i { position: absolute; left: 10px; top: 10px; font-style: normal; background: var(--leaf); color: #fff; font-weight: 700; font-size: .78rem; border-radius: 999px; padding: 3px 10px; }
+.g .im .dau { left: auto; right: 10px; background: #FFF3C4; color: #7A4B00; }
+.g .bd { padding: 12px 15px 16px; }
+.g b { display: block; font: 800 1.2rem var(--font-d); color: var(--teal); }
+.g span { color: var(--muted); font-size: .95rem; line-height: 1.45; display: block; margin-top: 4px; }
+.g.soon { opacity: .6; cursor: default; }
+.g.soon .im i { background: #8A98A6; }
+/* Nhiệm vụ nhí */
+.nvs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.nv { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.nv .ic { font-size: 2.2rem; } .nv b { font: 800 1.2rem var(--font-d); color: var(--teal); } .nv p { margin: 0; color: var(--muted); line-height: 1.5; }
+.nv .btn { align-self: flex-start; margin-top: auto; }
+.nv .xong { color: #1F7A4A; font-weight: 700; font-size: .9rem; }
+.form { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; box-shadow: var(--shadow); max-width: 900px; }
+.form h3 { margin: 0 0 4px; font: 800 1.6rem var(--font-d); color: var(--teal); }
+.form .q { margin: 18px 0 8px; font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+.form .q small { font-weight: 500; color: var(--muted); }
+.ops { display: flex; flex-wrap: wrap; gap: 8px; }
+.ops button { border: 2px solid #E1E8EE; background: #F8FAFC; border-radius: 14px; padding: 9px 14px; font: 600 1rem var(--font-b); cursor: pointer; color: var(--ink); }
+.ops button.on { border-color: #1D63C9; background: #E8F1FF; color: #12407F; }
+.form input[type=text], .form textarea { width: 100%; border: 2px solid #E1E8EE; border-radius: 14px; padding: 11px 14px; font: 500 1rem var(--font-b); resize: vertical; }
+.form .err { color: #C0392B; font-weight: 600; min-height: 1.2em; margin: 10px 0 0; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+/* thẻ nhiệm vụ */
+.the { width: min(640px, 100%); background: linear-gradient(160deg, #FFF8E6, #FDEBC8); border: 3px solid #F2B33D; border-radius: 24px; padding: 20px 22px; box-shadow: 0 16px 34px -20px rgba(0,0,0,.55); position: relative; }
+.the .tt { display: flex; align-items: center; gap: 12px; } .the .tt img { width: 70px; }
+.the h4 { margin: 0; font: 800 1.35rem var(--font-d); color: #8A4B08; } .the small { color: #8A6A3A; font-weight: 600; }
+.the dl { margin: 12px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; } .the dt { font-weight: 700; color: #6A4A1A; } .the dd { margin: 0; }
+.the .moc { position: absolute; right: 16px; top: 14px; transform: rotate(-12deg); border: 3px solid #C0392B; color: #C0392B; border-radius: 12px; padding: 2px 10px; font: 800 1rem var(--font-d); opacity: .85; }
+/* Hộ chiếu */
+.hc { background: linear-gradient(160deg, #1F4E79, #163E7A); color: #fff; border-radius: 26px; padding: 22px; box-shadow: var(--shadow); }
+.hc h3 { margin: 0; font: 800 1.5rem var(--font-d); color: #fff; } .hc p { margin: 4px 0 14px; opacity: .85; }
+.hc .nhom { margin-top: 14px; } .hc .nhom b { display: block; margin-bottom: 8px; font: 800 1.1rem var(--font-d); color: #FFD66B; }
+.hc .nhom b em { font-style: normal; font-size: .85rem; color: #BFE3C8; margin-left: 8px; }
+.daus { display: flex; flex-wrap: wrap; gap: 12px; }
+.dau { width: 108px; height: 108px; border-radius: 50%; border: 3px dashed rgba(255,255,255,.35); display: grid; place-items: center; text-align: center; font-size: .72rem; line-height: 1.2; padding: 10px; color: rgba(255,255,255,.55); }
+.dau span { font-size: 2rem; filter: grayscale(1); opacity: .4; display: block; }
+.dau.co { border: 3px solid #FFD66B; background: rgba(255,214,107,.15); color: #FFE9A8; transform: rotate(-8deg); }
+.dau.co span { filter: none; opacity: 1; }
+/* Bảng lớp */
+.bang { background: #8B6A43 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><circle cx="2" cy="2" r="1" fill="%23000" opacity=".08"/></svg>'); border: 10px solid #6E4E2C; border-radius: 22px; padding: 18px; min-height: 260px; box-shadow: inset 0 0 30px rgba(0,0,0,.25), var(--shadow); }
+.bang .note-mau { background: rgba(255,255,255,.9); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-size: .92rem; color: #5A3E1E; }
+.giays { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.giay { background: #FFF6B8; border-radius: 4px; padding: 14px 14px 12px; box-shadow: 0 10px 18px -10px rgba(0,0,0,.55); transform: rotate(var(--r, -1deg)); position: relative; font-size: .95rem; line-height: 1.45; }
+.giay:nth-child(3n+2) { background: #CDEFFF; } .giay:nth-child(3n) { background: #FFD9E2; }
+.giay::before { content: ""; position: absolute; left: 50%; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: #D84343; transform: translateX(-50%); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+.giay b { display: block; color: #5A3E1E; } .giay small { color: #7A6A4A; font-weight: 600; } .giay .s { position: absolute; right: 8px; bottom: 6px; }
+.giay p { margin: 6px 0 0; }
+.muted-box { background: rgba(255,255,255,.9); border-radius: 14px; padding: 14px; color: #5A3E1E; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="anh-cd1/rong-vui.webp" alt=""><div><h1>Góc trải nghiệm</h1><p>Vừa chơi vừa học, rồi mang kiến thức ra ngoài đời thật.</p></div></div>
+  <div class="tabs" id="tabs">
+    <button type="button" data-v="tc" class="on">🎮 Trò chơi học tập</button>
+    <button type="button" data-v="nv">🧭 Nhiệm vụ nhí</button>
+    <button type="button" data-v="hc">🛂 Hộ chiếu</button>
+    <button type="button" data-v="bl">📌 Bảng lớp mình</button>
+  </div>
+
+  <section class="view" id="v-tc">
+    <div id="tcRoot"><h2 class="sec">🎮 Trò chơi học tập</h2><div class="themes" id="themes"></div></div>
+    <div id="tcList" hidden><button type="button" class="back" id="tcBack">‹ Về Góc trải nghiệm</button><h2 class="sec" id="tcTen"></h2><div class="grid" id="games"></div></div>
+  </section>
+
+  <section class="view" id="v-nv" hidden>
+    <div id="nvRoot"><h2 class="sec">🧭 Nhiệm vụ nhí <small>Làm ở nhà, chỉ cần bấm chọn và gõ vài chữ</small></h2><div class="nvs" id="nvs"></div></div>
+    <div id="nvForm" hidden></div>
+  </section>
+
+  <section class="view" id="v-hc" hidden>
+    <h2 class="sec">🛂 Hộ chiếu Đà Nẵng Du Ký</h2>
+    <div class="hc" id="hc"></div>
+  </section>
+
+  <section class="view" id="v-bl" hidden>
+    <h2 class="sec">📌 Bảng lớp mình <small>Bài làm Nhiệm vụ nhí của cả lớp, thầy cô duyệt rồi mới hiện</small></h2>
+    <div class="bang" id="bang"></div>
+  </section>
+</div>
+<script src="firebase-cau-hinh.js"></script>
+<script src="tai-khoan.js"></script>
+<script src="chung.js"></script>
+<script>
+DNK.header('trai-nghiem.html');
+var PH = DNK.phien() || {}, LOP = PH.lop, GV = PH.vaitro === 'gv';
+/* ---------- Trò chơi theo chủ đề ---------- */
+var THEMES = [
+  { id: 'c1', ten: 'Phiêu lưu núi rừng – sông biển', anh: 'anh-tn/cd-nui-rung.webp', games: [
+    ['bai-bien', 'mo-hinh-moi/bai-bien.html?choi=1', 'anh-tn/tc-bai-bien.webp', 'Bãi biển xanh', 'Phân loại rác thật nhanh, trồng cây để biển xanh trở lại. Có tính giờ, tính điểm.',
+     'Ôi, bãi biển đầy rác rồi! Bạn kéo từng món rác vào đúng thùng Tái chế, Hữu cơ, Vô cơ thật nhanh, rồi trồng cây để biển xanh trở lại nhé. Đúng được cộng điểm, sai bị trừ điểm đấy!'],
+    ['san-loai', 'mo-hinh-moi/rung.html?choi=1', 'anh-tn/tc-san-loai.webp', 'Săn loài quý', 'Đọc câu đố, tìm đúng loài quý trong rừng, biển 360°.',
+     'Rừng và biển Đà Nẵng có 8 loài quý đang trốn đâu đó. Rồng Nhỏ sẽ đọc câu đố, bạn vào đúng khu rồi tìm tấm bảng có loài đó. Tìm càng nhanh càng nhiều điểm!']] },
+  { id: 'c2', ten: 'Vui hội quê hương', anh: 'anh-tn/cd-le-hoi.webp', games: [
+    ['bai-choi', 'chude2.html?choi=bai-choi', 'anh-tn/tc-bai-choi.webp', 'Bài chòi xứ Quảng', 'Nghe câu thai, gõ mõ khi thẻ của bạn có con bài – thi với các chòi bạn.',
+     'Hội bài chòi bắt đầu rồi! Bạn có 3 con bài. Nghe anh Hiệu hô câu thai, nếu thẻ của bạn có con bài đó thì gõ mõ. Chòi nào đủ 3 con bài trước sẽ được cờ thưởng!'],
+    ['dau-bep', 'tro-choi/dau-bep/index.html', 'anh-cd1/mam-mi.webp', 'Em làm đầu bếp xứ Quảng', 'Nấu mì Quảng hoặc làm bánh tráng cuốn thịt heo cùng bà Tám.',
+     'Vào bếp bà Tám thôi! Bạn chọn nấu mì Quảng hoặc làm bánh tráng cuốn thịt heo, rồi tự tay làm từng bước như đầu bếp xứ Quảng nhé.']] },
+  { id: 'c3', ten: 'Theo dấu di sản', anh: 'anh-tn/cd-di-san.webp', games: [
+    ['duc-dong', 'tro-choi/duc-dong/index.html?tu=tn', 'anh-cd1/qt-xuong.webp', 'Em làm thợ đúc đồng', 'Làm khuôn, nấu đồng, rót khuôn như nghệ nhân Phước Kiều.',
+     'Mình cùng vào xưởng đúc đồng Phước Kiều nhé! Bạn chọn đúc chuông, cồng hay chiêng, rồi tự tay làm đủ 5 công đoạn như nghệ nhân.'],
+    ['cua-hang', 'chude3.html?choi=cua-hang', 'anh-tn/tc-cua-hang.webp', 'Cửa hàng đồ đồng', 'Lắng nghe khách và chọn đúng sản phẩm của làng nghề.',
+     'Hôm nay bạn làm chủ tiệm đồ đồng! Lắng nghe khách nói cần gì, rồi chọn đúng sản phẩm để bán cho khách.'],
+    ['di-san', 'chude3.html?choi=di-san', 'anh-cd1/my-son-thap-gach.webp', 'Giữ gìn di sản Mỹ Sơn', 'Tìm những hành vi chưa đúng khi tham quan di sản.',
+     'Ở khu đền tháp Mỹ Sơn có vài bạn đang làm điều chưa đúng. Bạn tìm đủ 5 hành vi sai để nhắc nhở các bạn nhé!']] }
+];
+/* ---------- Nhiệm vụ nhí ---------- */
+var NV = [
+  { id: 'nv1', chu: 'c1', ic: '🌿', ten: 'Em khám phá thiên nhiên nơi em sống', mo: 'Quan sát một cảnh thiên nhiên gần nhà (biển, sông, núi, công viên…) rồi kể lại.', moc: 'Nhà thám hiểm',
+    hoi: [
+      { k: 'a', t: 'Em quan sát cảnh nào?', ops: ['🌊 Biển', '🏞 Sông, hồ', '⛰ Núi, đồi', '🌳 Công viên', '🌾 Đồng ruộng'] },
+      { k: 'b', t: 'Tên địa điểm', go: 1, max: 60, ph: 'Ví dụ: bãi biển Mỹ Khê' },
+      { k: 'c', t: 'Em thấy gì ở đó?', nhieu: 1, ops: ['🌳 Cây xanh', '🐦 Chim', '🐟 Cá', '🦋 Côn trùng', '🌸 Hoa', '🗑 Rác'] },
+      { k: 'd', t: 'Nơi đó có sạch không?', ops: ['😊 Rất sạch', '🙂 Khá sạch', '😟 Còn nhiều rác'] },
+      { k: 'e', t: 'Em sẽ làm gì để giữ gìn nơi đó?', nhieu: 1, ops: ['Nhặt rác', 'Không xả rác', 'Trồng cây', 'Nhắc nhở người khác', 'Tiết kiệm nước'] }] },
+  { id: 'nv2', chu: 'c2', ic: '🎏', ten: 'Hỏi người thân về lễ hội quê em', mo: 'Hỏi ông bà, cha mẹ về một lễ hội, món ăn hoặc trò chơi dân gian của quê hương.', moc: 'Phóng viên nhí',
+    hoi: [
+      { k: 'a', t: 'Em đã hỏi ai?', ops: ['Ông', 'Bà', 'Bố', 'Mẹ', 'Người thân khác'] },
+      { k: 'b', t: 'Người thân kể về điều gì?', ops: ['🎉 Lễ hội', '🍜 Món ăn', '🪁 Trò chơi dân gian', '🎶 Làn điệu dân ca'] },
+      { k: 'c', t: 'Tên lễ hội, món ăn hoặc trò chơi đó', go: 1, max: 60, ph: 'Ví dụ: Lễ hội Cầu Ngư' },
+      { k: 'd', t: 'Thường diễn ra khi nào?', ops: ['Dịp Tết', 'Mùa xuân', 'Mùa hè', 'Mùa thu', 'Quanh năm'] },
+      { k: 'e', t: 'Điều người thân nhớ nhất', go: 2, max: 120, ph: 'Viết 1 câu ngắn' }] },
+  { id: 'nv3', chu: 'c3', ic: '🏛', ten: 'Em là hướng dẫn viên nhí', mo: 'Chọn một danh lam, di tích hoặc làng nghề và viết lời giới thiệu ngắn.', moc: 'Hướng dẫn viên nhí',
+    hoi: [
+      { k: 'a', t: 'Em giới thiệu địa điểm nào?', ops: ['Khu đền tháp Mỹ Sơn', 'Phố cổ Hội An', 'Làng đúc đồng Phước Kiều', 'Ngũ Hành Sơn', 'Bán đảo Sơn Trà', 'Cầu Rồng'] },
+      { k: 'b', t: 'Nơi đó có gì đặc sắc?', nhieu: 1, ops: ['Kiến trúc cổ', 'Cảnh đẹp', 'Nghề truyền thống', 'Lịch sử lâu đời', 'Di sản thế giới'] },
+      { k: 'c', t: 'Du khách cần làm gì để giữ gìn?', nhieu: 1, ops: ['Không vẽ bậy', 'Không xả rác', 'Không leo trèo', 'Giữ trật tự', 'Ủng hộ sản phẩm làng nghề'] },
+      { k: 'd', t: 'Lời giới thiệu của em', go: 2, max: 160, ph: 'Viết 1–2 câu mời mọi người đến thăm' }] }
+];
+var DAU = [['bai-bien', '🏖', 'Bãi biển xanh', 'c1'], ['san-loai', '🐒', 'Săn loài quý', 'c1'], ['nv1', '🌿', 'Nhiệm vụ thiên nhiên', 'c1'],
+  ['bai-choi', '🎴', 'Bài chòi', 'c2'], ['nv2', '🎏', 'Nhiệm vụ lễ hội', 'c2'],
+  ['duc-dong', '🔔', 'Thợ đúc đồng', 'c3'], ['cua-hang', '🏺', 'Cửa hàng đồ đồng', 'c3'], ['di-san', '🛕', 'Giữ gìn Mỹ Sơn', 'c3'], ['nv3', '🏛', 'Hướng dẫn viên', 'c3']];
+var DANH = { c1: 'Nhà thám hiểm núi rừng – sông biển', c2: 'Người giữ hồn lễ hội', c3: 'Sứ giả di sản' };
+var KD = 'dau' + (LOP ? '-' + LOP.ma + '-' + PH.stt : ''), KN = 'nv' + (LOP ? '-' + LOP.ma + '-' + PH.stt : '');
+function dau() { return DNK.get(KD, {}); }
+function dongDau(id) { var d = dau(); if (!d[id]) { d[id] = Date.now(); DNK.set(KD, d); } }
+function esc(s) { return DNK.esc(s == null ? '' : s); }
+
+/* ---------- chuyển thẻ ---------- */
+function xem(v) {
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+  ['tc', 'nv', 'hc', 'bl'].forEach(function (k) { document.getElementById('v-' + k).hidden = k !== v; });
+  if (v === 'hc') veHC(); if (v === 'bl') veBang(); if (v === 'nv') veNV();
+  history.replaceState(null, '', '#' + v);
+}
+document.getElementById('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) xem(b.dataset.v); };
+
+/* ---------- trò chơi ---------- */
+document.getElementById('themes').innerHTML = THEMES.map(function (t, i) {
+  var d = dau(), n = t.games.filter(function (g) { return g[1]; }), co = n.filter(function (g) { return d[g[0]]; }).length;
+  return '<button type="button" class="th c' + (i + 1) + '" data-th="' + i + '" style="background-image:url(' + t.anh + ')"><i>' + co + '/' + n.length + ' trò</i><b>' + t.ten + '</b></button>';
+}).join('');
+function moChuDe(i) {
+  var t = THEMES[i], d = dau();
+  document.getElementById('tcRoot').hidden = true; document.getElementById('tcList').hidden = false;
+  document.getElementById('tcTen').textContent = t.ten;
+  document.getElementById('games').innerHTML = t.games.map(function (g) {
+    var soon = !g[1];
+    return (soon ? '<div class="g soon">' : '<a class="g" href="' + g[1] + '" data-gt="' + g[0] + '"' + (/^https?:/.test(g[1]) ? ' target="_blank" rel="noopener"' : '') + '>') + '<div class="im" style="background-image:url(' + g[2] + ')"><i>' + (soon ? 'Sắp ra mắt' : 'Trò chơi') + '</i>' + (d[g[0]] ? '<i class="dau">✓ Đã có dấu</i>' : '') + '</div><div class="bd"><b>' + g[3] + '</b><span>' + g[4] + '</span></div>' + (soon ? '</div>' : '</a>');
+  }).join('');
+  history.replaceState(null, '', '#tc-' + (i + 1));
+}
+/* Rồng Nhỏ giới thiệu trò chơi trước khi chơi */
+var gtOv = document.createElement('div'); gtOv.className = 'gt-ov'; gtOv.hidden = true; document.body.appendChild(gtOv);
+function noi(t) { try { var v = speechSynthesis.getVoices().filter(function (x) { return /^vi/i.test(x.lang); })[0]; speechSynthesis.cancel(); if (!v) return; var u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; speechSynthesis.speak(u); } catch (e) {} }
+function dong() { gtOv.hidden = true; try { speechSynthesis.cancel(); } catch (e) {} }
+document.getElementById('games').addEventListener('click', function (e) {
+  var a = e.target.closest('a[data-gt]'); if (!a) return; e.preventDefault();
+  var g = null; THEMES.forEach(function (t) { t.games.forEach(function (x) { if (x[0] === a.dataset.gt) g = x; }); });
+  gtOv.innerHTML = '<div class="gt-box"><img src="anh-cd1/rong-chao.webp" alt="Rồng Nhỏ"><div><h3>' + g[3] + '</h3><p>' + g[5] + '</p><div class="row"><a class="btn teal" href="' + g[1] + '"' + (/^https?:/.test(g[1]) ? ' target="_blank" rel="noopener"' : '') + '>▶ Chơi ngay' + (/^https?:/.test(g[1]) ? ' ↗' : '') + '</a><button type="button" class="btn ghost" data-dong>Để sau</button></div></div></div>';
+  gtOv.hidden = false; gtOv.querySelector('[data-dong]').onclick = dong; if (/^https?:/.test(g[1])) gtOv.querySelector('a.btn').addEventListener('click', dong); noi(g[5]);
+});
+gtOv.addEventListener('click', function (e) { if (e.target === gtOv) dong(); });
+try { speechSynthesis.getVoices(); } catch (e) {}
+document.getElementById('themes').onclick = function (e) { var b = e.target.closest('[data-th]'); if (b) moChuDe(+b.dataset.th); };
+document.getElementById('tcBack').onclick = function () { document.getElementById('tcRoot').hidden = false; document.getElementById('tcList').hidden = true; history.replaceState(null, '', '#tc'); };
+
+/* ---------- Nhiệm vụ nhí ---------- */
+function veNV() {
+  var bl = DNK.get(KN, {});
+  document.getElementById('nvRoot').hidden = false; document.getElementById('nvForm').hidden = true;
+  document.getElementById('nvs').innerHTML = NV.map(function (n, i) {
+    return '<div class="nv"><div class="ic">' + n.ic + '</div><b>' + n.ten + '</b><p>' + n.mo + '</p>' + (bl[n.id] ? '<span class="xong">✓ Em đã hoàn thành nhiệm vụ này</span>' : '') +
+      '<button type="button" class="btn teal" data-nv="' + i + '">' + (bl[n.id] ? 'Xem thẻ nhiệm vụ' : 'Làm nhiệm vụ') + '</button></div>';
+  }).join('');
+}
+document.getElementById('nvs').onclick = function (e) { var b = e.target.closest('[data-nv]'); if (!b) return; var n = NV[+b.dataset.nv], bl = DNK.get(KN, {}); if (bl[n.id]) theNV(n, bl[n.id]); else lamNV(n); };
+function lamNV(n, cu) {
+  var tl = cu || {}, f = document.getElementById('nvForm');
+  document.getElementById('nvRoot').hidden = true; f.hidden = false;
+  f.innerHTML = '<button type="button" class="back" data-ve>‹ Về Nhiệm vụ nhí</button><div class="form" style="margin-top:14px"><h3>' + n.ic + ' ' + n.ten + '</h3><p class="muted" style="margin:0">' + n.mo + '</p>' +
+    n.hoi.map(function (h) {
+      if (h.go) return '<div class="q">' + h.t + ' <small>(tối đa ' + h.max + ' kí tự)</small></div>' + (h.go === 2 ? '<textarea rows="2" maxlength="' + h.max + '" data-k="' + h.k + '" placeholder="' + h.ph + '">' + esc(tl[h.k] || '') + '</textarea>' : '<input type="text" maxlength="' + h.max + '" data-k="' + h.k + '" placeholder="' + h.ph + '" value="' + esc(tl[h.k] || '') + '">');
+      var chon = [].concat(tl[h.k] || []);
+      return '<div class="q">' + h.t + (h.nhieu ? ' <small>(chọn được nhiều ý)</small>' : '') + '</div><div class="ops" data-k="' + h.k + '"' + (h.nhieu ? ' data-n="1"' : '') + '>' + h.ops.map(function (o) { return '<button type="button" class="' + (chon.indexOf(o) >= 0 ? 'on' : '') + '">' + o + '</button>'; }).join('') + '</div>';
+    }).join('') + '<p class="err" id="nvErr"></p><div class="row"><button type="button" class="btn teal" data-xong>✓ Hoàn thành nhiệm vụ</button></div><p class="muted" style="font-size:.85rem;margin-top:10px">Em không ghi họ tên, số điện thoại hay địa chỉ nhà vào bài nhé.</p></div>';
+  f.querySelector('[data-ve]').onclick = veNV;
+  f.querySelectorAll('.ops').forEach(function (o) { o.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (!o.dataset.n) o.querySelectorAll('button').forEach(function (x) { if (x !== b) x.classList.remove('on'); }); b.classList.toggle('on'); }; });
+  f.querySelector('[data-xong]').onclick = function () {
+    var kq = {}, thieu = '';
+    n.hoi.forEach(function (h) {
+      if (h.go) { var v = f.querySelector('[data-k="' + h.k + '"]').value.trim(); if (!v && !thieu) thieu = h.t; kq[h.k] = v; }
+      else { var on = [].map.call(f.querySelectorAll('.ops[data-k="' + h.k + '"] button.on'), function (b) { return b.textContent; }); if (!on.length && !thieu) thieu = h.t; kq[h.k] = h.nhieu ? on : on[0]; }
+    });
+    if (thieu) { document.getElementById('nvErr').textContent = 'Em trả lời giúp câu: “' + thieu + '”.'; return; }
+    var bl = DNK.get(KN, {}); bl[n.id] = kq; DNK.set(KN, bl); dongDau(n.id); theNV(n, kq, true);
+  };
+}
+function theHTML(n, kq) {
+  return '<div class="the"><span class="moc">' + n.moc + '</span><div class="tt"><img src="anh-cd1/rong-vui.webp" alt=""><div><small>Thẻ nhiệm vụ · Đà Nẵng Du Ký' + (LOP ? ' · Số ' + PH.stt : '') + '</small><h4>' + n.ic + ' ' + n.ten + '</h4></div></div><dl>' +
+    n.hoi.map(function (h) { var v = kq[h.k]; return '<dt>' + h.t + '</dt><dd>' + esc([].concat(v || []).join(', ')) + '</dd>'; }).join('') + '</dl></div>';
+}
+function theNV(n, kq, moi) {
+  var f = document.getElementById('nvForm'); document.getElementById('nvRoot').hidden = true; f.hidden = false;
+  var gui = LOP && !GV ? '<button type="button" class="btn teal" data-gui>📌 Gửi lên Bảng lớp</button>' : '';
+  f.innerHTML = '<button type="button" class="back" data-ve>‹ Về Nhiệm vụ nhí</button>' + (moi ? '<h2 class="sec">🎉 Hoàn thành! Em nhận được dấu “' + n.moc + '” trong Hộ chiếu.</h2>' : '<div style="height:14px"></div>') + theHTML(n, kq) +
+    '<div class="row">' + gui + '<button type="button" class="btn ghost" data-sua>✎ Sửa bài</button><button type="button" class="btn ghost" data-hc>🛂 Xem Hộ chiếu</button></div>' +
+    (LOP ? '' : '<p class="muted" style="margin-top:10px">Muốn gửi bài lên Bảng lớp, em đăng nhập bằng mục “Vào lớp” với mã lớp và số thứ tự thầy cô cho. Ở chế độ học tự do, em có thể mở thẻ này cho thầy cô xem trên lớp.</p>') + '<p class="err" id="guiTB"></p>';
+  f.querySelector('[data-ve]').onclick = veNV; f.querySelector('[data-sua]').onclick = function () { lamNV(n, kq); }; f.querySelector('[data-hc]').onclick = function () { xem('hc'); };
+  var g = f.querySelector('[data-gui]'); if (g) g.onclick = function () {
+    var tb = document.getElementById('guiTB'); tb.style.color = '#476072';
+    if (!TK.co()) { tb.textContent = 'Lớp chưa kết nối hệ thống (Firebase) nên chưa gửi được. Em mở thẻ này cho thầy cô xem trên lớp nhé.'; return; }
+    g.disabled = true; tb.textContent = 'Đang gửi…';
+    TK.guiBai(LOP.ma, { stt: PH.stt, nv: n.id, chude: n.chu, tl: kq }).then(function () { tb.style.color = '#1F7A4A'; tb.textContent = '✓ Đã gửi! Bài sẽ hiện trên Bảng lớp sau khi thầy cô duyệt.'; })
+      .catch(function () { g.disabled = false; tb.style.color = '#C0392B'; tb.textContent = 'Chưa gửi được (máy chưa có mạng?). Em thử lại nhé.'; });
+  };
+}
+
+/* ---------- Hộ chiếu ---------- */
+function veHC() {
+  var d = dau(), tong = DAU.filter(function (x) { return d[x[0]]; }).length;
+  document.getElementById('hc').innerHTML = '<h3>Hộ chiếu của ' + (GV ? 'giáo viên' : LOP ? 'học sinh số ' + PH.stt + ' – lớp ' + esc(LOP.ten) : 'em') + '</h3><p>Hoàn thành trò chơi hoặc nhiệm vụ để nhận dấu. Đã có ' + tong + '/' + DAU.length + ' dấu.</p>' +
+    THEMES.map(function (t) {
+      var ds = DAU.filter(function (x) { return x[3] === t.id; }), du = ds.every(function (x) { return d[x[0]]; });
+      return '<div class="nhom"><b>' + t.ten + (du ? '<em>🏅 Danh hiệu: ' + DANH[t.id] + '</em>' : '') + '</b><div class="daus">' + ds.map(function (x) { return '<div class="dau' + (d[x[0]] ? ' co' : '') + '"><div><span>' + x[1] + '</span>' + x[2] + '</div></div>'; }).join('') + '</div></div>';
+    }).join('') + '<p style="margin-top:14px;font-size:.85rem">Hộ chiếu lưu trên máy em đang dùng.</p>';
+}
+
+/* ---------- Bảng lớp mình ---------- */
+var MAU = [
+  { stt: 3, nv: 'nv1', tl: { a: '🌊 Biển', b: 'Bãi biển Mỹ Khê', c: ['🐟 Cá', '🗑 Rác'], d: '🙂 Khá sạch', e: ['Nhặt rác', 'Nhắc nhở người khác'] }, sao: 1 },
+  { stt: 12, nv: 'nv2', tl: { a: 'Bà', b: '🍜 Món ăn', c: 'Mì Quảng', d: 'Quanh năm', e: 'Bà nhớ nhất là sợi mì do bà tự tráng ở nhà.' }, sao: 0 },
+  { stt: 7, nv: 'nv3', tl: { a: 'Làng đúc đồng Phước Kiều', b: ['Nghề truyền thống'], c: ['Ủng hộ sản phẩm làng nghề'], d: 'Mời các bạn đến Phước Kiều nghe tiếng cồng chiêng ngân vang!' }, sao: 1 },
+  { stt: 21, nv: 'nv1', tl: { a: '🌳 Công viên', b: 'Công viên Biển Đông', c: ['🌳 Cây xanh', '🐦 Chim'], d: '😊 Rất sạch', e: ['Không xả rác'] }, sao: 0 }
+];
+function giay(b, i) {
+  var n = NV.filter(function (x) { return x.id === b.nv; })[0]; if (!n) return '';
+  var t = b.tl || {}, noi = n.id === 'nv1' ? (t.b + ' · ' + [].concat(t.c || []).join(', ')) : n.id === 'nv2' ? (t.c + ' – ' + t.e) : (t.a + ': ' + t.d);
+  return '<div class="giay" style="--r:' + ((i % 5) - 2) * 1.2 + 'deg"><small>Số ' + esc(b.stt) + ' · ' + n.ic + ' ' + n.moc + '</small><p>' + esc(noi) + '</p>' + (b.sao ? '<span class="s">⭐</span>' : '') + '</div>';
+}
+function veBang() {
+  var el = document.getElementById('bang');
+  function mau(ghi) { el.innerHTML = '<div class="note-mau">' + ghi + '</div><div class="giays">' + MAU.map(giay).join('') + '</div>'; }
+  if (!LOP) { mau(GV ? 'Đây là bảng mẫu. Bảng thật của từng lớp và nút duyệt bài nằm trong mục “Lớp của tôi”.' : 'Bảng mẫu: khi em vào học bằng mã lớp, bảng sẽ hiện bài làm của các bạn trong lớp em.'); return; }
+  if (!TK.co()) { mau('Lớp chưa kết nối hệ thống (Firebase) nên đang hiện bảng mẫu.'); return; }
+  el.innerHTML = '<div class="muted-box">Đang tải Bảng lớp…</div>';
+  TK.bangLop(LOP.ma).then(function (a) { el.innerHTML = a.length ? '<div class="giays">' + a.map(giay).join('') + '</div>' : '<div class="muted-box">Bảng lớp chưa có bài nào. Em làm Nhiệm vụ nhí rồi gửi lên nhé!</div>'; })
+    .catch(function () { mau('Chưa tải được Bảng lớp (máy chưa có mạng?). Đang hiện bảng mẫu.'); });
+}
+
+/* ---------- mở đúng thẻ theo địa chỉ ---------- */
+var h = location.hash.slice(1);
+if (/^tc-\d$/.test(h)) { xem('tc'); moChuDe(+h.slice(3) - 1); } else if (['nv', 'hc', 'bl'].indexOf(h) >= 0) xem(h);
+</script>
+</body>
+</html>

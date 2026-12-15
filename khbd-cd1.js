@@ -1,0 +1,38 @@
+/* Kế hoạch bài dạy Chủ đề 1 – bổ sung cho từng mục (theo mẫu Công văn 2345).
+   tg: thời lượng (phút); dd: đồ dùng của GV / HS; xem: các bước giáo viên thao tác với học liệu trên web;
+   lt: luyện tập tại lớp; vd: vận dụng; nl: năng lực đặc thù bổ sung. */
+var KH = {
+  'khoi-dong': { tg: 5, dd: ['Video tương tác "Rồng Nhỏ và bạn Bin" (mục Khởi động)', 'Máy chiếu hoặc tivi, loa'], hs: ['Tài liệu giáo dục địa phương lớp 4'],
+    xem: ['Bấm ▶ cho video chạy đến hết đoạn trò chuyện.', 'Dừng video, hỏi học sinh ba địa danh vừa nghe.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: nêu được một số địa danh của Đà Nẵng qua quan sát video.',
+    lt: ['Học sinh kể tên một địa danh em biết, giáo viên ghi bảng.'], vd: 'Về nhà hỏi người thân về một địa danh của Đà Nẵng mà gia đình từng đến.' },
+  'ban-do-vn': { tg: 7, dd: ['Trò chơi bản đồ "Đà Nẵng ở đâu trên bản đồ?"', 'Bản đồ hành chính Việt Nam năm 2025 (SGK)'], hs: ['Tài liệu giáo dục địa phương lớp 4', 'Bút chì để đánh dấu vị trí trong vở'],
+    xem: ['Chiếu bản đồ Việt Nam, phóng to khu vực miền Trung.', 'Mời 2–3 học sinh lên kéo Rồng Nhỏ thả vào vị trí Đà Nẵng.', 'Bấm "Làm lại" nếu thả sai, cho học sinh khác thử.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: xác định được vị trí Đà Nẵng trên bản đồ.',
+    lt: ['Chỉ trên bản đồ: Đà Nẵng, Huế, Quảng Ngãi, Biển Đông.'], vd: 'Kể cho người thân nghe Đà Nẵng nằm ở đâu trên bản đồ Việt Nam.' },
+  '1-1': { tg: 15, dd: ['Video "Vị trí địa lí Đà Nẵng" (2 phút)', 'Bản đồ hành chính thành phố Đà Nẵng (mới)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Vị trí địa lí)', 'Phiếu học tập: bảng 4 phía tiếp giáp'],
+    xem: ['Bấm ▶ xem đoạn thành lập ngày 01/7/2025.', 'Dừng ở đoạn "Tiếp giáp bốn phía", cho học sinh đọc tên các phía tiếp giáp.', 'Xem tiếp đoạn 94 đơn vị hành chính và đoạn "Trung tâm của miền Trung".'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: mô tả được vị trí địa lí, các phía tiếp giáp; đọc được số liệu đơn giản.',
+    lt: ['Hoàn thành phiếu: Bắc – …, Tây – …, Nam – …, Đông – … .'], vd: 'Vẽ sơ đồ đơn giản thể hiện Đà Nẵng và 4 phía tiếp giáp.' },
+  '1-2-1': { tg: 15, dd: ['Sa bàn 3D "Địa hình" (xoay, phóng to, điểm sáng thông tin)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Địa hình)', 'Phiếu học tập nhóm'],
+    xem: ['Xoay sa bàn từ phía tây (núi cao) sang phía đông (đồng bằng, biển).', 'Bấm các điểm sáng: dãy Trường Sơn, vùng trung du, đồng bằng ven biển.', 'Bấm điểm sáng các khu bảo tồn: Sơn Trà, Bà Nà – Núi Chúa, Cù Lao Chàm, Ngọc Linh.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: mô tả được đặc điểm địa hình qua quan sát sa bàn.',
+    lt: ['Nhóm đôi: sắp xếp các dạng địa hình theo thứ tự từ tây sang đông.'], vd: 'Kể tên một khu bảo tồn thiên nhiên em muốn đến và lí do.' },
+  '1-2-2': { tg: 12, dd: ['Sa bàn 3D "Khí hậu" (mùa mưa, mùa khô, hiện tượng thời tiết)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (bảng thông tin khí hậu)'],
+    xem: ['Chuyển sa bàn sang mùa khô, rồi sang mùa mưa để học sinh so sánh.', 'Bấm các hiện tượng: bão lũ, nắng nóng, nước biển dâng.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: nêu được đặc điểm khí hậu; nhận biết hiện tượng thời tiết cực đoan.',
+    lt: ['Điền từ còn thiếu: Khí hậu chia thành 2 mùa rõ rệt là mùa … và mùa … .'], vd: 'Nêu một việc em cần làm để giữ an toàn khi có bão.' },
+  '1-2-3': { tg: 15, dd: ['Mô hình 3D "Sông ngòi" tự chạy, có nút xem lại từng phần'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Sông ngòi)'],
+    xem: ['Bấm lại nút "Đầu nguồn" và "Cửa biển" để học sinh trả lời câu hỏi.', 'Bấm "Sông Hàn", "Phụ lưu" khi hỏi về từng dòng sông.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: kể tên và chỉ được một số sông trên mô hình.',
+    lt: ['Chỉ trên mô hình đường đi của sông Thu Bồn từ đầu nguồn ra biển.'], vd: 'Nêu một việc em có thể làm để giữ sạch dòng sông gần nơi em ở.' },
+  '1-2-4': { tg: 15, dd: ['Bản đồ khám phá và rừng, biển 360° (4 khu, 8 loài)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Thực vật, động vật)', 'Phiếu "Sưu tầm loài quý"'],
+    xem: ['Trong mỗi khu, bấm bảng treo để mở thẻ "Chú thích" và nghe thuyết minh.', 'Theo dõi bộ đếm "Đã khám phá …/8 loài".'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: kể được loài quý hiếm và nơi sống; năng lực vận dụng: đề xuất việc làm bảo vệ.',
+    lt: ['Nối loài với khu sống: voọc – Sơn Trà; sâm – Ngọc Linh; san hô – Cù Lao Chàm; pơmu – Bà Nà.'], vd: 'Làm bảng tuyên truyền nhỏ "Em bảo vệ động vật hoang dã".' },
+  '1-3': { tg: 12, dd: ['Video "Cư dân Đà Nẵng" (hơn 1 phút)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Dân cư)'],
+    xem: ['Bấm ▶ xem đoạn số dân (3 065 000 người).', 'Dừng ở đoạn các dân tộc để học sinh đọc tên.', 'Xem đoạn con người xứ Quảng và phần ghi nhớ.'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: nêu được số dân, thành phần dân tộc.',
+    lt: ['Đúng hay sai: "Ở Đà Nẵng chỉ có người Kinh sinh sống."'], vd: 'Kể một đức tính tốt của người dân nơi em sống.' },
+  '1-4': { tg: 35, dd: ['Bản đồ kinh tế Đà Nẵng (khám phá 5 ngành, thử thách ghép thẻ, có giọng đọc)'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Hoạt động kinh tế)', 'Phiếu học tập: bảng 5 ngành kinh tế'],
+    xem: ['Phần ① Khám phá: chọn lần lượt từng ngành (Nông nghiệp, Công nghiệp, Du lịch, Kinh tế biển, Nghề truyền thống).', 'Bấm vào từng chấm tròn: bản đồ phóng to đến địa điểm, thẻ ảnh và thông tin hiện ngay tại chỗ; bấm 🔊 Nghe đọc nếu cần. Sau mỗi ngành, dừng lại hỏi học sinh.', 'Khám phá đủ 5 ngành thì mở Phần ② Thử thách: học sinh kéo 10 thẻ ảnh vào đúng ngành, rồi trả lời câu hỏi kết luận.', 'Chốt: Phần lớn các điểm kinh tế nằm ở vùng đồng bằng ven biển. Vì sao? (Có thể bật "Hiện 3 vùng địa hình" để học sinh quan sát.)'], nl: 'Năng lực tìm hiểu lịch sử và địa lí: kể được các hoạt động kinh tế, chỉ được nơi diễn ra trên bản đồ, nhận xét được sự phân bố.',
+    lt: ['Hoàn thành phiếu: mỗi ngành kinh tế kể một địa điểm tiêu biểu.', 'Nối nghề với làng nghề tương ứng.'], vd: 'Hỏi người thân làm nghề gì, nghề đó thuộc ngành kinh tế nào.' },
+  '1-5': { tg: 15, dd: ['Trò chơi giả lập "Bãi biển xanh"'], hs: ['Tài liệu giáo dục địa phương lớp 4 (phần Bảo vệ môi trường)'],
+    xem: ['Chiếu bãi biển bẩn, hỏi học sinh điều gì đã xảy ra.', 'Mời lần lượt học sinh lên kéo rác vào 3 thùng: Tái chế, Hữu cơ, Vô cơ.', 'Trồng 5 cây, quan sát biển trong trở lại và đọc các việc nên làm.'], nl: 'Năng lực vận dụng kiến thức, kĩ năng: phân loại rác, đề xuất việc làm bảo vệ môi trường.',
+    lt: ['Kể 2 việc nên làm, 2 việc không nên làm để bảo vệ môi trường.'], vd: 'Thực hiện phân loại rác tại gia đình trong một tuần, ghi lại kết quả.' },
+  'van-dung': { tg: 20, dd: ['Hoạt động "Bưu thiếp Đà Nẵng"', 'Giấy bìa, bút màu cho mỗi nhóm'], hs: ['Ảnh, tranh sưu tầm về Đà Nẵng'],
+    xem: ['Mở hoạt động Bưu thiếp, giới thiệu mẫu.', 'Chia nhóm 4, mỗi nhóm chọn một nét đẹp để giới thiệu.'], nl: 'Năng lực vận dụng kiến thức, kĩ năng: giới thiệu được nét đẹp quê hương.',
+    lt: ['Các nhóm trưng bày bưu thiếp, nhận xét chéo.'], vd: 'Gửi bưu thiếp cho người thân hoặc bạn ở nơi khác.' }
+};

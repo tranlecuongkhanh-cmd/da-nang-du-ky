@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp của tôi · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+.head { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.head img { width: 96px; }
+.head h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+.head p { margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; }
+.cols { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+.panel { padding: 20px 22px; }
+.panel h2 { font-size: 1.35rem; margin-bottom: 10px; }
+.new { display: flex; gap: 8px; }
+.new input { flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 600 1rem var(--font-b); }
+.new input:focus { outline: none; border-color: var(--sun); }
+.classes { display: grid; gap: 8px; margin-top: 14px; }
+.cl { text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cl b { color: var(--ink); font-size: 1.02rem; } .cl code { font: 800 .95rem var(--font-b); letter-spacing: .14em; color: var(--teal); background: #EAF3F6; border-radius: 8px; padding: 3px 8px; }
+.cl.on { border-color: var(--teal); background: #F2F9FA; }
+.top2 { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.code { font: 800 2.6rem/1 var(--font-d); letter-spacing: .18em; color: var(--teal); }
+#qr { background: #fff; padding: 6px; border: 1px solid var(--line); border-radius: 12px; line-height: 0; }
+#qr img { width: 120px; height: 120px; image-rendering: pixelated; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.tbl th, .tbl td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.tbl th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.tbl td.n { text-align: center; font-weight: 700; }
+.up { color: #24703f; font-weight: 800; } .down { color: var(--coral); font-weight: 800; }
+.empty { padding: 22px; text-align: center; color: var(--muted); }
+.warn { background: #FFF1CC; border-radius: 14px; padding: 12px 16px; line-height: 1.55; margin-bottom: 14px; }
+.mau { display: inline-block; background: #FFE3D3; color: #A0401C; font-weight: 700; font-size: .8rem; border-radius: 999px; padding: 3px 10px; margin-left: 8px; vertical-align: middle; }
+.stat { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.stat div { background: #F4F8F9; border-radius: 12px; padding: 8px 14px; } .stat b { display: block; font: 800 1.3rem var(--font-d); color: var(--teal); } .stat span { font-size: .82rem; color: var(--muted); }
+.tabs2 { display: flex; gap: 6px; margin: 4px 0 14px; border-bottom: 2px solid var(--line); }
+.tabs2 button { border: 0; background: none; padding: 9px 14px; font: 700 1rem var(--font-b); color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tabs2 button.on { color: var(--teal); border-color: var(--teal); }
+.bai { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+.bai.cho { background: #FFFBEA; border-color: #F2D27A; } .bai.an { opacity: .55; }
+.bai small { color: var(--muted); font-weight: 600; } .bai p { margin: 4px 0 0; line-height: 1.5; }
+.bai .nut { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .bai .nut button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font: 700 .85rem var(--font-b); cursor: pointer; }
+.bai .nut .ok { background: #2E9E57; color: #fff; border-color: #2E9E57; } .bai .nut .sao.on { background: #FFF3C4; border-color: #F2B33D; }
+.tt { display: inline-block; font-size: .78rem; font-weight: 800; border-radius: 999px; padding: 2px 9px; margin-left: 6px; } .tt.cho { background: #FFE9A8; color: #7A4B00; } .tt.hien { background: #D6F2DF; color: #1F7A4A; } .tt.an { background: #EEE; color: #666; }
+@media (max-width: 880px) { .cols { grid-template-columns: 1fr; } .tbl { font-size: .88rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="anh-cd1/rong-kinh-lup.webp" alt=""><div><h1>Lớp của tôi</h1><p>Tạo lớp, phát mã lớp, xem kết quả bài kiểm tra chủ đề và duyệt bài trên Bảng lớp theo số thứ tự. Trang không thu thập họ tên học sinh.</p></div></div>
+  <div id="note"></div>
+  <div class="cols">
+    <section class="card panel">
+      <h2>Các lớp</h2>
+      <form class="new" id="fNew"><input id="nTen" maxlength="40" placeholder="Tên lớp, ví dụ 4A"><button class="btn teal" type="submit">Tạo lớp</button></form>
+      <p class="muted" id="nErr" style="margin:8px 0 0;font-size:.9rem"></p>
+      <div class="classes" id="list"></div>
+    </section>
+    <section class="card panel" id="detail"><div class="empty">Chọn hoặc tạo một lớp để xem mã lớp và kết quả.</div></section>
+  </div>
+</div>
+<script src="chung.js"></script>
+<script src="firebase-cau-hinh.js"></script>
+<script src="tai-khoan.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+DNK.header('lop-hoc.html');
+var esc = DNK.esc, PH = DNK.phien() || {}, note = document.getElementById('note');
+var CDT = { cd1: 'Chủ đề 1', cd2: 'Chủ đề 2', cd3: 'Chủ đề 3' };
+var MAU = !TK.co() || PH.kieu !== 'gv';
+var LOPS = [], cur = null;
+// Dữ liệu mẫu khi chưa kết nối Firebase
+var MAU_LOP = [{ ma: 'DNK4A1', ten: '4A (mẫu)' }];
+var t0 = Date.now() - 864e5 * 3;
+var MAU_KQ = [[3, 1, 9, 17], [3, 2, 15, 17], [7, 1, 12, 17], [12, 1, 6, 17], [12, 2, 11, 17], [12, 3, 14, 17], [18, 1, 16, 17]]
+  .map(function (r, i) { return { stt: r[0], cd: 'cd1', lan: r[1], dung: r[2], tong: r[3], diem: Math.round(r[2] / r[3] * 100) / 10, at: t0 + i * 36e5 * 7 }; });
+
+if (PH.vaitro !== 'gv') {
+  document.querySelector('.cols').innerHTML = '<section class="card panel"><p>Trang Lớp của tôi dành cho giáo viên. Em vào <a href="kiem-tra.html">Hồ sơ học tập</a> để làm bài kiểm tra chủ đề và xem tiến bộ của mình nhé.</p></section>';
+} else if (MAU) {
+  note.innerHTML = '<div class="warn"><b>Đang xem dữ liệu mẫu.</b> ' + (!TK.co() ? 'Trang chưa kết nối Firebase nên chưa tạo được lớp thật. Sau khi thiết lập (xem tài liệu hướng dẫn), thầy cô đăng nhập bằng Gmail để dùng.' : 'Thầy cô đang ở chế độ dùng thử. Đăng xuất rồi đăng nhập bằng Gmail để tạo lớp thật.') + '</div>';
+  LOPS = MAU_LOP.slice(); paintList(); pick(LOPS[0].ma);
+} else {
+  TK.nguoiDung().then(function (u) {
+    if (!u) { note.innerHTML = '<div class="warn">Phiên đăng nhập Gmail đã hết. <button class="btn teal" type="button" id="re">Đăng nhập lại</button></div>'; document.getElementById('re').onclick = function () { TK.dangNhapGV().then(function () { location.reload(); }); }; return; }
+    return load();
+  }).catch(function () { note.innerHTML = '<div class="warn">Chưa kết nối được máy chủ. Thầy cô kiểm tra mạng rồi tải lại trang.</div>'; });
+}
+function load(sel) {
+  return TK.dsLop().then(function (a) { LOPS = a; paintList(); if (a.length) pick(sel || (cur && cur.ma) || a[0].ma); else document.getElementById('detail').innerHTML = '<div class="empty">Thầy cô chưa có lớp nào. Nhập tên lớp rồi bấm <b>Tạo lớp</b>.</div>'; });
+}
+function paintList() {
+  document.getElementById('list').innerHTML = LOPS.map(function (l) { return '<button type="button" class="cl' + (cur && cur.ma === l.ma ? ' on' : '') + '" data-ma="' + l.ma + '"><b>' + esc(l.ten) + '</b><code>' + l.ma + '</code></button>'; }).join('');
+  document.querySelectorAll('.cl').forEach(function (b) { b.onclick = function () { pick(b.dataset.ma); }; });
+}
+if (document.getElementById('fNew')) document.getElementById('fNew').onsubmit = function (e) {
+  e.preventDefault(); var t = document.getElementById('nTen').value.trim(), er = document.getElementById('nErr');
+  if (!t) { er.textContent = 'Nhập tên lớp trước nhé.'; return; }
+  if (MAU) { er.textContent = 'Cần kết nối Firebase và đăng nhập Gmail để tạo lớp thật.'; return; }
+  er.textContent = 'Đang tạo lớp…';
+  TK.taoLop(t).then(function (l) { er.textContent = ''; document.getElementById('nTen').value = ''; return load(l.ma); })
+    .catch(function () { er.textContent = 'Chưa tạo được lớp. Thầy cô thử lại.'; });
+};
+function linkLop(ma) { return location.href.replace(/[#?].*$/, '').replace(/lop-hoc\.html$/, '') + 'index.html?ma=' + ma; }
+function pick(ma) {
+  cur = LOPS.filter(function (l) { return l.ma === ma; })[0]; paintList();
+  var d = document.getElementById('detail');
+  d.innerHTML = '<div class="top2"><div id="qr"></div><div><div class="muted">Lớp</div><h2 style="margin:0">' + esc(cur.ten) + (MAU ? '<span class="mau">Mẫu</span>' : '') + '</h2><div class="muted" style="margin-top:6px">Mã lớp</div><div class="code">' + cur.ma + '</div></div></div>' +
+    '<div class="acts"><button class="btn ghost" type="button" id="cpMa">📋 Sao chép mã lớp</button><button class="btn ghost" type="button" id="rf">↻ Làm mới</button><button class="btn ghost" type="button" id="cpT">📋 Sao chép bảng điểm</button><button class="btn ghost chi-in" type="button" id="csv">⬇ Tải bảng điểm (.csv)</button>' + (MAU ? '' : '<button class="btn ghost" type="button" id="del" style="color:#B3401F">Xóa lớp</button>') + '</div>' +
+    '<div class="tabs2"><button type="button" class="on" data-tab="res">📊 Kết quả bài kiểm tra</button><button type="button" data-tab="bang">📌 Bảng lớp mình</button></div>' +
+    '<div id="res"><div class="empty">Đang tải kết quả…</div></div><div id="bang" hidden></div>';
+  d.querySelector('.tabs2').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; d.querySelectorAll('.tabs2 button').forEach(function (x) { x.classList.toggle('on', x === b); }); var r = b.dataset.tab === 'res';
+    document.getElementById('res').hidden = !r; document.getElementById('bang').hidden = r; document.querySelectorAll('#cpT, #csv').forEach(function (x) { x.style.display = r ? '' : 'none'; }); if (!r) loadBang(); };
+  try { var q = qrcode(0, 'M'); q.addData(linkLop(cur.ma)); q.make(); document.getElementById('qr').innerHTML = q.createImgTag(4, 4); } catch (e) {}
+  document.getElementById('cpMa').onclick = function () { copy(cur.ma, this); };
+  document.getElementById('rf').onclick = function () { loadRes(); };
+  document.getElementById('cpT').onclick = function () { copy(tsv('\t'), this); };
+  document.getElementById('csv').onclick = function () { var b = new Blob(['﻿' + tsv(',')], { type: 'text/csv' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ket-qua-' + cur.ten.replace(/\s+/g, '-') + '.csv'; a.click(); };
+  var del = document.getElementById('del');
+  if (del) del.onclick = function () { if (del.dataset.arm) { TK.xoaLop(cur.ma).then(function () { cur = null; load(); }); return; } del.dataset.arm = 1; del.textContent = 'Bấm lần nữa để xóa lớp'; setTimeout(function () { delete del.dataset.arm; del.textContent = 'Xóa lớp'; }, 4000); };
+  loadRes();
+}
+var ROWS = [];
+function loadRes() {
+  var p = MAU ? Promise.resolve(MAU_KQ) : TK.ketQua(cur.ma);
+  p.then(function (a) {
+    var g = {};
+    a.forEach(function (r) { var k = r.stt + '|' + r.cd; if (!g[k]) g[k] = { stt: r.stt, cd: r.cd, a: r, b: null, n: 0 }; g[k].n++; if (r !== g[k].a) g[k].b = r; });
+    ROWS = Object.keys(g).map(function (k) { return g[k]; }).sort(function (x, y) { return x.stt - y.stt || x.cd.localeCompare(y.cd); });
+    paintRes();
+  }).catch(function () { document.getElementById('res').innerHTML = '<div class="empty">Chưa tải được kết quả. Bấm Làm mới để thử lại.</div>'; });
+}
+function fmtD(x) { return x.toLocaleString('vi-VN'); }
+function paintRes() {
+  var el = document.getElementById('res');
+  if (!ROWS.length) { el.innerHTML = '<div class="empty">Chưa có học sinh nào nộp bài. Học sinh vào lớp bằng mã <b>' + cur.ma + '</b> và số thứ tự của mình rồi làm bài kiểm tra chủ đề, kết quả sẽ hiện ở đây.</div>'; return; }
+  var hs = {}; ROWS.forEach(function (r) { hs[r.stt] = 1; });
+  var up = ROWS.filter(function (r) { return r.b && r.b.dung > r.a.dung; }).length;
+  var avg = ROWS.reduce(function (s, r) { return s + (r.b || r.a).diem; }, 0) / ROWS.length;
+  el.innerHTML = '<div class="stat"><div><b>' + Object.keys(hs).length + '</b><span>học sinh đã làm bài</span></div><div><b>' + fmtD(Math.round(avg * 10) / 10) + '</b><span>điểm trung bình (lần gần nhất)</span></div><div><b>' + up + '</b><span>lượt tiến bộ so với lần 1</span></div></div>' +
+    '<div style="overflow:auto"><table class="tbl"><tr><th>Số thứ tự</th><th>Chủ đề</th><th style="text-align:center">Lần 1</th><th style="text-align:center">Lần gần nhất</th><th style="text-align:center">Số lần</th><th></th><th>Làm gần nhất</th></tr>' +
+    ROWS.map(function (r) { var last = r.b || r.a, d = r.b ? Math.round((r.b.diem - r.a.diem) * 10) / 10 : 0;
+      return '<tr><td><b>Số ' + r.stt + '</b></td><td>' + (CDT[r.cd] || esc(r.cd)) + '</td><td class="n">' + fmtD(r.a.diem) + '</td><td class="n">' + (r.b ? fmtD(r.b.diem) : '–') + '</td><td class="n">' + r.n + '</td><td>' + (d > 0 ? '<span class="up">▲ +' + fmtD(d) + '</span>' : d < 0 ? '<span class="down">▼ ' + fmtD(d) + '</span>' : '') + '</td><td>' + (last.at ? new Date(last.at).toLocaleString('vi-VN') : '') + '</td></tr>'; }).join('') + '</table></div>';
+}
+/* ---------- Bảng lớp mình: duyệt bài Nhiệm vụ nhí ---------- */
+var NVT = { nv1: '🌿 Khám phá thiên nhiên', nv2: '🎏 Hỏi người thân về lễ hội', nv3: '🏛 Hướng dẫn viên nhí' };
+var MAU_BANG = [
+  { id: 'm1', stt: 5, nv: 'nv3', duyet: 0, sao: 0, at: Date.now() - 36e5, tl: { a: 'Phố cổ Hội An', b: ['Kiến trúc cổ', 'Di sản thế giới'], c: ['Không xả rác'], d: 'Mời các bạn đến Hội An ngắm đèn lồng và những ngôi nhà cổ!' } },
+  { id: 'm2', stt: 12, nv: 'nv2', duyet: 1, sao: 0, at: Date.now() - 72e5, tl: { a: 'Bà', b: '🍜 Món ăn', c: 'Mì Quảng', d: 'Quanh năm', e: 'Bà nhớ nhất là sợi mì do bà tự tráng ở nhà.' } },
+  { id: 'm3', stt: 3, nv: 'nv1', duyet: 1, sao: 1, at: Date.now() - 864e5, tl: { a: '🌊 Biển', b: 'Bãi biển Mỹ Khê', c: ['🐟 Cá', '🗑 Rác'], d: '🙂 Khá sạch', e: ['Nhặt rác', 'Nhắc nhở người khác'] } }
+];
+function noiDung(b) { var t = b.tl || {}, j = function (v) { return [].concat(v || []).join(', '); };
+  if (b.nv === 'nv1') return t.b + ' (' + t.a + ') · Thấy: ' + j(t.c) + ' · ' + t.d + ' · Sẽ làm: ' + j(t.e);
+  if (b.nv === 'nv2') return 'Hỏi ' + t.a + ' về ' + t.c + ' (' + t.d + '): ' + t.e;
+  return t.a + ' · Đặc sắc: ' + j(t.b) + ' · Lời giới thiệu: ' + t.d; }
+var BANG = [];
+function loadBang() {
+  var el = document.getElementById('bang'); el.innerHTML = '<div class="empty">Đang tải Bảng lớp…</div>';
+  (MAU ? Promise.resolve(MAU_BANG) : TK.bangLop(cur.ma, true)).then(function (a) { BANG = a; paintBang(); })
+    .catch(function () { el.innerHTML = '<div class="empty">Chưa tải được Bảng lớp. Thầy cô thử lại.</div>'; });
+}
+function paintBang() {
+  var el = document.getElementById('bang');
+  if (!BANG.length) { el.innerHTML = '<div class="empty">Chưa có bài nào. Học sinh vào lớp bằng mã <b>' + cur.ma + '</b>, làm Nhiệm vụ nhí ở Góc trải nghiệm rồi bấm “Gửi lên Bảng lớp”.</div>'; return; }
+  var cho = BANG.filter(function (b) { return !b.duyet; }).length;
+  el.innerHTML = '<p class="muted" style="margin:0 0 10px">' + (cho ? 'Có <b>' + cho + '</b> bài chờ duyệt. ' : '') + 'Bài chỉ hiện cho cả lớp sau khi thầy cô bấm <b>Duyệt</b>.' + (MAU ? ' (Dữ liệu mẫu: thao tác không được lưu.)' : '') + '</p>' +
+    BANG.slice().sort(function (x, y) { return (x.duyet === 0 ? 0 : 1) - (y.duyet === 0 ? 0 : 1) || y.at - x.at; }).map(function (b) {
+      var tt = b.duyet === 1 ? '<span class="tt hien">Đang hiện</span>' : b.duyet === -1 ? '<span class="tt an">Đã ẩn</span>' : '<span class="tt cho">Chờ duyệt</span>';
+      return '<div class="bai' + (b.duyet === 0 ? ' cho' : b.duyet === -1 ? ' an' : '') + '"><div><small>Số ' + esc(b.stt) + ' · ' + (NVT[b.nv] || '') + '</small>' + tt + '<p>' + esc(noiDung(b)) + '</p></div><div class="nut" data-id="' + b.id + '">' +
+        (b.duyet !== 1 ? '<button type="button" class="ok" data-a="hien">✓ Duyệt</button>' : '<button type="button" data-a="an">Ẩn</button>') +
+        '<button type="button" class="sao' + (b.sao ? ' on' : '') + '" data-a="sao">⭐ Khen</button><button type="button" data-a="xoa" style="color:#B3401F">Xóa</button></div></div>';
+    }).join('');
+  el.querySelectorAll('.nut').forEach(function (n) { n.onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return; var id = n.dataset.id, x = BANG.filter(function (y) { return y.id === id; })[0], a = b.dataset.a, p;
+    if (a === 'xoa') { if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Bấm lần nữa'; return; } p = MAU ? Promise.resolve() : TK.xoaBai(cur.ma, id); p.then(function () { BANG = BANG.filter(function (y) { return y.id !== id; }); paintBang(); }); return; }
+    var doi = a === 'hien' ? { duyet: 1 } : a === 'an' ? { duyet: -1 } : { sao: x.sao ? 0 : 1 };
+    (MAU ? Promise.resolve() : TK.suaBai(cur.ma, id, doi)).then(function () { Object.assign(x, doi); paintBang(); }).catch(function () { b.textContent = 'Chưa lưu được, thử lại'; });
+  }; });
+}
+function tsv(sep) {
+  var q = function (v) { v = String(v); return sep === ',' && /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return [['Số thứ tự', 'Chủ đề', 'Điểm lần 1', 'Điểm lần gần nhất', 'Số lần', 'Làm gần nhất']].concat(ROWS.map(function (r) { var l = r.b || r.a; return [r.stt, CDT[r.cd] || r.cd, r.a.diem, r.b ? r.b.diem : '', r.n, l.at ? new Date(l.at).toLocaleString('vi-VN') : '']; }))
+    .map(function (row) { return row.map(q).join(sep); }).join('\n');
+}
+function copy(t, b) { var o = b.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = '✔ Đã sao chép'; setTimeout(function () { b.textContent = o; }, 1500); }).catch(function () { b.textContent = 'Chưa sao chép được'; setTimeout(function () { b.textContent = o; }, 1500); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+:root { --blue: #1D63C9; --navy: #163E7A; --orange: #FF7A1A; --ink: #24344D; --teal2: #1F5E73; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--ink); background: #F6F9FB; }
+/* Đầu trang: ảnh nền Cầu Rồng – sông Hàn */
+.hero { position: relative; min-height: min(82vh, 760px); display: flex; flex-direction: column; background: url(anh-cd1/nen-cau-rong.webp) 62% 55% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(246,250,253,.96) 0%, rgba(246,250,253,.9) 34%, rgba(246,250,253,.6) 46%, rgba(246,250,253,0) 64%); pointer-events: none; }
+.hero .top { background: transparent; backdrop-filter: none; position: relative; z-index: 6; box-shadow: none; }
+.hero .top .acclogin { display: none; }
+.mn { display: flex; gap: 4px; margin-right: 6px; }
+.mn a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 6px 12px; border-radius: 999px; }
+.mn a:hover { background: rgba(255,255,255,.75); }
+.title { position: relative; z-index: 3; margin: auto 0; padding: 20px 0 60px 6%; max-width: 640px; }
+.eyebrow { text-shadow: 0 0 8px rgba(255,255,255,.9); font-size: .82rem; font-weight: 700; letter-spacing: .1em; color: var(--teal2); text-transform: uppercase; }
+.ten { display: flex; align-items: center; gap: 14px; margin: 8px 0 0; }
+.ten h1 { margin: 0; white-space: nowrap; font: 800 clamp(2.1rem, 4.6vw, 4.2rem)/1 "Baloo 2", system-ui, sans-serif; }
+.ten h1 .a { color: var(--blue); } .ten h1 .b { color: var(--orange); }
+.ten img { height: clamp(58px, 7vw, 96px); filter: drop-shadow(0 8px 12px rgba(22,62,122,.25)); animation: bob 3.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.khau { margin: 10px 0 0; font-weight: 700; text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.85); font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--navy); }
+.mota { margin: 6px 0 0; color: var(--navy); font-weight: 600; font-size: 1.04rem; line-height: 1.55; text-shadow: 0 0 6px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.9), 0 0 24px rgba(255,255,255,.7); }
+.btns { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
+.bt { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; padding: 13px 26px; font: 700 1.08rem "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; text-decoration: none; border: 0; transition: transform .15s; }
+.bt svg { width: 20px; height: 20px; }
+.bt.hs { background: var(--teal2); color: #fff; box-shadow: 0 10px 20px -12px rgba(16,38,44,.7); }
+.bt.gv { background: #fff; color: var(--teal2); border: 1.5px solid #CFDCE4; }
+.bt:hover { transform: translateY(-2px); }
+.thu-nhanh { text-shadow: 0 0 8px rgba(255,255,255,.95); display: inline-block; margin-top: 14px; color: var(--teal2); font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; background: none; border: 0; padding: 0; }
+.chao { font-size: .95rem; color: #34465C; background: rgba(255,255,255,.85); border-radius: 10px; padding: 8px 12px; }
+.chao a { color: #B3401F; font-weight: 700; cursor: pointer; }
+/* Bốn không gian */
+.khung { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.kg { padding: 44px 0 36px; background: #fff; border-bottom: 1px solid #E6EDF2; }
+.kg h2, .hd h2 { text-align: center; margin: 0 0 6px; font: 800 1.7rem "Baloo 2", system-ui, sans-serif; color: var(--navy); }
+.kg .gt { text-align: center; max-width: 760px; margin: 0 auto 24px; color: #4A5D72; line-height: 1.6; }
+.bon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.bon > div { text-align: center; padding: 18px 12px 16px; border: 1px solid #E6EDF2; border-radius: 12px; background: #FBFDFE; }
+.bon svg { width: 34px; height: 34px; color: var(--teal2); }
+.bon b { display: block; margin-top: 8px; font-size: 1.05rem; color: var(--ink); }
+.bon span { display: block; margin-top: 4px; font-size: .9rem; color: #5B6B82; line-height: 1.45; }
+/* Hướng dẫn */
+.hd { padding: 40px 0 44px; }
+.hai { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.the { background: #fff; border: 1px solid #E1E9EF; border-radius: 12px; padding: 18px 20px; }
+.the h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.luong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.luong span { background: #EEF5F8; color: var(--teal2); font-weight: 700; font-size: .9rem; border-radius: 999px; padding: 5px 12px; }
+.luong i { color: #9AA9B6; font-style: normal; }
+.the ul { margin: 0; padding-left: 18px; color: #4A5D72; line-height: 1.6; font-size: .95rem; }
+.the a { color: var(--blue); font-weight: 600; text-decoration: none; }
+/* Cuối trang */
+.nguon { background: #EAF0F4; text-align: center; padding: 18px 20px 22px; font-size: .84rem; color: #5E6E7C; line-height: 1.6; }
+.nguon .lk a { color: var(--teal2); font-weight: 700; text-decoration: none; margin: 0 4px; }
+.nguon .lk a:hover { text-decoration: underline; }
+.nguon p { margin: 6px 0 0; }
+.nguon p a { color: inherit; }
+@media (max-width: 860px) {
+  .hero { min-height: 0; background-position: 58% 60%; }
+  .hero::before { background: linear-gradient(180deg, rgba(238,244,249,1) 0%, rgba(238,244,249,.95) 40%, rgba(238,244,249,.6) 55%, rgba(238,244,249,0) 72%); }
+  .title { padding: 18px 18px 230px; }
+  .hero { background: #EEF4F9 url(anh-cd1/nen-cau-rong.webp) 40% 100% / auto 60% no-repeat; }
+  .bon { grid-template-columns: 1fr 1fr; }
+  .hai { grid-template-columns: 1fr; }
+  .mn a { padding: 6px 8px; font-size: .88rem; }
+}
+/* Đăng nhập */
+.dn { position: fixed; inset: 0; z-index: 80; background: rgba(12,30,44,.55); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 16px; }
+.dn[hidden] { display: none; }
+.dnbox { position: relative; width: min(560px, 100%); background: #fff; border-radius: 26px; padding: 26px 28px 24px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); max-height: 94vh; overflow: auto; }
+.dnbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F4F7; font-size: 1.2rem; cursor: pointer; }
+.dnbox h2 { margin: 0 0 4px; font: 800 1.7rem "Baloo 2", system-ui, sans-serif; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+.dnbox h2 img { width: 54px; }
+.dnbox > p { margin: 0 0 16px; color: #5B6B82; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pick button { border: 2px solid #E1E8EE; background: #F8FAFC; border-radius: 20px; padding: 18px 12px; cursor: pointer; display: grid; justify-items: center; gap: 8px; font: 800 1.15rem "Be Vietnam Pro", system-ui, sans-serif; color: var(--navy); }
+.pick button img { height: 110px; }
+.pick button:hover { border-color: var(--blue); background: #EEF5FF; }
+.tabs2 { display: flex; background: #F1F4F7; border-radius: 14px; padding: 4px; margin-bottom: 16px; }
+.tabs2 button { flex: 1; border: 0; background: none; border-radius: 11px; padding: 10px; font-weight: 700; color: #4A5A70; cursor: pointer; font-size: .98rem; }
+.tabs2 button.on { background: #fff; color: var(--navy); box-shadow: 0 4px 10px -6px rgba(0,0,0,.3); }
+.fm label { display: block; font-weight: 700; font-size: .92rem; margin: 10px 0 6px; color: #34465C; }
+.fm input { width: 100%; border: 2px solid #E1E8EE; border-radius: 14px; padding: 12px 14px; font: 600 1.05rem "Be Vietnam Pro", system-ui, sans-serif; }
+.fm input:focus { outline: none; border-color: var(--blue); }
+.fm input.ma { text-transform: uppercase; letter-spacing: .3em; font-weight: 800; text-align: center; font-size: 1.3rem; }
+.fm .note { font-size: .88rem; color: #5B6B82; margin: 8px 0 0; line-height: 1.5; }
+.fm .err { color: #B3401F; font-weight: 600; font-size: .92rem; margin: 10px 0 0; min-height: 1.2em; }
+.fm .go2 { width: 100%; margin-top: 16px; border: 0; border-radius: 14px; padding: 14px; font: 800 1.1rem "Be Vietnam Pro", system-ui, sans-serif; background: #10262C; color: #fff; cursor: pointer; }
+.fm .go2[disabled] { opacity: .6; cursor: wait; }
+.gg { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; border: 1.5px solid #D5DEE4; background: #fff; border-radius: 14px; padding: 13px; font: 700 1.05rem "Be Vietnam Pro", system-ui, sans-serif; color: #24344D; cursor: pointer; }
+.gg svg { width: 22px; height: 22px; }
+.thu { width: 100%; margin-top: 10px; border: 0; background: #FFF4D6; color: #7A5600; border-radius: 14px; padding: 12px; font-weight: 700; cursor: pointer; }
+.back { border: 0; background: none; color: var(--blue); font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 8px; }
+@media (max-width: 760px) { .pick button img { height: 80px; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="title">
+    <div class="eyebrow">Giáo dục địa phương lớp 4</div>
+    <div class="ten"><h1><span class="a">Đà Nẵng</span> <span class="b">Du Ký</span></h1><img src="anh-cd1/rong-ban-do.webp" alt="Rồng Nhỏ"></div>
+    <p class="khau">Khám phá quê hương – Kiến tạo tri thức</p>
+    <p class="mota">Không gian học tập số tương tác dành cho học sinh và giáo viên.</p>
+    <div class="btns" id="btns"></div>
+    <button type="button" class="thu-nhanh" id="thuNhanh">Trải nghiệm không cần đăng nhập</button>
+  </div>
+</div>
+
+<section class="kg" id="gioi-thieu"><div class="khung">
+  <h2>Một hành trình – Bốn không gian học tập</h2>
+  <p class="gt">Đà Nẵng Du Ký hỗ trợ dạy và học nội dung giáo dục địa phương thành phố Đà Nẵng trong môn Lịch sử và Địa lí lớp 4. Qua sa bàn, mô hình 3D, video và trò chơi, học sinh khám phá thiên nhiên, con người, lịch sử, văn hóa và di sản quê hương.</p>
+  <div class="bon">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><b>Khám phá</b><span>Hình thành kiến thức qua ba chủ đề</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M9 4v16M13 5l4 15"/><path d="M3 20h18"/></svg><b>Thư viện</b><span>Tra cứu và khai thác học liệu</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".6" fill="currentColor"/></svg><b>Góc trải nghiệm</b><span>Thực hành, củng cố và vận dụng</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><b>Lớp của tôi · Hồ sơ học tập</b><span>Giáo viên quản lí lớp, học sinh làm bài kiểm tra và theo dõi tiến bộ</span></div>
+  </div>
+</div></section>
+
+<section class="hd" id="huong-dan"><div class="khung">
+  <h2>Hướng dẫn sử dụng</h2>
+  <div class="hai">
+    <div class="the"><h3>🎒 Dành cho học sinh</h3>
+      <div class="luong"><span>Chọn vai trò</span><i>→</i><span>Khám phá</span><i>→</i><span>Trải nghiệm</span></div>
+      <ul><li>Bấm <b>Học sinh</b>, chọn <b>Học tự do</b> hoặc <b>Vào lớp</b> bằng mã lớp và số thứ tự.</li><li>Vào Khám phá, chọn ngọn núi chủ đề và nội dung muốn học.</li><li>Chơi trò chơi ở Góc trải nghiệm, xem thêm ảnh ở Thư viện.</li><li>Làm bài kiểm tra chủ đề, xem tiến bộ ở Hồ sơ học tập.</li></ul></div>
+    <div class="the"><h3>🧑‍🏫 Dành cho giáo viên</h3>
+      <div class="luong"><span>Đăng nhập</span><i>→</i><span>Tổ chức dạy học</span><i>→</i><span>Quản lí lớp</span></div>
+      <ul><li>Bấm <b>Giáo viên</b>, đăng nhập bằng Gmail.</li><li>Dạy với ba tab Bài giảng, Kế hoạch bài dạy, Tài liệu trong mỗi chủ đề.</li><li>Tạo lớp, phát mã lớp và xem kết quả ở Lớp của tôi.</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="nguon">
+  <div class="lk"><a href="#gioi-thieu">Chương trình GDPT 2018</a>·<a href="#gioi-thieu">Giới thiệu sản phẩm</a>·<a href="#nguon-hoc-lieu">Nguồn học liệu</a></div>
+  <p id="nguon-hoc-lieu">Nội dung theo Chương trình GDPT 2018 môn Lịch sử và Địa lí và Tài liệu giáo dục địa phương lớp 4 thành phố Đà Nẵng · Dữ liệu bản đồ © OpenStreetMap · Nguồn từng học liệu ghi tại Thư viện.</p>
+  <p>Ảnh nền: Cầu Rồng – sông Hàn. Nguồn: Vietnam Tourism (vietnam.travel), bài “<a href="https://vietnam.travel/things-to-do/da-nang-crowned-asia%E2%80%99s-second-best-summer-destination-lonely-planet" target="_blank" rel="noopener">Da Nang Crowned Asia’s Second-Best Summer Destination by Lonely Planet</a>”.</p>
+</footer>
+
+<div class="dn" id="dn" hidden><div class="dnbox" role="dialog" aria-modal="true" aria-labelledby="dnT">
+  <button class="x" type="button" id="dnX" aria-label="Đóng">✕</button>
+  <div id="pChon">
+    <h2 id="dnT">Đăng nhập</h2><p>Bạn tham gia với vai trò nào?</p>
+    <div class="pick"><button type="button" data-v="hs"><img src="anh-cd1/bin-chao.webp" alt="">Học sinh</button><button type="button" data-v="gv"><img src="anh-cd1/rong-kinh-lup.webp" alt="">Giáo viên</button></div>
+  </div>
+  <div id="pHS" hidden>
+    <button class="back" type="button" data-back>‹ Quay lại</button>
+    <h2><img src="anh-cd1/bin-vui.webp" alt="">Học sinh</h2>
+    <div class="tabs2"><button type="button" class="on" data-t="tudo">Học tự do</button><button type="button" data-t="lop">Vào lớp</button></div>
+    <form class="fm" id="fTudo"><p class="note" style="margin:0 0 4px;font-size:1rem">Em vào học ngay, không cần nhập thông tin. Kết quả bài kiểm tra chỉ lưu trên máy này.</p><p class="err" id="eTudo"></p><button class="go2" type="submit">Bắt đầu →</button></form>
+    <form class="fm" id="fLop" hidden><label for="lMa">Mã lớp (thầy cô cho)</label><input id="lMa" class="ma" maxlength="6" autocomplete="off" placeholder="ABC123"><label for="lSo">Số thứ tự của em trong lớp</label><input id="lSo" class="ma" type="number" min="1" max="99" inputmode="numeric" placeholder="12" style="letter-spacing:.1em"><p class="note">Em không cần nhập họ tên. Thầy cô xem kết quả theo số thứ tự trong danh sách lớp.</p><p class="err" id="eLop"></p><button class="go2" type="submit">Vào lớp →</button></form>
+  </div>
+  <div id="pGV" hidden>
+    <button class="back" type="button" data-back>‹ Quay lại</button>
+    <h2><img src="anh-cd1/rong-kinh-lup.webp" alt="">Giáo viên</h2>
+    <p style="margin:0 0 14px;color:#5B6B82">Đăng nhập bằng Gmail để tạo lớp, phát mã lớp và xem kết quả của học sinh lớp mình.</p>
+    <div class="fm"><button class="gg" type="button" id="gg"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Đăng nhập bằng Google</button><p class="err" id="eGV"></p>
+    <div id="thuBox" hidden><p class="note" id="thuNote"></p><button class="thu" type="button" id="thu">Dùng thử chế độ giáo viên (không cần đăng nhập)</button></div></div>
+  </div>
+</div></div>
+
+<script>window.DNK_TRANG_CHU = true;</script>
+<script src="chung.js"></script>
+<script src="firebase-cau-hinh.js"></script>
+<script src="tai-khoan.js"></script>
+<script>
+DNK.header('index.html', document.querySelector('.hero'));
+document.querySelector('.hero .top .sp').insertAdjacentHTML('afterend', '<nav class="mn" aria-label="Trang chủ"><a href="#gioi-thieu">Giới thiệu</a><a href="#huong-dan">Hướng dẫn</a></nav>');
+var HS_IC = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg>', GV_IC = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="7" r="4"/><path d="M3 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/><rect x="17" y="3" width="5" height="4" rx="1" opacity=".55"/></svg>';
+var dn = document.getElementById('dn'), P = DNK.phien();
+function paintBtns() {
+  var b = document.getElementById('btns');
+  if (P) {
+    b.innerHTML = '<a class="bt hs" href="sanh.html">Bắt đầu →</a><span class="chao">Đang đăng nhập: <b>' + DNK.esc(P.ten || '') + '</b>' + (P.lop ? ' · Lớp ' + DNK.esc(P.lop.ten) : '') + ' · <a id="outBtn">Đăng xuất</a></span>';
+    document.getElementById('outBtn').onclick = DNK.dangXuat;
+  } else {
+    b.innerHTML = '<button class="bt hs" type="button" data-open="hs">' + HS_IC + 'Học sinh</button><button class="bt gv" type="button" data-open="gv">' + GV_IC + 'Giáo viên</button>';
+    b.querySelectorAll('[data-open]').forEach(function (x) { x.onclick = function () { moDN(x.dataset.open); }; });
+  }
+}
+function show(id) { ['pChon', 'pHS', 'pGV'].forEach(function (k) { document.getElementById(k).hidden = k !== id; }); }
+function moDN(v) {
+  dn.hidden = false; show(v === 'hs' ? 'pHS' : v === 'gv' ? 'pGV' : 'pChon');
+  if (v === 'gv') prepGV();
+}
+function close() { dn.hidden = true; if (location.hash === '#dang-nhap') history.replaceState(null, '', location.pathname + location.search); }
+document.getElementById('dnX').onclick = close;
+dn.addEventListener('click', function (e) { if (e.target === dn) close(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dn.hidden) close(); });
+dn.querySelectorAll('.pick button').forEach(function (b) { b.onclick = function () { moDN(b.dataset.v); }; });
+dn.querySelectorAll('[data-back]').forEach(function (b) { b.onclick = function () { show('pChon'); }; });
+dn.querySelectorAll('.tabs2 button').forEach(function (b) { b.onclick = function () {
+  dn.querySelectorAll('.tabs2 button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  document.getElementById('fTudo').hidden = b.dataset.t !== 'tudo'; document.getElementById('fLop').hidden = b.dataset.t !== 'lop';
+  if (b.dataset.t === 'lop') document.getElementById('lMa').focus(); }; });
+function vao(p) { DNK.setPhien(p); location.href = 'sanh.html'; }
+document.getElementById('fTudo').onsubmit = function (e) { e.preventDefault(); vao({ vaitro: 'hs', kieu: 'tudo', ten: 'Học sinh tự do' }); };
+document.getElementById('fLop').onsubmit = function (e) {
+  e.preventDefault(); var er = document.getElementById('eLop'), ma = TK.chuan(document.getElementById('lMa').value), so = parseInt(document.getElementById('lSo').value, 10), btn = this.querySelector('.go2');
+  er.textContent = '';
+  if (ma.length !== 6) { er.textContent = 'Mã lớp gồm 6 kí tự, em xem lại nhé.'; return; }
+  if (!(so >= 1 && so <= 99)) { er.textContent = 'Em nhập số thứ tự của mình (từ 1 đến 99).'; return; }
+  if (!TK.co()) { er.textContent = 'Trang chưa kết nối hệ thống lớp học. Em hãy chọn "Học tự do".'; return; }
+  btn.disabled = true; btn.textContent = 'Đang kiểm tra mã lớp…';
+  TK.kiemMaLop(ma).then(function (l) { vao({ vaitro: 'hs', kieu: 'lop', stt: so, ten: 'Học sinh số ' + so, lop: l }); })
+    .catch(function (x) { er.textContent = x && x.message === 'khong-co-lop' ? 'Không tìm thấy lớp có mã ' + ma + '. Em hỏi lại thầy cô nhé.' : 'Chưa kết nối được (máy chưa có mạng?). Em thử lại sau.'; btn.disabled = false; btn.textContent = 'Vào lớp →'; });
+};
+function prepGV() {
+  var box = document.getElementById('thuBox'), note = document.getElementById('thuNote');
+  if (!TK.co()) { box.hidden = false; note.textContent = 'Trang chưa kết nối Firebase nên chưa đăng nhập bằng Gmail được. Thầy cô có thể dùng thử để xem khung Bài giảng; chức năng tạo lớp chỉ có khi đã kết nối.'; }
+  else if (DNK.PREVIEW) { box.hidden = false; note.textContent = 'Bản xem thử trên Claude chặn đăng nhập Google. Khi trang chạy ở địa chỉ chính thức, thầy cô đăng nhập bình thường.'; }
+  else box.hidden = true;
+}
+document.getElementById('gg').onclick = function () {
+  var er = document.getElementById('eGV'), b = this; er.textContent = '';
+  if (!TK.co()) { er.textContent = 'Trang chưa kết nối Firebase.'; return; }
+  b.disabled = true;
+  TK.dangNhapGV().then(function (u) { vao({ vaitro: 'gv', kieu: 'gv', ten: u.ten, email: u.email }); })
+    .catch(function (x) { b.disabled = false; er.textContent = x && /popup-closed|cancelled/.test(x.code || '') ? 'Thầy cô đã đóng cửa sổ đăng nhập.' : 'Chưa đăng nhập được. Thầy cô kiểm tra mạng hoặc cho phép cửa sổ bật lên rồi thử lại.'; });
+};
+document.getElementById('thu').onclick = function () { vao({ vaitro: 'gv', kieu: 'thu', ten: 'Giáo viên (dùng thử)' }); };
+document.getElementById('thuNhanh').onclick = function () { if (DNK.phien()) location.href = 'sanh.html'; else vao({ vaitro: 'hs', kieu: 'tudo', ten: 'Học sinh tự do' }); };
+if (P) document.getElementById('thuNhanh').hidden = true;
+paintBtns();
+var qma = new URLSearchParams(location.search).get('ma');
+if (qma && !P) { moDN('hs'); dn.querySelector('.tabs2 [data-t=lop]').click(); document.getElementById('lMa').value = TK.chuan(qma); document.getElementById('lSo').focus(); }
+if (location.hash === '#dang-nhap' && !P) moDN();
+addEventListener('hashchange', function () { if (location.hash === '#dang-nhap' && !DNK.phien()) moDN(); });
+</script>
+</body>
+</html>
