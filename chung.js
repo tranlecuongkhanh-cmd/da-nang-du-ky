@@ -34,8 +34,8 @@ var DNK = (function () {
     var p = phien(), hoso = /#ho-so/.test(location.hash);
     var nav = NAV.slice(); if (!p) nav[0] = ['index.html', 'Trang chủ', 'home']; if (p && p.vaitro === 'gv') nav[4] = ['lop-hoc.html', 'Lớp của tôi', 'gv'];
     if (active === 'kham-pha.html') active = 'chu-de.html';
-    var acc = p ? '<div class="acc"><button type="button" class="accbtn">' + IC[p.vaitro === 'gv' ? 'gv' : 'hs'] + '<span>' + (p.vaitro === 'gv' ? 'Giáo viên' : 'Học sinh') + '</span></button>' +
-      '<div class="accmenu"><b>' + (p.vaitro === 'gv' ? 'Giáo viên' : 'Học sinh') + '</b><button type="button" class="out">Đăng xuất</button></div></div>'
+    var acc = p ? '<div class="acc"><button type="button" class="accbtn">' + IC[p.vaitro === 'gv' ? 'gv' : 'hs'] + '<span>' + esc(p.ten || (p.vaitro === 'gv' ? 'Giáo viên' : 'Học sinh')) + '</span></button>' +
+      '<div class="accmenu"><b>' + esc(p.ten || '') + '</b><small>' + (p.vaitro === 'gv' ? (p.kieu === 'thu' ? 'Giáo viên · dùng thử' : 'Giáo viên' + (p.email ? ' · ' + esc(p.email) : '')) : (p.lop ? 'Học sinh · Lớp ' + esc(p.lop.ten) + ' (' + esc(p.lop.ma) + ')' : 'Học sinh · học tự do')) + '</small><button type="button" class="out">Đăng xuất</button></div></div>'
       : '<a class="acclogin" href="index.html#dang-nhap">Đăng nhập</a>';
     var trang = (location.pathname.split('/').pop() || 'index.html'), ve = window.DNK_VE || VE[trang];
     var nutVe = p && ve ? '<a class="ve" href="' + ve[0] + '">‹ ' + esc(ve[1]) + '</a>' : '';
