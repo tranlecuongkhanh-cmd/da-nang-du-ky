@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><script>(function(){try{if(!localStorage.getItem('dnk-phien')){var u=new URL('../index.html#dang-nhap',location.href).href;try{(window.top!==window?window.top:window).location.replace(u)}catch(e){location.replace(u)}}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sông ngòi · Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --teal: #1F5E73; --sun: #FFC529; --ink: #2A3B40; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: #cfe7ee; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.lbl { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; transform: translate(-50%, -100%); font-weight: 700; font-size: clamp(.8rem, 1.3vw, 1.05rem); color: var(--ink); background: rgba(255,255,255,.92); padding: 3px 10px; border-radius: 10px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.35); transition: opacity .4s; }
+.lbl.river { color: #fff; background: #1b74c9; }
+.lbl.place { background: var(--sun); color: #3a2a00; }
+.lbl.big { background: transparent; box-shadow: none; color: rgba(255,255,255,.95); font-family: "Baloo 2", sans-serif; font-size: clamp(1rem, 2vw, 1.6rem); text-shadow: 0 2px 8px rgba(0,0,0,.45); letter-spacing: .04em; }
+.lbl.dim { opacity: .25; }
+.lbl.phu:not(.hien), .lbl.nguon:not(.hien) { display: none; }
+.lbl.nguon { background: #e8590c; color: #fff; }
+.credit { position: absolute; right: 10px; bottom: 70px; z-index: 4; font-size: .68rem; color: #23404a; background: rgba(255,255,255,.7); padding: 2px 8px; border-radius: 6px; pointer-events: none; max-width: 60vw; text-align: right; }
+.lbl.nho { font-size: clamp(.62rem, .85vw, .76rem); padding: 1px 6px; font-weight: 600; background: rgba(255,255,255,.8); }
+.lbl.basin { background: rgba(255,255,255,.7); color: #0d4f7a; font-style: italic; font-weight: 600; font-size: clamp(.68rem, .95vw, .82rem); padding: 1px 7px; border: 1px dashed #1b74c9; }
+.lbl.dao { background: #c62828; color: #fff; }
+.lbl.hl { outline: 3px solid var(--sun); }
+.top { position: absolute; left: 12px; top: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; z-index: 3; }
+.top h1 { margin: 0 10px 0 0; font-family: "Baloo 2", sans-serif; color: var(--teal); font-size: clamp(1.1rem, 2vw, 1.6rem); background: rgba(255,255,255,.92); padding: 2px 14px; border-radius: 14px; }
+.parts { display: flex; gap: 6px; flex-wrap: wrap; }
+.parts button { border: 0; border-radius: 999px; padding: 7px 14px; background: rgba(255,255,255,.92); color: var(--teal); font: 700 clamp(.8rem, 1.2vw, .98rem) "Be Vietnam Pro", sans-serif; cursor: pointer; box-shadow: 0 4px 12px -6px rgba(0,0,0,.4); }
+.parts button.on { background: var(--teal); color: #fff; }
+.card { position: absolute; right: 14px; top: 70px; width: min(330px, 40vw); background: rgba(255,255,255,.96); border-radius: 18px; padding: 14px 16px; box-shadow: 0 16px 30px -14px rgba(0,0,0,.5); border-top: 6px solid var(--sun); z-index: 3; transition: opacity .4s, transform .4s; }
+.card.hide { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.card b { display: block; font-family: "Baloo 2", sans-serif; font-size: clamp(1.1rem, 1.9vw, 1.5rem); color: var(--teal); line-height: 1.2; }
+.card p { margin: 6px 0 0; font-size: clamp(.9rem, 1.35vw, 1.08rem); line-height: 1.5; color: var(--ink); }
+.sub { position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); width: min(92%, 1000px); text-align: center; color: #fff; font-size: clamp(1rem, 1.8vw, 1.35rem); line-height: 1.45; background: rgba(10,22,26,.66); padding: 9px 18px; border-radius: 14px; z-index: 3; }
+.sub:empty { display: none; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: rgba(14,31,36,.92); z-index: 3; }
+.bar button { border: 0; background: rgba(255,255,255,.12); color: #fff; border-radius: 12px; height: 42px; min-width: 42px; padding: 0 12px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.bar .pp { background: var(--sun); color: #3a2a00; min-width: 52px; }
+.chap { flex: 1; display: flex; gap: 4px; }
+.chap div { flex: 1; height: 8px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; cursor: pointer; }
+.chap div i { display: block; height: 100%; width: 0; background: var(--sun); }
+.note { color: #fff; font-size: .8rem; opacity: .75; white-space: nowrap; }
+.start { position: absolute; inset: 0 0 62px; display: grid; place-items: center; background: rgba(8,20,24,.35); z-index: 6; }
+.start button { border: 0; border-radius: 999px; background: var(--sun); color: #3a2a00; font: 800 clamp(1.2rem, 2.4vw, 1.8rem) "Baloo 2", sans-serif; padding: 16px 34px; cursor: pointer; box-shadow: 0 16px 30px -10px rgba(0,0,0,.6); }
+.load { position: absolute; inset: 0; display: grid; place-items: center; background: #cfe7ee; color: var(--teal); font: 700 1.2rem "Baloo 2", sans-serif; z-index: 7; }
+.hint { position: absolute; left: 14px; top: 62px; color: var(--teal); background: rgba(255,255,255,.85); border-radius: 10px; padding: 4px 10px; font-size: .8rem; z-index: 2; }
+@media (max-width: 760px) { .card { top: auto; bottom: 140px; left: 12px; right: 12px; width: auto; } .note, .hint { display: none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "../lib/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<div class="top"><h1>1.2.3 · Sông ngòi</h1><div class="parts" id="parts"></div></div>
+<div class="card hide" id="card"><b></b><p></p></div>
+<div class="hint">Kéo để xoay · cuộn để phóng to</div>
+<div class="credit">Sông ngòi, bờ biển: © Người đóng góp OpenStreetMap · Độ cao phóng đại · Quần đảo Hoàng Sa: khoảng cách tới bờ đã thu nhỏ</div>
+<div class="sub" id="sub"></div>
+<div class="start" id="start"><button type="button">▶ Xem mô hình</button></div>
+<div class="load" id="load">Đang dựng mô hình…</div>
+<div class="bar">
+  <button type="button" id="prev" aria-label="Phần trước">⏮</button>
+  <button type="button" class="pp" id="pp" aria-label="Phát / tạm dừng">▶</button>
+  <button type="button" id="next" aria-label="Phần sau">⏭</button>
+  <div class="chap" id="chap"></div>
+  <span class="note" id="note"></span>
+  <button type="button" id="cc" aria-label="Phụ đề">CC</button>
+  <button type="button" id="mute" aria-label="Giọng đọc">🔊</button>
+</div>
+<script src="../giong-doc.js"></script>
+<script src="song-ngoi-du-lieu.js"></script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- địa lí giản lược (x: tây→đông, z: bắc→nam) ---------- */
+const RD = window.SN_DATA.rivers;
+const RIVERS = {
+  vugia:   { name: 'Sông Vu Gia', w: 1.6, src: 20 },
+  thubon:  { name: 'Sông Thu Bồn', w: 2.0, src: 22 },
+  quanghue:{ name: 'Sông Quảng Huế', w: .9, src: 1.2 },
+  yen:     { name: 'Sông Yên', w: 1.1, src: 1.2 },
+  tuyloan: { name: 'Sông Túy Loan', w: .8, src: 6 },
+  camle:   { name: 'Sông Cẩm Lệ', w: 1.3, src: .9 },
+  han:     { name: 'Sông Hàn', w: 1.9, src: .7 },
+  vinhdien:{ name: 'Sông Vĩnh Điện', w: .9, src: .9 },
+  /* sông nhánh (không gắn nhãn) */
+  avuong: { w: .7, nho: 1 }, cai: { w: .75, nho: 1 }, kon: { w: .65, nho: 1 }, vang: { w: .5, nho: 1 }, thanh: { w: .55, nho: 1 }, nuocche: { w: .5, nho: 1 },
+  truong: { w: .55, nho: 1 }, leng: { w: .45, nho: 1 }, nuocxa: { w: .45, nho: 1 }, namnim: { w: .45, nho: 1 }, met: { w: .4, nho: 1 }, tang: { w: .45, nho: 1 },
+  khedien: { w: .45, nho: 1 }, cude: { w: .7, nho: 1 }, bac: { w: .45, nho: 1 }, nam: { w: .45, nho: 1 },
+  lodong: { w: .45, nho: 1 }, quagiang: { w: .6, src: 1, nho: 1 }, truonggiang: { w: .7, src: .6, nho: 1 }, codo: { w: .45, src: .6, nho: 1 }
+};
+for (const k in RIVERS) { RIVERS[k].pts = RD[k]; if (RIVERS[k].src == null) RIVERS[k].src = 60; }
+RIVERS.vugia.src = 60; RIVERS.thubon.src = 60; RIVERS.vugia.sp = RIVERS.thubon.sp = 1;
+/* các suối nhỏ không tên ở vùng núi (chỉ vẽ mảnh) */
+window.SN_DATA.phu.forEach((pts, i) => { RIVERS['s' + i] = { w: .32, src: 60, nho: 1, pts }; });
+/* khoảng cách có dấu tới bờ biển (dương: đất liền) – tính sẵn từ dữ liệu OpenStreetMap */
+const SD = window.SN_DATA.sd, SDB = Int8Array.from(atob(SD.b64), c => (c.charCodeAt(0) << 24) >> 24);
+function sdist(x, z) {
+  const gx = x - SD.x0, gz = z - SD.z0, i = Math.floor(gx), j = Math.floor(gz);
+  if (i < 0 || j < 0 || i >= SD.w - 1 || j >= SD.h - 1) return x > 100 ? -30 : 30;
+  const fx = gx - i, fz = gz - j, g = (a, b) => SDB[b * SD.w + a] / SD.s;
+  return (g(i, j) * (1 - fx) + g(i + 1, j) * fx) * (1 - fz) + (g(i, j + 1) * (1 - fx) + g(i + 1, j + 1) * fx) * fz;
+}
+
+/* nhiễu giá trị */
+const P = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+const rnd = (x, z) => P[(P[x & 255] + z) & 511] / 255;
+function vnoise(x, z) { const xi = Math.floor(x), zi = Math.floor(z), fx = x - xi, fz = z - zi, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  const a = rnd(xi, zi), b = rnd(xi + 1, zi), c = rnd(xi, zi + 1), d = rnd(xi + 1, zi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+const fbm = (x, z) => { let s = 0, a = 1, f = 1, n = 0; for (let o = 0; o < 5; o++) { s += a * vnoise(x * f, z * f); n += a; a *= .5; f *= 2.03; } return s / n; };
+const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+const bump = (x, z, cx, cz, rx, rz) => Math.exp(-(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2));
+function baseH(x, z) {
+  const d = sdist(x, z);
+  if (d <= 0) return -1.5 + d * .08; // biển
+  const n = fbm(x * .04 + 3, z * .04), n2 = fbm(x * .11 + 9, z * .11);
+  const west = ss(-25, -120, x), south = ss(35, 130, z), north = ss(-55, -85, z) * ss(25, -15, x);
+  const mt = Math.max(west, south * .95, north) * ss(4, 32, d);
+  let h = .6 + 1.2 * ss(2, 22, d);
+  h += mt * (9 + 34 * n * n * 1.7 + 6 * n2);
+  h += 16 * ss(-140, -235, x) * (.6 + .6 * n);              // dãy núi biên giới Việt – Lào
+  h += 34 * bump(x, z, -50, 226, 26, 22);                    // núi Ngọc Linh
+  h += 16 * bump(x, z, -45, -20, 9, 8) * ss(0, 6, d);        // Bà Nà – Núi Chúa
+  h += 12 * bump(x, z, -14, -72, 14, 6) * ss(0, 3, d);       // dãy Hải Vân
+  h += 7 * bump(x, z, 28, -56, 9, 4) * ss(0, 1.5, d);        // bán đảo Sơn Trà
+  h += 2.2 * bump(x, z, 24, -22, 1.6, 1.6);                  // Ngũ Hành Sơn
+  h += 4.5 * bump(x, z, 90, -9, 4, 4) * ss(0, 1, d);         // Cù Lao Chàm
+  h += 1.2 * fbm(x * .3, z * .3) * (.3 + west);
+  return h;
+}
+
+/* mẫu dọc sông */
+const SAMPLES = [];
+for (const [k, r] of Object.entries(RIVERS)) {
+  if (!r.pts) continue;
+  if (r.nho) { const L = r.pts[r.pts.length - 1]; let b = 1e9; r.e1 = .25; for (const q of SAMPLES) { const dd = (q.x - L[0]) ** 2 + (q.z - L[1]) ** 2; if (dd < b) { b = dd; if (dd < 25) r.e1 = q.e; } } r.src = Math.max(r.src, r.e1 + .5); }
+  const pts = r.pts.map(p => new THREE.Vector3(p[0], 0, p[1]));
+  r.curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  r.len = r.curve.getLength();
+  const n = Math.ceil(r.len / .8); r.samples = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, p = r.curve.getPointAt(t);
+    const e1 = r.e1 || .25, e = e1 + (r.src - e1) * (1 - t) ** 1.6;
+    r.samples.push({ x: p.x, z: p.z, e, t });
+  }
+  let prev = 1e9; for (const q of r.samples) { q.e = Math.max(.25, Math.min(q.e, baseH(q.x, q.z) * .55 - .5, prev)); prev = q.e; SAMPLES.push({ x: q.x, z: q.z, e: q.e, w: r.w }); }
+}
+const GRID = new Map(); for (const s of SAMPLES) { const k = Math.floor(s.x / 18) * 4096 + Math.floor(s.z / 18); if (!GRID.has(k)) GRID.set(k, []); GRID.get(k).push(s); }
+function H(x, z) {
+  let h = baseH(x, z);
+  if (h <= 0) return h;
+  let best = 1e9, be = 0, bw = 1;
+  const cx = Math.floor(x / 18), cz = Math.floor(z / 18);
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const L = GRID.get((cx + a) * 4096 + cz + b); if (L) for (const s of L) { const dx = x - s.x, dz = z - s.z, d = dx * dx + dz * dz; if (d < best) { best = d; be = s.e; bw = s.w; } } }
+  if (best > 324) best = 1e9;
+  if (best < 1e9) { const d = Math.sqrt(best), k = ss(bw * 1.1, bw * 1.1 + 2 + Math.max(0, h - be) * .35, d); if (h > be - .35) h = (be - .35) + (h - (be - .35)) * k; }
+  return h;
+}
+
+/* ---------- three ---------- */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#cfe7ee');
+const camera = new THREE.PerspectiveCamera(42, 1, .5, 1000);
+scene.add(new THREE.HemisphereLight('#ffffff', '#5a6b4a', 1.15));
+const sun = new THREE.DirectionalLight('#fff3dd', 1.5); sun.position.set(-60, 120, 80); scene.add(sun);
+
+const SX = 364, SZ = 338, NX = 364, NZ = 338, CX = -58, CZ = 79;
+const geo = new THREE.PlaneGeometry(SX, SZ, NX, NZ); geo.rotateX(-Math.PI / 2); geo.translate(CX, 0, CZ);
+const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+const cSea = new THREE.Color('#d9c89a'), cPlain = new THREE.Color('#b6cf6e'), cField = new THREE.Color('#8fbf58'), cHill = new THREE.Color('#4f8f3e'), cMt = new THREE.Color('#2f6a35'), cRock = new THREE.Color('#7d7356'), cSand = new THREE.Color('#efe0b0'), tmp = new THREE.Color();
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), z = pos.getZ(i), h = H(x, z); pos.setY(i, h * 1.1);
+  if (h < .1) tmp.copy(cSea); else if (h < .9 && sdist(x, z) < 2.5) tmp.copy(cSand);
+  else if (h < 3) tmp.copy(cPlain).lerp(cField, fbm(x * .15, z * .15));
+  else if (h < 10) tmp.copy(cField).lerp(cHill, (h - 3) / 7);
+  else if (h < 30) tmp.copy(cHill).lerp(cMt, (h - 10) / 20);
+  else tmp.copy(cMt).lerp(cRock, Math.min(.55, (h - 30) / 40));
+  col.set([tmp.r, tmp.g, tmp.b], i * 3);
+}
+geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+
+// biển
+const seaMat = new THREE.MeshPhongMaterial({ color: '#2e86b8', transparent: true, opacity: .82, shininess: 80, specular: '#bfe6ff' });
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(330, 338), seaMat); sea.rotation.x = -Math.PI / 2; sea.position.set(155, 0, 79); scene.add(sea);
+{ /* thành sa bàn: viền đất quanh mép */
+  const wall = new THREE.MeshLambertMaterial({ color: '#8a6a45' }), x0 = CX - SX / 2, x1 = CX + SX / 2, z0 = CZ - SZ / 2, z1 = CZ + SZ / 2;
+  const side = (pts) => { const v = [], idx = []; pts.forEach(([x, z], i) => { const h = Math.max(0, H(x, z)) * 1.1; v.push(x, h, z, x, -6, z); if (i) { const o = (i - 1) * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, wall); m.material.side = THREE.DoubleSide; scene.add(m); };
+  const W = [], S = [], N = [], E = [];
+  for (let z = z0; z <= z1; z += 1) { W.push([x0, z]); if (sdist(x1, z) > 0) E.push([x1, z]); }
+  for (let x = x0; x <= x1; x += 1) { S.push([x, z1]); if (sdist(x, z0) > 0) N.push([x, z0]); }
+  side(W); side(S); if (N.length > 1) side(N); if (E.length > 1) side(E);
+}
+{ /* quần đảo Hoàng Sa: sắp xếp các đảo theo vị trí tương đối thật; khoảng cách tới bờ đã thu nhỏ */
+  const im = new THREE.MeshPhongMaterial({ color: '#efe0b0' }), gm = new THREE.MeshPhongMaterial({ color: '#5f9e48' }), rm = new THREE.MeshPhongMaterial({ color: '#7fd0e6', transparent: true, opacity: .55 });
+  const dao = (x, z, r, cay) => { r *= 1.5; const a = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.3, .9, 18), im); a.position.set(x, .3, z); scene.add(a);
+    if (cay) { const g = new THREE.Mesh(new THREE.CylinderGeometry(r * .62, r * .85, .8, 14), gm); g.position.set(x, 1.05, z); scene.add(g); } };
+  const ran = (x, z, rx, rz) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40), rm); m.rotation.x = -Math.PI / 2; m.scale.set(rx, rz, 1); m.position.set(x, .06, z); scene.add(m); };
+  // nhóm Lưỡi Liềm: các đảo xếp thành vòng cung quanh một vụng san hô
+  ran(131, -14, 7.5, 5.5);
+  [[124.5, -15, 1.3], [126, -10, 1.1], [130, -8.4, 1.2], [135, -9.5, 1.1], [138, -13.5, 1.3], [128, -19.5, .8], [134, -19, .7]].forEach(([x, z, r], i) => dao(x, z, r, i < 5));
+  // nhóm An Vĩnh: đảo Phú Lâm lớn nhất, cùng đảo Cây và các đảo nhỏ; đảo Linh Côn ở phía đông nam
+  ran(149, -29, 6, 3.5);
+  [[147, -28, 1.9], [151.5, -31, 1.1], [154, -29.5, .8], [145, -31.5, .7]].forEach(([x, z, r], i) => dao(x, z, r, i < 2));
+  dao(157, -20, 1.3, true);
+  // đảo Tri Tôn ở phía nam
+  dao(123, 2, 1, true);
+}
+
+// làng mạc/đô thị giản lược
+const box = new THREE.BoxGeometry(1, 1, 1);
+function town(cx, cz, n, r, color, maxH) {
+  const m = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color }), n), o = new THREE.Object3D(); let k = 0, s = 11;
+  for (let i = 0; i < n * 3 && k < n; i++) { s = (s * 16807) % 2147483647; const a = (s / 2147483647) * Math.PI * 2; s = (s * 16807) % 2147483647; const d = Math.sqrt(s / 2147483647) * r;
+    const x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d, h = H(x, z); if (h < .35 || h > 4) continue;
+    s = (s * 16807) % 2147483647; const hh = .6 + (s / 2147483647) * maxH * (1 - d / r * .7);
+    o.position.set(x, h * 1.1 + hh / 2, z); o.scale.set(1.1, hh, 1.1); o.updateMatrix(); m.setMatrixAt(k++, o.matrix); }
+  m.count = k; scene.add(m);
+}
+town(11, -40, 160, 8, '#f4efe6', 6); town(41, 10, 60, 3.5, '#e9b97a', 1.2); town(-14, 12, 30, 3, '#f4efe6', 1.4); town(18, 8, 30, 3, '#f4efe6', 1.2); town(3, -28, 40, 4, '#f4efe6', 2);
+
+// dòng sông có vệt nước chảy
+function flowTex() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#2a7fd0'; g.fillRect(0, 0, 64, 256);
+  for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(210,240,255,${.25 + Math.random() * .45})`; const y = Math.random() * 256, x = Math.random() * 54; g.fillRect(x, y, 3 + Math.random() * 8, 10 + Math.random() * 22); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+for (const [k, r] of Object.entries(RIVERS)) {
+  const S = r.samples, n = S.length, v = new Float32Array(n * 2 * 3), uv = new Float32Array(n * 2 * 2), idx = [];
+  for (let i = 0; i < n; i++) {
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(n - 1, i + 1)], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L, nz = dx / L;
+    const w = r.w * (.55 + .45 * S[i].t) + (k === 'han' ? .8 * S[i].t : 0), y = Math.max(.08, S[i].e * 1.1 + .06);
+    v.set([S[i].x + nx * w, y, S[i].z + nz * w, S[i].x - nx * w, y, S[i].z - nz * w], i * 6);
+    const u = S[i].t * r.len / 6; uv.set([0, u, 1, u], i * 4);
+    if (i < n - 1) { const o = i * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const tex = flowTex(); tex.repeat.set(1, 1);
+  r.mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .95, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  r.mesh = new THREE.Mesh(g, r.mat); r.mesh.renderOrder = 2; scene.add(r.mesh); r.tex = tex;
+}
+
+// giọt nước dẫn đường
+const drop = new THREE.Mesh(new THREE.SphereGeometry(1.2, 20, 14), new THREE.MeshBasicMaterial({ color: '#ffe36b' }));
+const glow = new THREE.Mesh(new THREE.SphereGeometry(2.6, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff3a8', transparent: true, opacity: .35, depthWrite: false }));
+drop.add(glow); drop.visible = false; scene.add(drop);
+
+/* ---------- nhãn ---------- */
+const LB = [
+  ['Dãy Trường Sơn', -175, 80, 'big', 40], ['Núi Ngọc Linh', -50, 226, '', 24], ['Biển Đông', 75, 35, 'big', 2], ['Đèo Hải Vân', -10, -74, '', 8], ['Bà Nà', -45, -20, '', 14],
+  ['Trung tâm Đà Nẵng', 22, -42, 'place', 7], ['Hội An', 42, 9, 'place', 3], ['Bán đảo Sơn Trà', 30, -58, '', 6], ['Cù Lao Chàm', 88, -10, '', 5],
+  ['Cửa Đại', 58, 13, '', 2], ['Vịnh Đà Nẵng', -16, -58, '', 2],
+  ['Lưu vực sông Vu Gia – Thu Bồn', -110, 105, 'basin', 30], ['Đầu nguồn sông Vu Gia', -217.9, 44.9, 'nguon', 6], ['Đầu nguồn sông Thu Bồn', -46.6, 159.7, 'nguon', 6], ['Quần đảo Hoàng Sa', 142, -36, 'dao', 6],
+  ['Sông Vu Gia', -100, 33, 'river', 4, 'vugia'], ['Sông Thu Bồn', -31.6, 41.2, 'river', 4, 'thubon'], ['Sông Hàn', 14.8, -36.1, 'river', 3, 'han'],
+  ['Sông Túy Loan', -30, -24, 'river phu', 3, 'tuyloan'], ['Sông Vĩnh Điện', 20.2, 5.9, 'river phu', 3, 'vinhdien'], ['Sông Yên', -5.8, -0.2, 'river phu', 3, 'yen'], ['Sông Cẩm Lệ', 9.1, -23.1, 'river phu', 3, 'camle']
+].map(([t, x, z, c, dy, rv]) => { const el = document.createElement('div'); el.className = 'lbl ' + c; el.textContent = t; document.getElementById('labels').appendChild(el);
+  return { el, p: new THREE.Vector3(x, Math.max(0, H(x, z)) * 1.1 + dy, z), rv, place: !c.startsWith('river'), only: c.includes('phu') ? 'phu' : c.includes('nguon') ? 'nguon' : '' }; });
+
+/* ---------- kịch bản ---------- */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const PARTS = [
+  { id: 'tong', b: 'Toàn cảnh', cam: V(-15, 390, 390), tg: V(-50, 0, 70), show: 'all',
+    card: ['Mạng lưới sông ngòi', 'Phong phú, phần lớn bắt nguồn từ dãy Trường Sơn và đổ ra Biển Đông.'],
+    say: 'Mạng lưới sông ngòi của thành phố Đà Nẵng rất phong phú. Phần lớn các con sông khởi nguồn từ sườn đông dãy Trường Sơn ở phía tây, rồi chảy về phía đông, đổ ra Biển Đông.' },
+  { id: 'nguon', b: 'Đầu nguồn', cam: V(-70, 250, 350), tg: V(-130, 10, 115), show: 'all', drop: ['vugia', 0, .4],
+    card: ['Đầu nguồn', 'Sườn đông dãy Trường Sơn: núi cao, dốc, sông hẹp và chảy xiết.'],
+    say: 'Ở đầu nguồn, các dòng sông bắt nguồn từ vùng núi cao, dốc. Lòng sông hẹp, nước chảy xiết qua các thung lũng giữa núi rừng.' },
+  { id: 'vugia', b: 'Sông Vu Gia', cam: V(-70, 160, 190), tg: V(-110, 0, 30), show: ['vugia'], drop: ['vugia', 0, 1],
+    card: ['Sông Vu Gia', 'Chảy từ vùng núi phía tây về đồng bằng, chia nước sang sông Thu Bồn và sông Hàn.'],
+    say: 'Sông Vu Gia chảy từ vùng núi phía tây về đồng bằng. Đến vùng Ái Nghĩa, dòng sông chia nước: một nhánh sang sông Thu Bồn, một nhánh chảy về sông Hàn.' },
+  { id: 'thubon', b: 'Sông Thu Bồn', cam: V(40, 190, 250), tg: V(-15, 0, 85), show: ['thubon', 'quanghue'], drop: ['thubon', .15, 1],
+    card: ['Sông Thu Bồn', 'Con sông lớn, mang phù sa bồi đắp đồng bằng, gắn với nhiều giá trị lịch sử, văn hóa.'],
+    say: 'Sông Thu Bồn là con sông lớn. Dòng sông mang phù sa màu mỡ bồi đắp cho đồng bằng, chảy qua phố cổ Hội An rồi đổ ra biển ở Cửa Đại. Thu Bồn gắn với nhiều giá trị lịch sử, văn hóa và cảnh quan thiên nhiên kì vĩ.' },
+  { id: 'han', b: 'Sông Hàn', cam: V(50, 45, -12), tg: V(12, 0, -36), show: ['han', 'camle', 'yen'], drop: ['han', 0, 1],
+    card: ['Sông Hàn', 'Dòng sông biểu tượng chảy qua trung tâm đô thị, đổ ra vịnh Đà Nẵng.'],
+    say: 'Sông Hàn là dòng sông biểu tượng của thành phố. Sông chảy qua trung tâm đô thị Đà Nẵng rồi đổ ra vịnh Đà Nẵng, hai bên bờ là phố phường và những cây cầu nổi tiếng.' },
+  { id: 'phu', b: 'Phụ lưu', cam: V(45, 75, 45), tg: V(2, 0, -8), show: ['tuyloan', 'vinhdien', 'yen', 'camle', 'quanghue'], drop: ['vinhdien', 0, 1],
+    card: ['Các phụ lưu', 'Sông Túy Loan, Vĩnh Điện, Yên, Cẩm Lệ… tạo thành mạng lưới tưới tiêu.'],
+    say: 'Các phụ lưu như sông Túy Loan, sông Vĩnh Điện, sông Yên, sông Cẩm Lệ nối các dòng sông lớn với nhau, tạo thành mạng lưới tưới tiêu cho đồng ruộng.' },
+  { id: 'cua', b: 'Cửa biển', cam: V(75, 80, 75), tg: V(45, 0, -12), show: 'all', drop: ['thubon', .8, 1],
+    card: ['Ra biển lớn', 'Sông bồi đắp đồng bằng và phục vụ giao thương đường thủy.'],
+    say: 'Cuối cùng, các dòng sông đổ ra Biển Đông qua cửa sông Hàn và Cửa Đại. Sông ngòi giúp bồi đắp đồng bằng, cung cấp nước tưới và phục vụ giao thương đường thủy.' }
+];
+
+/* ---------- camera điều khiển ---------- */
+let camPos = PARTS[0].cam.clone(), camTg = PARTS[0].tg.clone(), fromPos, fromTg, toPos = camPos.clone(), toTg = camTg.clone(), tT = 1, tDur = 3200, tStart = 0;
+let yaw = 0, pitch = 0, zoom = 1, drag = null;
+function flyTo(p) { fromPos = camPos.clone(); fromTg = camTg.clone(); toPos = p.cam.clone(); toTg = p.tg.clone(); tStart = performance.now(); tT = 0; yaw = 0; pitch = 0; zoom = 1; }
+canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * .005; pitch = Math.max(-.5, Math.min(.35, drag.pitch + (e.clientY - drag.y) * .003)); });
+canvas.addEventListener('pointerup', () => { drag = null; canvas.style.cursor = 'grab'; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(.45, Math.min(1.6, zoom * (e.deltaY > 0 ? 1.08 : .92))); }, { passive: false });
+
+/* ---------- phát ---------- */
+const sub = document.getElementById('sub'), card = document.getElementById('card'), chap = document.getElementById('chap'), partsEl = document.getElementById('parts');
+let cur = -1, playing = false, token = 0, ccOn = true, partStart = 0, partDur = 1, dropCfg = null;
+PARTS.forEach((p, k) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = p.b; b.onclick = () => go(k, true); partsEl.appendChild(b);
+  const c = document.createElement('div'); c.innerHTML = '<i></i>'; c.onclick = () => go(k, true); chap.appendChild(c);
+});
+const SRC = [[-217.9, 44.9], [-46.6, 159.7]].map(([x, z]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 14), new THREE.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, opacity: .9 })); m.position.set(x, Math.max(0, H(x, z)) * 1.1 + 2.5, z); m.visible = false; scene.add(m); return m; });
+function applyShow(p) {
+  SRC.forEach(m => m.visible = p.id === 'nguon');
+  const all = p.show === 'all';
+  for (const [k, r] of Object.entries(RIVERS)) { const on = all || p.show.includes(k); r.mat.opacity = on ? .97 : .35; r.mat.color.set(on ? '#ffffff' : '#9fb6c4'); }
+  LB.forEach(l => { l.el.classList.toggle('hien', l.only === p.id); l.el.classList.toggle('dim', !!(l.rv && !all && !p.show.includes(l.rv))); l.el.classList.toggle('hl', !!(l.rv && !all && p.show.includes(l.rv))); });
+}
+function go(k, user) {
+  if (k < 0 || k >= PARTS.length) return;
+  cur = k; const my = ++token, p = PARTS[k];
+  [...partsEl.children].forEach((b, j) => b.classList.toggle('on', j === k));
+  [...chap.children].forEach((c, j) => c.firstChild.style.width = j < k ? '100%' : '0');
+  flyTo(p); applyShow(p);
+  card.querySelector('b').textContent = p.card[0]; card.querySelector('p').textContent = p.card[1]; card.classList.remove('hide');
+  sub.textContent = ccOn ? p.say : '';
+  dropCfg = p.drop ? { r: RIVERS[p.drop[0]], a: p.drop[1], b: p.drop[2] } : null; drop.visible = !!dropCfg;
+  partStart = performance.now(); partDur = Math.max(6000, p.say.length * 68);
+  if (user && !playing) { playing = true; paint(); }
+  if (!playing) return;
+  const t0 = Date.now();
+  GiongDoc.speak(p.say).then(() => {
+    if (my !== token || !playing) return;
+    setTimeout(() => { if (my !== token || !playing) return; if (cur < PARTS.length - 1) go(cur + 1); else { playing = false; paint(); chap.lastChild.firstChild.style.width = '100%'; document.getElementById('note').textContent = 'Bấm các nút phía trên để khám phá lại từng phần'; } }, Math.max(1200, partDur - (Date.now() - t0)));
+  });
+}
+function paint() { document.getElementById('pp').textContent = playing ? '⏸' : '▶'; }
+document.getElementById('pp').onclick = () => { if (playing) { playing = false; token++; GiongDoc.stop(); paint(); } else { playing = true; paint(); go(cur < 0 || cur === PARTS.length - 1 ? 0 : cur); } };
+document.getElementById('prev').onclick = () => go(Math.max(0, cur - 1), true);
+document.getElementById('next').onclick = () => go(Math.min(PARTS.length - 1, cur + 1), true);
+document.getElementById('cc').onclick = function () { ccOn = !ccOn; this.style.opacity = ccOn ? 1 : .5; sub.textContent = ccOn && cur >= 0 ? PARTS[cur].say : ''; };
+document.getElementById('mute').onclick = function () { const m = GiongDoc.on(); GiongDoc.mute(m); this.textContent = m ? '🔇' : '🔊'; };
+document.getElementById('start').querySelector('button').onclick = () => { document.getElementById('start').remove(); playing = true; paint(); go(0); };
+setTimeout(() => { if (!GiongDoc.has()) document.getElementById('note').textContent = 'Máy chưa có giọng tiếng Việt – xem phụ đề'; }, 1200);
+
+/* ---------- vòng lặp ---------- */
+const v3 = new THREE.Vector3(), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.2 ? 55 : 42; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+function loop(now) {
+  if (tT < 1) { tT = Math.min(1, (now - tStart) / tDur); const e = ease(tT); camPos.lerpVectors(fromPos, toPos, e); camTg.lerpVectors(fromTg, toTg, e); }
+  // xoay quanh mục tiêu + trôi nhẹ
+  const off = v3.copy(camPos).sub(camTg); const drift = playing ? Math.sin(now / 5000) * .06 : 0;
+  off.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw + drift);
+  const r = off.length() * zoom, el = Math.atan2(off.y, Math.hypot(off.x, off.z)) + pitch, az = Math.atan2(off.x, off.z);
+  camera.position.set(camTg.x + r * Math.cos(el) * Math.sin(az), camTg.y + r * Math.sin(Math.max(.15, Math.min(1.45, el))), camTg.z + r * Math.cos(el) * Math.cos(az));
+  camera.lookAt(camTg);
+  for (const r2 of Object.values(RIVERS)) r2.tex.offset.y = -now / (r2.nho ? 1500 : 2600);
+  if (dropCfg) { const p = Math.max(0, Math.min(1, (now - partStart) / Math.max(4000, partDur * .85))); const t = dropCfg.a + (dropCfg.b - dropCfg.a) * p, s = dropCfg.r.samples[Math.round(t * (dropCfg.r.samples.length - 1))];
+    drop.position.set(s.x, Math.max(.1, s.e * 1.1) + 1.4, s.z); glow.scale.setScalar(1 + .25 * Math.sin(now / 200)); }
+  if (cur >= 0) chap.children[cur].firstChild.style.width = Math.min(100, (now - partStart) / partDur * 100) + '%';
+  renderer.render(scene, camera);
+  const w = innerWidth, h = innerHeight;
+  for (const l of LB) { v3.copy(l.p).project(camera); const vis = v3.z < 1 && v3.x > -1.1 && v3.x < 1.1 && v3.y > -1.1 && v3.y < 1.1; l.el.style.display = vis ? '' : 'none'; if (vis) l.el.style.transform = `translate(${(v3.x + 1) / 2 * w}px, ${(1 - v3.y) / 2 * h}px) translate(-50%, -100%)`; }
+  requestAnimationFrame(loop);
+}
+fromPos = camPos.clone(); fromTg = camTg.clone();
+requestAnimationFrame(loop);
+document.getElementById('load').remove();
+</script>
+</body>
+</html>

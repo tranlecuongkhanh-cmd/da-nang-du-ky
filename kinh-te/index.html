@@ -1,0 +1,524 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bản đồ kinh tế Đà Nẵng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Bố cục: trình chiếu một màn hình — câu hỏi ở trên, bản đồ giấy phóng to/thu nhỏ ở giữa, thanh video chia đoạn ở dưới. Giao diện giấy sáng, cố ý không đổi theo chế độ tối. */
+:root {
+  --giay: #F5EEDC; --giay-sang: #FFFDF6; --vien-giay: #E6DCC3; --muc: #163E7A; --chu: #2B3A4E; --chu-nhat: #5B6B82;
+  --cam: #FF7A1A; --cam-dam: #C85A08; --vang-goi-y: #FFF3C4; --do-goi-y: #B3401F; --thanh: #10263A; --bien: #94CDE3;
+  --f-tieu-de: "Baloo 2", "Nunito", system-ui, sans-serif; --f-chu: "Nunito", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--giay); color: var(--chu); font-family: var(--f-chu); overflow: hidden; }
+#app { height: 100%; display: flex; flex-direction: column; }
+header { position: relative; z-index: 6; background: var(--giay-sang); box-shadow: 0 4px 0 var(--vien-giay), 0 10px 18px -8px rgba(80,60,20,.35);
+  padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 10px 18px; flex-wrap: wrap; min-height: 64px; }
+#cauHoi { margin: 0; font: 800 clamp(1.15rem, 2.4vw, 2.2rem)/1.15 var(--f-tieu-de); color: var(--muc); text-align: center; text-wrap: balance; transition: opacity .3s; }
+#cauHoi.doi { opacity: 0; }
+#nutGoiY { font: 800 clamp(1rem, 1.4vw, 1.3rem) var(--f-tieu-de); color: #fff; background: var(--cam); border: 0; border-radius: 14px; padding: 8px 18px 6px;
+  box-shadow: 0 4px 0 var(--cam-dam); cursor: pointer; animation: moi .5s ease-out, rung 1.8s 1s ease-in-out infinite; }
+#nutGoiY:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cam-dam); }
+@keyframes moi { from { transform: scale(.6); opacity: 0; } }
+@keyframes rung { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-4deg); } 90% { transform: rotate(4deg); } 95% { transform: rotate(-2deg); } }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #EDE5D3, #D9CDB0); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+#stage img { -webkit-user-drag: none; }
+#cam { position: absolute; left: 0; top: 0; width: 1600px; height: 758px; transform-origin: 0 0; transform-style: preserve-3d; }
+#nen { position: absolute; left: 0; top: 0; width: 1600px; height: 758px; pointer-events: none; transform-style: preserve-3d; }
+#nen img { position: absolute; width: 1600px; height: 1516px; transform: scale(.25); transform-origin: 0 0; display: block; backface-visibility: hidden; }
+/* ảnh nền chia 8 mảnh 1600x1516: một ảnh 6400 px trong khung 3D vượt giới hạn texture của card đồ họa nên bị cắt */
+#cam > svg { position: absolute; left: 0; top: 0; width: 1600px; height: 758px; display: block; }
+#stage.dangKeo { cursor: grabbing; }
+/* mô hình giấy: nền nằm phẳng, các thẻ gập lên quanh bản lề ở chân */
+#mh { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.site { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; cursor: pointer; }
+.site .nen { position: absolute; display: block; filter: drop-shadow(0 6px 4px rgba(60,40,10,.35)); }
+.the3 { position: absolute; }
+.the3 img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.the3 img.lat { scale: -1 1; }
+.a-bob { animation: bob 1.3s ease-in-out infinite; } @keyframes bob { 50% { translate: 0 -5%; rotate: -2deg; } }
+.a-walk { animation: walk 7s ease-in-out infinite; } @keyframes walk { 0%, 100% { translate: -60% 0; } 50% { translate: 60% 0; } 12%, 37%, 62%, 87% { rotate: 3deg; } 25%, 75% { rotate: 0deg; } }
+.a-drive { animation: drive 6s linear infinite; } @keyframes drive { 0% { translate: -180% 0; opacity: 0; } 8%, 92% { opacity: 1; } 100% { translate: 180% 0; opacity: 0; } }
+.a-float { animation: float 2.6s ease-in-out infinite; } @keyframes float { 50% { translate: 0 6%; rotate: 2deg; } }
+.a-sway { animation: sway 3.2s ease-in-out infinite; } @keyframes sway { 50% { rotate: 2.5deg; } }
+.a-smoke { animation: smoke 3s ease-out infinite; opacity: 0; } @keyframes smoke { 0% { translate: 0 -300%; scale: .5; opacity: .9; } 100% { translate: 40% -700%; scale: 1.4; opacity: 0; } }
+.a-fly { animation: fly 9s linear infinite; } @keyframes fly { 0% { translate: -600% -500%; } 50% { translate: 0 -620%; } 100% { translate: 600% -500%; } }
+.a-cable { animation: cable 8s ease-in-out infinite; } @keyframes cable { 0%, 100% { translate: -150% 120%; } 50% { translate: 150% -200%; } }
+#loc { position: absolute; z-index: 5; left: 50%; top: 10px; transform: translateX(-50%); width: max-content; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); }
+#loc button { border: 2px solid var(--m); background: var(--m); color: #fff; border-radius: 999px; padding: 4px 12px 3px 8px; font: 800 clamp(.78rem, 1.1vw, .95rem) var(--f-chu); cursor: pointer; display: flex; align-items: center; gap: 5px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.2); transition: background .2s, color .2s, opacity .2s; }
+#loc button b { width: 16px; height: 16px; border-radius: 4px; background: #fff; color: var(--m); display: grid; place-items: center; font-size: 12px; line-height: 1; }
+#loc button[aria-pressed="false"] { background: rgba(255,253,246,.95); color: #8A94A3; border-color: #CFC6B2; box-shadow: 0 3px 0 var(--vien-giay); }
+#loc button[aria-pressed="false"] b { background: #E6DCC3; color: transparent; }
+#loc button:focus-visible { outline: 3px solid #FFD25E; outline-offset: 2px; }
+@media (max-width: 760px) { #loc button .ch { display: none; } #loc { left: 10px; transform: none; justify-content: flex-start; max-width: calc(100% - 64px); gap: 4px; } #loc button { padding: 3px 7px 3px 5px; gap: 3px; } }
+#tags { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.tagMH { position: absolute; left: 0; top: 0; pointer-events: auto; border: 0; border-radius: 999px; background: rgba(255,253,246,.96); color: var(--muc); font: 800 clamp(.72rem, 1.1vw, .9rem) var(--f-chu); padding: 3px 10px; white-space: nowrap;
+  box-shadow: 0 2px 0 var(--m), 0 6px 12px -6px rgba(0,0,0,.45); cursor: pointer; opacity: 0; transition: opacity .3s; visibility: hidden; margin-top: -6px; }
+.tagMH.on { opacity: 1; visibility: visible; }
+#noiTag { position: absolute; z-index: 4; left: max(12px, env(safe-area-inset-left, 0px)); top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255,253,246,.95); border-radius: 14px; padding: 7px 14px 7px 7px;
+  font: 800 clamp(1rem, 1.6vw, 1.35rem)/1.2 var(--f-tieu-de); color: var(--muc); box-shadow: 0 4px 0 var(--vien-giay), 0 10px 20px -8px rgba(0,0,0,.35); opacity: 0; transition: opacity .4s; pointer-events: none; max-width: calc(100% - 80px); }
+#noiTag.on { opacity: 1; }
+#noiTag span { font: 800 .85rem var(--f-chu); color: #fff; border-radius: 999px; padding: 3px 10px; }
+#ov { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ov .ghim { pointer-events: auto; cursor: pointer; }
+#ov .ghim:focus-visible circle.vo { stroke: var(--cam); stroke-width: 5; }
+#hl { opacity: 0; } #hl.sang { opacity: 1; animation: nhapnhay 1.6s ease-in-out infinite; }
+@keyframes nhapnhay { 50% { opacity: .45; } }
+/* thẻ ảnh */
+#the { position: absolute; z-index: 5; right: max(14px, env(safe-area-inset-right, 0px)); top: 14px; width: min(400px, 42%); background: #fff; border-radius: 18px; padding: 10px 10px 14px;
+  box-shadow: 0 4px 0 var(--vien-giay), 0 22px 40px -12px rgba(40,30,10,.55); transition: opacity .35s, transform .35s; }
+#the.an { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+#the .anh { width: 100%; aspect-ratio: 16 / 9; max-height: 34vh; object-fit: cover; border-radius: 12px; display: block; background: #EFE7D3; }
+#the .chua { display: grid; place-items: center; text-align: center; font: 700 .9rem/1.3 var(--f-chu); color: var(--chu-nhat); border: 2px dashed #D9CDB2; }
+#the .tag { display: inline-block; margin: 10px 4px 0; font: 800 .82rem var(--f-chu); color: #fff; border-radius: 999px; padding: 2px 10px; }
+#the h3 { margin: 4px 4px 3px; font: 800 clamp(1.1rem, 1.8vw, 1.45rem)/1.1 var(--f-tieu-de); color: var(--muc); }
+#the p { margin: 0 4px; font: 600 clamp(.88rem, 1.15vw, 1rem)/1.42 var(--f-chu); color: #34465C; }
+#the .ng { margin: 5px 4px 0; font: 700 .72rem var(--f-chu); color: #8A94A3; }
+#the .x { position: absolute; right: 16px; top: 16px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #4A5A70; font-size: 14px; cursor: pointer; }
+/* gợi ý */
+#goiY { position: absolute; z-index: 5; right: max(14px, env(safe-area-inset-right, 0px)); top: 34%; width: min(480px, calc(100% - 28px)); background: var(--vang-goi-y); border-radius: 16px;
+  padding: 14px 18px 14px 104px; box-shadow: 0 4px 0 #E8D48A, 0 16px 30px -12px rgba(60,40,0,.45); transform: rotate(-1deg); animation: moi .4s ease-out; }
+#goiY img { position: absolute; left: 6px; bottom: -4px; width: 92px; }
+#goiY b { display: block; font: 800 1.3rem var(--f-tieu-de); color: var(--do-goi-y); }
+#goiY p { margin: 0; font: 700 clamp(.95rem, 1.25vw, 1.08rem)/1.45 var(--f-chu); color: #3A3A2A; }
+/* phụ đề */
+#phuDe { position: absolute; z-index: 5; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(920px, calc(100% - 28px)); text-align: center; color: #fff;
+  font: 800 clamp(1rem, 1.7vw, 1.35rem)/1.4 var(--f-chu); background: rgba(16,38,58,.82); padding: 9px 18px; border-radius: 14px; }
+#phuDe:empty { display: none; }
+#chuGiai { position: absolute; z-index: 3; left: max(12px, env(safe-area-inset-left, 0px)); top: 52px; background: rgba(255,253,246,.94); border-radius: 12px; padding: 8px 12px;
+  box-shadow: 0 3px 0 var(--vien-giay), 0 8px 16px -8px rgba(0,0,0,.3); font: 700 .76rem/1 var(--f-chu); color: #3d4a5c; display: grid; grid-template-columns: auto auto; gap: 7px 14px; }
+#chuGiai { transition: opacity .4s; } #chuGiai.an { opacity: 0; pointer-events: none; }
+#chuGiai span { display: flex; align-items: center; gap: 7px; }
+#chuGiai i { display: inline-block; width: 26px; height: 13px; border-radius: 3px; flex: none; }
+@media (max-width: 1000px) { #chuGiai { display: none; } }
+/* màn bắt đầu */
+#batDau { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(16,38,58,.28); }
+#xemCa { position: absolute; left: 16px; bottom: 96px; z-index: 8; }
+#xemCa button { border: 0; border-radius: 999px; background: var(--cam); color: #fff; font: 800 1.05rem var(--f-tieu-de); padding: 10px 22px 8px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+#batDau button { border: 0; border-radius: 999px; background: var(--cam); color: #fff; font: 800 clamp(1.3rem, 2.6vw, 2rem) var(--f-tieu-de); padding: 16px 38px 12px; cursor: pointer;
+  box-shadow: 0 6px 0 var(--cam-dam), 0 18px 30px -10px rgba(0,0,0,.5); }
+/* thanh video */
+footer { position: relative; z-index: 6; background: var(--thanh); color: #fff;
+  padding-block: 8px calc(8px + env(safe-area-inset-bottom, 0px)); padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 8px; }
+footer > button { border: 0; background: rgba(255,255,255,.12); color: #fff; border-radius: 12px; height: 44px; min-width: 44px; padding: 0 10px; font: 800 1rem var(--f-chu); cursor: pointer; flex: none; }
+footer > button:hover { background: rgba(255,255,255,.2); }
+footer > #pp { background: var(--cam); min-width: 54px; font-size: 1.15rem; }
+footer button:focus-visible, .doan:focus-visible { outline: 3px solid #FFD25E; outline-offset: 2px; }
+#doan { flex: 1; min-width: 0; display: flex; gap: 5px; }
+.doan { flex: var(--w, 1); min-width: 0; border: 0; background: none; color: #fff; padding: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 5px; }
+.doan .nhan { font: 800 clamp(.68rem, 1vw, .9rem)/1.1 var(--f-chu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .75; }
+.doan .vach { height: 9px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
+.doan .vach i { display: block; height: 100%; width: 0; background: var(--m, #FFD25E); }
+.doan.dang .nhan { opacity: 1; color: #FFD25E; }
+@media (max-width: 760px) { .doan .chu { display: none; } footer > #cc, footer > #am { display: none; } #the { width: auto; left: 12px; right: 12px; top: 10px; } #the .anh { max-height: 18vh; } #the .ng { display: none; } #goiY { top: auto; bottom: 120px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+#chips { position: absolute; z-index: 5; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: min(900px, calc(100% - 28px)); }
+#chips span { font: 800 clamp(1rem, 1.7vw, 1.4rem) var(--f-tieu-de); color: #fff; border-radius: 999px; padding: 10px 18px 7px; box-shadow: 0 4px 0 rgba(0,0,0,.25), 0 12px 20px -8px rgba(0,0,0,.4); animation: moi .5s cubic-bezier(.3,1.6,.5,1) both; }
+/* điều khiển bản đồ */
+#dk { position: absolute; z-index: 5; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 78px; display: flex; flex-direction: column; gap: 6px; }
+#dk button { width: 46px; height: 46px; border: 0; border-radius: 12px; background: rgba(255,253,246,.96); color: var(--muc); font: 800 1.35rem/1 var(--f-chu); cursor: pointer; box-shadow: 0 3px 0 var(--vien-giay), 0 8px 14px -8px rgba(0,0,0,.4); display: grid; place-items: center; }
+#dk button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--vien-giay); }
+#bac span { display: block; font: 900 .7rem/1 var(--f-chu); color: #B3401F; text-align: center; }
+#bac span::before { content: "▲"; display: block; font-size: 1rem; }
+#meo { position: absolute; z-index: 5; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(16,38,58,.85); color: #fff; font: 800 clamp(.8rem, 1.2vw, 1rem)/1.3 var(--f-chu); padding: 7px 16px; border-radius: 999px; text-align: center; width: max-content; max-width: calc(100% - 24px); transition: opacity .5s; }
+#meo.an { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { #dk { top: 10px; bottom: auto; gap: 5px; } #dk button { width: 38px; height: 38px; font-size: 1.15rem; } }
+#meo { top: auto; bottom: 74px; }
+#noiTag { top: 52px; }
+</style>
+
+
+<div id="app">
+  <header>
+    <h1 id="cauHoi">Các ngành kinh tế của Đà Nẵng nằm ở đâu?</h1>
+    <button id="nutGoiY" type="button" hidden>💡 Xem gợi ý</button>
+  </header>
+  <div id="stage">
+    <div id="cam">
+      <div id="nen" role="img" aria-label="Bản đồ thành phố Đà Nẵng với ba vùng núi, trung du, đồng bằng và biển"><img class="o" src="nen-00.webp" width="1600" height="1516" draggable="false" alt="" style="left:0px;top:0px"><img class="o" src="nen-10.webp" width="1600" height="1516" draggable="false" alt="" style="left:400px;top:0px"><img class="o" src="nen-20.webp" width="1600" height="1516" draggable="false" alt="" style="left:800px;top:0px"><img class="o" src="nen-30.webp" width="1600" height="1516" draggable="false" alt="" style="left:1200px;top:0px"><img class="o" src="nen-01.webp" width="1600" height="1516" draggable="false" alt="" style="left:0px;top:379px"><img class="o" src="nen-11.webp" width="1600" height="1516" draggable="false" alt="" style="left:400px;top:379px"><img class="o" src="nen-21.webp" width="1600" height="1516" draggable="false" alt="" style="left:800px;top:379px"><img class="o" src="nen-31.webp" width="1600" height="1516" draggable="false" alt="" style="left:1200px;top:379px"></div>
+      <svg id="hl" viewBox="0 0 1600 758"><path id="hlp" fill="#FFE14D" fill-opacity=".55" fill-rule="evenodd"/></svg>
+      <div id="mh"></div>
+    </div>
+    <svg id="ov"></svg>
+    <div id="tags"></div>
+    <div id="loc" role="group" aria-label="Bật, tắt từng ngành"></div>
+    <div id="noiTag"></div>
+    <div id="the" class="an" role="dialog" aria-live="polite"></div>
+    <div id="chuGiai" aria-hidden="true">
+      <span><i style="background:#8AAB62"></i>Miền núi</span>
+      <span><i style="background:#D3D99C;background-image:radial-gradient(#AEB872 1.2px,transparent 1.6px);background-size:6px 5px"></i>Trung du</span>
+      <span><i style="background:#F3DE8E"></i>Đồng bằng</span>
+      <span><i style="background:#CFE07A;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#9DB84A 3px 4px)"></i>Cánh đồng, nương rẫy</span>
+      <span><i style="background:#E59A7E;background-image:radial-gradient(#B85C42 1.2px,transparent 1.6px);background-size:5px 5px"></i>Khu dân cư</span>
+      <span><i style="height:5px;background:#4FA6D6"></i>Sông, hồ</span>
+      <span><svg width="26" height="10" aria-hidden="true"><path d="M1 5h24" stroke="#B02B2B" stroke-width="3" stroke-dasharray="8 3 2 3"/></svg>Biên giới quốc gia</span>
+    </div>
+    <div id="chips" hidden></div>
+    <div id="phuDe" aria-live="polite"></div>
+    <div id="meo" class="an"></div>
+    <div id="dk"><button type="button" id="zIn" aria-label="Phóng to">+</button><button type="button" id="zOut" aria-label="Thu nhỏ">−</button><button type="button" id="bac" aria-label="Quay về hướng bắc, xem toàn cảnh" title="Về hướng bắc, xem toàn cảnh"><span>B</span></button></div>
+    <div id="batDau"><button type="button">▶ Xem bài</button></div>
+  </div>
+  <footer>
+    <button type="button" id="lui" aria-label="Đoạn trước">⏮</button>
+    <button type="button" id="pp" aria-label="Phát hoặc tạm dừng">▶</button>
+    <button type="button" id="toi" aria-label="Đoạn sau">⏭</button>
+    <div id="doan"></div>
+    <button type="button" id="cc" aria-label="Bật tắt phụ đề">CC</button>
+    <button type="button" id="am" aria-label="Bật tắt giọng đọc">🔊</button>
+  </footer>
+</div>
+
+<script src="giong-doc.js"></script>
+<script src="mh.js"></script>
+<script>function MHA(k) { return (window.MH_ANH && MH_ANH[k]) || 'mh/' + k + '.webp'; }</script>
+<script>
+(() => {
+const W = 1600, H = 758, CS = Math.cos(15.6 * Math.PI / 180), K = 548;
+const MX = (lon) => (lon - 108.42) * K * CS + 800, MY = (lat) => (15.59 - lat) * K + 387;
+const NG = [
+  { id: 'nn', ten: 'Nông nghiệp', ic: '🌾', c: '#3E9B2F', d: '#2A6E1F' },
+  { id: 'cn', ten: 'Công nghiệp', ic: '🏭', c: '#7357D6', d: '#4E389F' },
+  { id: 'dl', ten: 'Du lịch', ic: '🏖️', c: '#F0891E', d: '#B75F06' },
+  { id: 'kb', ten: 'Kinh tế biển', ic: '⚓', c: '#1F6FD1', d: '#134C93' },
+  { id: 'nt', ten: 'Nghề truyền thống', ic: '🏺', c: '#C0452E', d: '#8A2C1B' },
+];
+const NGc = Object.fromEntries(NG.map((n) => [n.id, n]));
+const PTS = [
+  ['nn', 'Cánh đồng lúa Điện Bàn', 15.89, 108.21, 'dd-canh-dong', 'Đồng bằng ven sông Thu Bồn có đất phù sa màu mỡ, thuận lợi để trồng lúa. Nhiều nơi trong thành phố đang trồng lúa, dưa, lạc theo hướng hữu cơ.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['nn', 'Rau thủy canh Túy Loan', 15.995, 108.13, 'rau-thuy-canh', 'Ở Túy Loan, người dân trồng rau sạch bằng phương pháp thủy canh, rễ rau nằm trong nước chứ không cần đất. Thành phố đang phát triển nông nghiệp công nghệ cao với nhiều vùng rau an toàn.', 'Ảnh: Tài liệu GDĐP Đà Nẵng'],
+  ['nn', 'Đồi chè Đông Giang', 15.99, 107.72, 'che-dong-giang', 'Trên những sườn đồi ở Đông Giang, chè được trồng thành từng hàng xanh mướt. Ở vùng núi, người dân vẫn làm nông nghiệp trên đất dốc.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 5.2'],
+  ['nn', 'Ruộng bậc thang A Xan', 15.91, 107.5, '', 'Ruộng bậc thang Chuôr ở xã A Xan rộng khoảng 7,5 ha, nằm trong một thung lũng có suối bao quanh. Đồng bào Cơ Tu đã làm ruộng lúa trên đất núi ở đây từ lâu đời.', 'Thông tin: báo Tuổi Trẻ'],
+  ['nn', 'Sâm Ngọc Linh', 15.19, 108.08, 'sam-cay', 'Sâm Ngọc Linh mọc dưới tán rừng trên dãy núi Ngọc Linh cao và mát. Đây là cây dược liệu rất quý, có giá trị kinh tế rất cao.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['nn', 'Đánh cá trên sông Thu Bồn', 15.69, 108.04, 'danh-ca-thu-bon', 'Người dân ven sông Thu Bồn chèo thuyền nhỏ, thả lưới bắt cá. Không chỉ ngoài biển, trên sông cũng có nghề đánh bắt cá.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 5.11'],
+  ['cn', 'Khu công nghiệp Hòa Khánh', 16.075, 108.145, 'kcn-hoa-khanh', 'Hòa Khánh là một trong những khu công nghiệp lớn của Đà Nẵng. Các khu công nghiệp tập trung chế biến thủy sản, cơ khí lắp ráp, may mặc, thiết bị điện và điện tử.', 'Ảnh: Tài liệu GDĐP Đà Nẵng, hình 7'],
+  ['cn', 'Khu công nghệ cao Đà Nẵng', 16.105, 108.07, 'khu-cnc', 'Khu công nghệ cao là nơi các nhà máy dùng máy móc và công nghệ hiện đại để sản xuất. Thành phố đang từng bước xây dựng các khu công nghệ cao đồng bộ, hiện đại.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['cn', 'Khu kinh tế mở Chu Lai', 15.43, 108.63, 'chu-lai-truong-hai', 'Chu Lai là khu kinh tế mở đầu tiên của cả nước, có khu phức hợp ô tô Chu Lai – Trường Hải. Khu kinh tế này làm ra hơn 60% giá trị sản xuất công nghiệp của thành phố.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 1.4'],
+  ['dl', 'Biển Mỹ Khê', 16.062, 108.243, 'my-khe', 'Bãi biển Mỹ Khê dài, cát trắng mịn, nước trong xanh, nằm ngay trung tâm thành phố. Du lịch là ngành kinh tế chủ lực, thu hút rất nhiều du khách.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['dl', 'Bà Nà – Cầu Vàng', 15.995, 107.996, 'cau-vang', 'Bà Nà nằm trên núi cao, khí hậu mát mẻ quanh năm. Du khách đi cáp treo lên núi để ngắm Cầu Vàng và cảnh rừng núi.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['dl', 'Phố cổ Hội An', 15.877, 108.326, 'dd-hoi-an', 'Phố cổ Hội An nằm bên sông Thu Bồn, còn giữ nhiều ngôi nhà, hội quán, chùa cổ. Đây là khu phố cổ nổi tiếng, thu hút rất nhiều du khách.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['dl', 'Hòn Kẽm Đá Dừng', 15.636, 108.008, 'hon-kem-da-dung', 'Hòn Kẽm Đá Dừng là thắng cảnh ở thượng nguồn sông Thu Bồn, có hai vách núi đá cao hơn 500 mét. Du khách đi thuyền ngắm cảnh sông núi hữu tình.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 5.1'],
+  ['dl', 'Cù Lao Chàm', 15.955, 108.505, 'cu-lao-cham-tui', 'Cù Lao Chàm (xã Tân Hiệp) là cụm đảo có biển trong xanh và rạn san hô đẹp. Du khách ra đảo tắm biển, ngắm san hô và cùng giữ đảo không túi ni lông.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['kb', 'Cảng Tiên Sa', 16.118, 108.212, 'cang-tien-sa', 'Cảng Tiên Sa nằm dưới chân bán đảo Sơn Trà, là cảng biển lớn của thành phố. Tàu chở hàng và tàu du lịch cập bến ở đây, giúp Đà Nẵng xuất nhập khẩu hàng hóa.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['kb', 'Âu thuyền Sơn Trà', 16.092, 108.238, 'tau-thuyen', 'Âu thuyền là nơi tàu cá neo đậu, tránh bão và đưa hải sản lên bờ. Mỗi năm, thành phố khai thác được hơn 200 000 tấn hải sản.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['kb', 'Chợ cá Tam Tiến', 15.55, 108.575, 'cho-ca-tam-tien', 'Sáng sớm, thuyền cá cập bờ biển Tam Tiến và người dân mua bán hải sản ngay trên bãi cát. Đánh bắt và chế biến hải sản tạo nhiều việc làm cho người dân ven biển.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 1.3'],
+  ['nt', 'Đá mĩ nghệ Non Nước', 16.003, 108.263, 'non-nuoc', 'Làng đá Non Nước nằm dưới chân Ngũ Hành Sơn, có nghề chạm khắc đá hàng trăm năm. Nghệ nhân tạc đá thành tượng và đồ trang trí rất tinh xảo.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['nt', 'Đúc đồng Phước Kiều', 15.874, 108.266, 'duc-dong', 'Làng Phước Kiều ở Điện Bàn nổi tiếng với nghề đúc đồng truyền thống. Thợ đúc làm ra cồng, chiêng, chuông và nhiều đồ dùng bằng đồng.', 'Ảnh: Thư viện Đà Nẵng Du Ký'],
+  ['nt', 'Gốm Thanh Hà', 15.884, 108.305, 'gom-thanh-ha', 'Làng gốm Thanh Hà ở Hội An có nghề làm gốm từ lâu đời. Thợ nặn đất sét thành chum, bình, đồ lưu niệm rồi nung trong lò.', 'Ảnh: Tài liệu GDĐP Quảng Nam, hình 6.1'],
+  ['nt', 'Thổ cẩm Cơ Tu', 15.79, 107.8, 'tho-cam-co-tu', 'Phụ nữ Cơ Tu dệt thổ cẩm bằng khung dệt thủ công, đính hạt cườm thành hoa văn đẹp. Nghề dệt thổ cẩm được gìn giữ ở các làng vùng núi phía tây thành phố.', 'Ảnh: Tài liệu GDĐP Đà Nẵng, hình 11'],
+];
+const P = (ten) => PTS.findIndex((p) => p[1] === ten);
+const TQ = 'Các ngành kinh tế của Đà Nẵng nằm ở đâu?', TQ2 = 'Em thấy phần lớn các điểm nằm ở vùng nào? Vì sao?';
+// Kịch bản: mỗi đoạn gồm các bước; cam = [kinh độ, vĩ độ, mức phóng] hoặc null (toàn cảnh)
+const CH = [
+  { ten: 'Mở đầu', ic: '🗺️', m: '#FFD25E', st: [
+    { say: 'Chào các em! Kinh tế thành phố Đà Nẵng phát triển khá đa dạng.' },
+    { chips: true, say: 'Thành phố có nông nghiệp, công nghiệp, du lịch, kinh tế biển và nhiều làng nghề truyền thống.' },
+    { say: 'Các ngành kinh tế ấy nằm ở đâu trên bản đồ? Chúng mình cùng tìm hiểu nhé!' } ] },
+  { ng: 'nn', st: [
+    { cam: [108.21, 15.89, 3.2], can: 'ruong', noi: 'Cánh đồng lúa ven sông Thu Bồn', hien: ['Cánh đồng lúa Điện Bàn'], say: 'Ở đồng bằng, bà con trồng lúa. Nhiều xã, phường trong thành phố đã sản xuất lúa, trồng dưa, lạc theo hướng hữu cơ.' },
+    { cam: [108.13, 15.995, 3.6], can: 'nhaLuoi', noi: 'Vùng rau an toàn, trồng hoa', hien: ['Rau thủy canh Túy Loan'], say: 'Thành phố còn có vùng chuyên canh rau an toàn, chuyên canh hoa. Rau được trồng theo phương pháp thủy canh, và có hơn 200 cơ sở trồng nấm ứng dụng công nghệ cao.' },
+    { cam: [107.72, 15.99, 2.8], can: 'che', noi: 'Đồi chè Đông Giang', hien: ['Đồi chè Đông Giang', 'Ruộng bậc thang A Xan'], the: 'Đồi chè Đông Giang', say: 'Lên vùng núi, thành phố có vùng trồng chè, như đồi chè Đông Giang.' },
+    { say: 'Nhìn toàn cảnh, nông nghiệp có ở cả đồng bằng và vùng núi. Trên núi Ngọc Linh còn có sâm Ngọc Linh, loại sâm quý có giá trị kinh tế rất cao.' } ] },
+  { ng: 'cn', st: [
+    { cam: [108.145, 16.075, 3.6], can: 'kcn', noi: 'Khu công nghiệp Hòa Khánh', hien: ['Khu công nghiệp Hòa Khánh', 'Khu công nghệ cao Đà Nẵng'], the: 'Khu công nghiệp Hòa Khánh', say: 'Thành phố có nhiều khu công nghiệp như khu công nghiệp Hòa Khánh, và khu công nghệ cao. Nhà máy ở đây chế biến nông, lâm, thủy sản, lắp ráp cơ khí, may mặc, làm thiết bị điện và điện tử.' },
+    { cam: [108.655, 15.452, 3.2], can: 'chuLai', noi: 'Khu kinh tế mở Chu Lai', hien: ['Khu kinh tế mở Chu Lai'], say: 'Thành phố chú trọng phát triển Khu kinh tế mở Chu Lai, có khu phức hợp ô tô Chu Lai – Trường Hải. Công nghiệp ở Chu Lai chiếm trên 60% giá trị sản xuất công nghiệp của thành phố.' },
+    { say: 'Nhìn toàn cảnh, các khu công nghiệp đều nằm ở vùng đồng bằng ven biển.' } ] },
+  { ng: 'dl', st: [
+    { cam: [108.243, 16.062, 3.8], can: 'bien', noi: 'Bãi biển Mỹ Khê', hien: ['Biển Mỹ Khê'], say: 'Thành phố có nhiều tài nguyên biển, rừng, cảnh quan, di sản văn hóa, lễ hội, thuận lợi cho du lịch. Bãi biển Đà Nẵng thu hút rất nhiều khách du lịch.' },
+    { cam: [108.37, 15.9, 3.0], can: 'hoiAn', noi: 'Khu phố cổ Hội An', hien: ['Phố cổ Hội An', 'Cù Lao Chàm'], the: 'Phố cổ Hội An', say: 'Đây là khu phố cổ Hội An, một di sản văn hóa. Ngoài biển có đảo Cù Lao Chàm, nguồn tài nguyên lớn để phát triển du lịch biển, đảo.' },
+    { cam: [108.0, 15.82, 2.4], can: 'baNa', noi: 'Bà Nà', hien: ['Bà Nà – Cầu Vàng', 'Hòn Kẽm Đá Dừng'], the: 'Bà Nà – Cầu Vàng', say: 'Trên núi, Bà Nà có khí hậu mát mẻ quanh năm. Ở thượng nguồn sông Thu Bồn có thắng cảnh Hòn Kẽm Đá Dừng, thuận lợi để phát triển du lịch sinh thái.' },
+    { say: 'Du lịch đã trở thành một trong những ngành kinh tế chủ lực. Du lịch có ở biển, đảo, phố cổ và cả vùng núi.' } ] },
+  { ng: 'kb', st: [
+    { cam: [108.215, 16.11, 3.8], can: 'cang', noi: 'Cảng biển Tiên Sa', hien: ['Cảng Tiên Sa', 'Âu thuyền Sơn Trà'], the: 'Cảng Tiên Sa', say: 'Đà Nẵng có cảng biển Tiên Sa, thuận tiện cho tàu thuyền cập bến, thúc đẩy du lịch và xuất nhập khẩu. Cảng Liên Chiểu đang được xây dựng.' },
+    { cam: [108.575, 15.55, 3.4], can: 'ca', noi: 'Bãi biển Tam Tiến', hien: ['Chợ cá Tam Tiến'], say: 'Thuyền cá cập bờ, bà con kéo lưới, khiêng cá lên bờ. Mỗi năm, thành phố khai thác được trên 200 000 tấn hải sản.' },
+    { say: 'Thành phố có bờ biển dài hơn 215 km. Kinh tế biển trải dài từ Liên Chiểu đến Chu Lai.' } ] },
+  { ng: 'nt', st: [
+    { cam: [108.263, 16.003, 3.9], can: 'da', noi: 'Làng đá mĩ nghệ Non Nước', hien: ['Đá mĩ nghệ Non Nước'], say: 'Thành phố vẫn bảo tồn nhiều làng nghề có tuổi đời hàng trăm năm, như làng đá mĩ nghệ Non Nước.' },
+    { cam: [108.285, 15.88, 3.9], can: 'gom', noi: 'Nghề gốm Thanh Hà, nghề đúc đồng Phước Kiều', hien: ['Đúc đồng Phước Kiều', 'Gốm Thanh Hà'], the: 'Gốm Thanh Hà', say: 'Còn có nghề gốm Thanh Hà, nghề đúc đồng Phước Kiều, nghề mộc Kim Bồng.' },
+    { cam: [107.8, 15.79, 2.8], can: 'detCam', noi: 'Nghề dệt thổ cẩm vùng núi', hien: ['Thổ cẩm Cơ Tu'], say: 'Ở vùng núi, đồng bào các dân tộc thiểu số giữ nghề dệt thổ cẩm.' },
+    { say: 'Các làng nghề vừa tạo việc làm, vừa thể hiện đậm nét văn hóa xứ Quảng. Phần lớn làng nghề nằm ở vùng đồng bằng.' } ] },
+  { ten: 'Kết luận', ic: '💡', m: '#FFD25E', st: [
+    { hoi: true, say: 'Cả năm ngành đã có trên bản đồ. Em thấy phần lớn các điểm nằm ở vùng nào? Vì sao? Em hãy suy nghĩ, rồi bấm Xem gợi ý.' },
+    { goiY: true, say: 'Phần lớn các điểm nằm ở vùng đồng bằng ven biển, vì nơi đây đất bằng phẳng, dân cư đông, đi lại thuận tiện và có biển. Vùng trung du và miền núi cũng có chè, sâm, du lịch và nghề dệt thổ cẩm.' } ] },
+];
+document.getElementById('chips').innerHTML = NG.map((n, i) => `<span style="background:${n.c};animation-delay:${(i * .35).toFixed(2)}s">${n.ic} ${n.ten}</span>`).join('');
+CH.forEach((c) => { if (c.ng) { const n = NGc[c.ng]; c.ten = n.ten; c.ic = n.ic; c.m = n.c; } });
+
+const $ = (s) => document.querySelector(s), stage = $('#stage'), cam = $('#cam'), ov = $('#ov');
+const NS = 'http://www.w3.org/2000/svg';
+const inRing = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const inPoly = (x, y, g) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some((p) => inRing(x, y, p[0]) && !p.slice(1).some((h) => inRing(x, y, h)));
+const pth = (g) => { let d = ''; const f = (r) => r.map(([a, b]) => MX(a).toFixed(1) + ' ' + MY(b).toFixed(1)).join('L');
+  (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach((p) => p.forEach((r) => d += 'M' + f(r) + 'Z')); return d; };
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+/* ---------- mô hình giấy tại các điểm (nướng sẵn thành ảnh, dựng lên bằng CSS 3D) ---------- */
+// Mô hình giấy tại 21 điểm kinh tế: mỗi điểm = 1 tấm nền nằm phẳng + các thẻ giấy dựng lên (bật lên khi phóng to).
+// item: [sprite, x, z, anim?, flip?]  — đơn vị: người lớn cao ~3.2; x trái→phải, z âm = phía sau.
+const SITES = [
+  { g: 'ruong', it: [['house1', -9, -8], ['bamboo', -13, -7, 'sway'], ['tree', 9, -8, 'sway'], ['haystack', 5, -6], ['house2', -4, -8.5],
+    ['rice', -10, -3, 'sway'], ['rice', -6, -2.5, 'sway'], ['rice', 1, -3, 'sway'], ['rice', 7, -2, 'sway'], ['cay', -3, -1, 'bob'], ['cay', 3.5, 0, 'bob', 1],
+    ['caytrau', -8, 2, 'walk'], ['rice', -1, 3, 'sway'], ['rice', 6, 3.5, 'sway'], ['rice', -11, 4, 'sway'], ['bird', 2, -9, 'fly']] },
+  { g: 'nhaLuoi', it: [['greenhouse', -5.5, -6], ['greenhouse2', 6, -6.5], ['tree', 12, -7, 'sway'], ['hydro', -5, -1], ['hydro', 5, -0.5], ['nghe10', 0, 0.5, 'bob'],
+    ['flowerR', -6, 3.5, 'sway'], ['flowerY', 4, 3.8, 'sway'], ['cay', 10, 2, 'bob', 1]] },
+  { g: 'che', it: [['ridge', 0, -9], ['stilt', -9, -6], ['tree', 10, -6.5, 'sway'], ['tea', -8, -3], ['tea', 1, -3.5], ['tea', 9, -2.5],
+    ['cotunu', -3, -1, 'bob'], ['tea', -5, 1.5], ['tea', 4, 1.5], ['cay', 8, 2.5, 'bob', 1], ['tea', -1, 4.5], ['bird', -4, -10, 'fly']] },
+  { g: 'terr', it: [['ridge2', 0, -9], ['terraces', 0, -4], ['stilt', 10, -5], ['cotunam', -7, 2, 'bob'], ['rice', 3, 3, 'sway'], ['rice', 7, 3.5, 'sway'], ['tree', -12, -2, 'sway']] },
+  { g: 'rung', it: [['ridgeD', 0, -9], ['treeD', -9, -5, 'sway'], ['treeD', 0, -6, 'sway'], ['treeD', 9, -5, 'sway'], ['bamboo', -12, -1, 'sway'],
+    ['sam', -4, 1, 'sway'], ['sam', 2, 2.5, 'sway'], ['sam', 6, 0.5, 'sway'], ['coTu', 9, 2, 'bob', 1]] },
+  { g: 'song', it: [['bamboo', -12, -7, 'sway'], ['tree', -7, -8, 'sway'], ['net', 9, -6], ['boat', -2, -1, 'float'], ['keoluoi', -2.5, -0.6, 'float'], ['basket', 6, 2.5, 'float'], ['bird', 4, -9, 'fly']] },
+  { g: 'cn', it: [['factory', -6, -6], ['factoryG', 7, -6.5], ['smoke', -1.6, -6.2, 'smoke'], ['smoke', 11, -6.7, 'smoke'], ['cont', 0, -1.5], ['tree', -12, -1, 'sway'], ['tree', 12, 0, 'sway'],
+    ['truck', -6, 2, 'drive'], ['nghe6', 5, 1.5, 'bob', 1], ['congnhan', -1, 3.5, 'walk']] },
+  { g: 'cn', it: [['tower', -5, -7], ['tower2', 4, -6.5], ['tree', -11, -4, 'sway'], ['tree', 11, -4, 'sway'], ['factoryB', 0, -1.5], ['car', -7, 2.5, 'drive'], ['nghe5', 6, 2.5, 'bob', 1], ['nghe4', -2, 3.5, 'bob']] },
+  { g: 'cnBien', it: [['factoryL', -4, -6.5], ['factoryR', 9, -7], ['smoke', 2.4, -6.6, 'smoke'], ['car1', -10, -1], ['car2', -7, -1], ['car3', -4, -1], ['car1', -10, 1.2], ['car3', -7, 1.2], ['car2', -4, 1.2],
+    ['truck2', 0, 3, 'drive'], ['nghe4', 6, 1, 'bob'], ['ship', 11, 1, 'float']] },
+  { g: 'bien', it: [['hotel', -10, -8], ['hotel2', -5, -8.5], ['palm', -12, -3, 'sway'], ['palm', 1, -6, 'sway'], ['umbR', -5, -2], ['lounger', -3.6, -1.5], ['umbB', 0, -1], ['lounger', 1.4, -0.5],
+    ['umbY', -7, 1.5], ['dukhach', -1, 2, 'bob'], ['pho5', 4, 3, 'walk'], ['boatG', 10, -3, 'float'], ['basket', 12, 1, 'float']] },
+  { g: 'nui', it: [['ridgeD', 0, -10], ['bridge', 0, -5], ['pylon', -10, -2], ['cabin', -6, -6, 'cable'], ['treeD', 9, -2, 'sway'], ['treeD', -12, 2, 'sway'], ['dukhach', 2, 1.5, 'bob'], ['pho3', -3, 3, 'walk']] },
+  { g: 'pho', it: [['hoian1', -7, -5.5], ['hoian2', 0, -6], ['hoian3', 7, -5.5], ['dukhach', -8, -1.5, 'bob'], ['pho2', 3, -1.2, 'walk', 1], ['lantern', 0, 2.5, 'float'], ['basket', 8, 3, 'float']] },
+  { g: 'song', it: [['cliff', -7, -6], ['cliff2', 7, -6.5], ['bamboo', -12, -1, 'sway'], ['boatB', 0, 0, 'float'], ['ngudan', 0.4, 0.3, 'float'], ['bird', 3, -10, 'fly']] },
+  { g: 'sea', it: [['island', 0, -5], ['palm', -5, -3, 'sway'], ['boat', 7, 1.5, 'float'], ['basket', -6, 2.5, 'float'], ['dukhach', -1, -1.5, 'bob'], ['bird', 5, -10, 'fly']] },
+  { g: 'cang', it: [['ship', -2, -6.5, 'float'], ['crane', -7, -2.5], ['craneY', 5, -2.5], ['cont', -9, 1.5], ['cont2', 3, 2], ['truck3', -4, 3.5, 'drive'], ['nghe6', 9, 2, 'bob', 1]] },
+  { g: 'au', it: [['ridgeG', 0, -10], ['boat', -8, -4, 'float'], ['boatG', -2, -4.5, 'float'], ['boatB', 5, -3.5, 'float'], ['boat', 10, -4, 'float'], ['boatG', 2, -1, 'float'], ['ngudan', -5, 3, 'bob'], ['khieng', 4, 3.5, 'walk']] },
+  { g: 'bien2', it: [['boat', -6, -6, 'float'], ['basket', 2, -5, 'float'], ['basket', 8, -4, 'float'], ['banca', 1, 0, 'bob'], ['xachca', -5, 1, 'walk'], ['khieng', 7, 2, 'walk', 1], ['bird', -2, -10, 'fly']] },
+  { g: 'lang', it: [['marble', -5, -7], ['workshop', 7, -5], ['statue0', -8, 0], ['statue1', -4, 1], ['statue2', 2, 2], ['statue3', 6, 1.5], ['thogom', 0, -0.5, 'bob']] },
+  { g: 'lang', it: [['workshop', -5, -6], ['gong', 4, -4], ['forge', -2, 0], ['smoke', -2, -2.5, 'smoke'], ['nghe10', -7, 1.5, 'bob', 1], ['thogom', 3, 1.5, 'bob']] },
+  { g: 'gom', it: [['workshop2', 6, -6.5], ['kiln', -5, -5], ['smoke', -3.6, -7, 'smoke'], ['pots', 3, -1], ['pots4', -2, 3], ['thogom', -6, 1, 'bob', 1], ['nghe15', 6, 2.5, 'bob']] },
+  { g: 'rung', it: [['guol', -4, -7], ['banana', 9, -5, 'sway'], ['bamboo', -12, -4, 'sway'], ['loom', 4, -1], ['cotunu', 1.8, 0, 'bob'], ['cotunam', -7, 1.5, 'bob', 1], ['drum', -2, 3]] },
+];
+
+const META = {"house1":[77,55,22,38,55],"bamboo":[117,162,22,57,162],"tree":[79,104,22,39,103],"haystack":[44,51,22,22,50],"house2":[73,93,22,36,92],"rice":[19,20,22,9,20],"cay":[54,73,22,27,73],"caytrau":[163,86,22,81,87],"bird":[38,11,22,19,11],"greenhouse":[176,62,22,88,61],"greenhouse2":[154,58,22,77,57],"hydro":[132,30,22,66,29],"nghe10":[44,94,22,22,94],"flowerR":[154,19,22,77,19],"flowerY":[154,19,22,77,19],"ridge":[660,191,22,330,190],"stilt":[110,106,22,55,105],"tea":[158,25,22,79,24],"cotunu":[59,95,22,30,95],"ridge2":[660,213,22,330,212],"terraces":[484,125,22,242,124],"cotunam":[64,95,22,32,95],"ridgeD":[660,237,22,330,236],"treeD":[99,130,22,49,129],"sam":[40,18,22,20,47],"coTu":[43,95,22,21,94],"net":[71,53,22,35,53],"boat":[96,36,22,47,35],"keoluoi":[109,92,22,55,93],"basket":[49,19,22,24,18],"factory":[220,146,22,110,145],"factoryG":[198,137,22,99,136],"smoke":[32,26,22,14,26],"cont":[52,21,22,79,43],"truck":[47,36,22,35,36],"nghe6":[45,94,22,22,94],"congnhan":[42,95,22,21,94],"tower":[132,286,22,66,286],"tower2":[110,220,22,55,220],"factoryB":[198,86,22,99,85],"car":[44,23,22,22,23],"nghe5":[43,94,22,21,94],"nghe4":[42,94,22,21,94],"factoryL":[308,159,22,154,158],"factoryR":[198,103,22,99,103],"car1":[44,23,22,22,23],"car2":[44,23,22,22,23],"car3":[44,23,22,22,23],"truck2":[47,36,22,35,36],"ship":[368,132,22,178,132],"hotel":[99,265,22,49,265],"hotel2":[99,199,22,49,199],"palm":[114,173,22,64,173],"umbR":[66,60,22,33,59],"lounger":[46,22,22,22,22],"umbB":[66,60,22,33,59],"umbY":[66,60,22,33,59],"dukhach":[45,95,22,22,94],"pho5":[46,94,22,23,94],"boatG":[96,36,22,47,35],"bridge":[423,131,22,211,131],"pylon":[53,182,22,26,181],"cabin":[27,44,22,13,44],"pho3":[43,94,22,21,94],"hoian1":[121,102,22,60,102],"hoian2":[130,135,22,65,135],"hoian3":[117,102,22,58,102],"pho2":[43,94,22,21,94],"lantern":[110,42,22,55,42],"cliff":[225,209,22,115,209],"cliff2":[225,209,22,110,209],"boatB":[96,36,22,47,35],"ngudan":[55,95,22,28,95],"island":[528,168,22,264,167],"crane":[198,236,22,66,235],"craneY":[198,236,22,66,235],"cont2":[52,21,22,79,65],"truck3":[47,36,22,35,36],"ridgeG":[660,189,22,330,189],"khieng":[93,92,22,47,92],"banca":[109,95,22,55,95],"xachca":[52,94,22,26,94],"marble":[220,176,22,110,176],"workshop":[154,66,22,77,66],"statue0":[37,42,22,16,42],"statue1":[33,54,22,16,54],"statue2":[33,47,22,16,46],"statue3":[33,63,22,16,63],"thogom":[47,95,22,23,94],"gong":[115,65,22,57,65],"forge":[62,36,22,31,35],"workshop2":[154,66,22,77,66],"kiln":[106,76,22,53,75],"pots":[117,34,22,69,33],"pots4":[82,34,22,51,34],"nghe15":[43,94,22,22,94],"guol":[159,234,22,79,233],"banana":[89,102,22,44,102],"loom":[53,42,22,26,42],"drum":[52,53,22,28,53],"g-ruong":[289,177,9,147,180],"g-nhaLuoi":[293,177,9,146,178],"g-che":[294,174,9,148,176],"g-terr":[294,176,9,149,178],"g-rung":[294,176,9,149,178],"g-song":[294,176,9,149,178],"g-cn":[290,175,9,144,179],"g-cnBien":[290,176,9,145,180],"g-bien":[294,176,9,149,178],"g-nui":[294,174,9,148,176],"g-pho":[294,174,9,148,176],"g-sea":[294,174,9,148,176],"g-cang":[294,176,9,149,178],"g-au":[290,175,9,144,179],"g-bien2":[289,177,9,147,180],"g-lang":[294,176,9,149,178],"g-gom":[294,174,9,148,176]};
+const PPU = 22, U = 1.5, U0 = .3;                 // đơn vị mô hình -> px ảnh; đơn vị -> px bản đồ khi dựng hẳn lên (U) và tỉ lệ khi nằm phẳng (U0)
+const SITE_W = 32 * U;                            // bề ngang mô hình khi dựng lên (px bản đồ)
+const easeBack = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+let MH = [];
+function taoMoHinh() {
+  const box = $('#mh');
+  MH = SITES.map((s, i) => { const p = PTS[i], el = document.createElement('div'); el.className = 'site'; el.dataset.i = i;
+    const g = META['g-' + s.g], gi = document.createElement('img'); gi.src = MHA('g-' + s.g); gi.className = 'nen'; gi.alt = ''; const gs = PPU / g[2]; gi.style.cssText = `left:${-g[3] * gs}px;top:${-(g[4] - 10.2 * g[2]) * gs}px;width:${g[0] * gs}px;height:${g[1] * gs}px`; el.appendChild(gi);
+    const cards = s.it.map(([k, x, z, an, fl], j) => { const m = META[k], c = document.createElement('div'); c.className = 'the3'; const sc = PPU / m[2];
+      c.style.cssText = `left:${x * PPU - m[3] * sc}px;top:${z * PPU - m[4] * sc}px;width:${m[0] * sc}px;height:${m[1] * sc}px;transform-origin:${m[3] * sc}px ${m[4] * sc}px`;
+      c.innerHTML = `<img src="${MHA(k)}" alt="" draggable="false" class="${an ? 'a-' + an : ''}${fl ? ' lat' : ''}" style="animation-delay:${-(i * 1.7 + j * .9) % 5}s">`; el.appendChild(c);
+      return { c, z, f: -1 }; });
+    cards.sort((a, b) => a.z - b.z).forEach((c, k, arr) => { c.o = k / Math.max(1, arr.length - 1); });
+    el.addEventListener('click', (e) => { e.stopPropagation(); if (!vuaKeo) bamGhim(i); });
+    box.appendChild(el);
+    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tagMH'; tag.innerHTML = `${NGc[p[0]].ic} ${p[1]}`; tag.style.setProperty('--m', NGc[p[0]].c);
+    tag.addEventListener('click', (e) => { e.stopPropagation(); bamGhim(i); }); $('#tags').appendChild(tag);
+    const top = Math.max(...s.it.map(([k, x, z]) => META[k][4] / META[k][2] - z * 0.2));
+    return { el, cards, k: 0, kt: 0, kv: -1, tag, top: Math.min(13, top) * U, x: MX(p[3]), y: MY(p[2]) }; });
+}
+function capNhatMoHinh(now) {
+  // bật lên khi mô hình đủ lớn trên màn hình và bản đồ đang nghiêng; các điểm quá sát nhau thì chỉ điểm gần giữa màn hình bật lên
+  if (now - (capNhatMoHinh.t || 0) > 120) { capNhatMoHinh.t = now; const s = s0() * view.z, w = SITE_W * s, kz = Math.min(1, Math.max(0, (w - 110) / 90)) * Math.min(1, view.t / .3), chon = [];
+    MH.map((m) => { const [x, y, ww] = toScr(m.x, m.y); return { m, d: ww > 0 && x > -sw * .2 && x < sw * 1.2 && y > -sh * .2 && y < sh * 1.2 ? Math.hypot(x - sw / 2, y - sh / 2) : Infinity }; })
+      .sort((a, b) => a.d - b.d).forEach(({ m, d }) => { const ok = kz > 0 && d < Infinity && chon.every((o) => Math.hypot(o.x - m.x, o.y - m.y) > SITE_W * .75); if (ok) chon.push(m); m.kt = ok ? kz : 0; }); }
+  MH.forEach((m, i) => { const kt = m.kt || 0; m.k += (kt - m.k) * .12; if (Math.abs(kt - m.k) < .002) m.k = kt;
+    const u = (U0 + (U - U0) * Math.min(1, m.k * 1.3)) / PPU;
+    m.el.style.transform = `translate3d(${m.x}px, ${m.y}px, ${(m.k * .3).toFixed(2)}px) rotateZ(${-view.r}rad) scale3d(${u}, ${u}, ${u})`;
+    if (m.k !== m.kv) { m.kv = m.k; m.cards.forEach((c) => { const f = Math.min(1, Math.max(0, m.k * 1.7 - c.o * .7)), fr = Math.round(f * 200) / 200;
+      if (fr !== c.f) { c.f = fr; c.c.style.transform = `rotateX(${(-90 * easeBack(fr)).toFixed(2)}deg)`; } });
+      m.el.classList.toggle('dung', m.k > .5); } });
+}
+
+/* ---------- camera: tâm (x, y), độ phóng z, góc xoay r, độ nghiêng t ---------- */
+let view = { x: 800, y: 379, z: 1, r: 0, t: .35 }, fly = null, sw = 0, sh = 0, M = null;
+const ZMIN = .8, ZMAX = 30, TMAX = 1.1;
+function fit() { const r = stage.getBoundingClientRect(); sw = r.width; sh = r.height; }
+const s0 = () => Math.min(sw / W, sh / H);
+const clampV = (v) => ({ x: Math.min(W, Math.max(0, v.x)), y: Math.min(H, Math.max(0, v.y)), z: Math.min(ZMAX, Math.max(ZMIN, v.z)), r: v.r, t: Math.min(TMAX, Math.max(0, v.t)) });
+const tf = (v) => { const s = s0() * v.z; return `translate(${sw / 2}px, ${sh / 2}px) perspective(${Math.max(sw, sh) * 1.15}px) rotateX(${v.t}rad) rotateZ(${v.r}rad) scale3d(${s}, ${s}, ${s}) translate(${-v.x}px, ${-v.y}px)`; };
+const mat = (v) => (v === view && M ? M : new DOMMatrix(tf(v)));
+const toScr = (x, y, v = view, h = 0) => { const p = mat(v).transformPoint(new DOMPoint(x, y, h, 1)); return [p.x / p.w, p.y / p.w, p.w]; };
+function fromScr(X, Y, v = view) { const n = mat(v).inverse(), a = n.transformPoint(new DOMPoint(X, Y, 0, 1)), b = n.transformPoint(new DOMPoint(X, Y, 1, 1));
+  const A = [a.x / a.w, a.y / a.w, a.z / a.w], B = [b.x / b.w, b.y / b.w, b.z / b.w], k = A[2] / (A[2] - B[2]); return [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k]; }
+// đường bay của camera: vòng xoay đi đường ngắn nhất
+function camTo(c, dur = 2200, t, r = view.r) { const b = clampV(c ? { x: MX(c[0]), y: MY(c[1]), z: c[2], r, t: t ?? view.t } : { x: 800, y: 379, z: 1, r, t: t ?? .35 });
+  let d = (b.r - view.r) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; b.r = view.r + d;
+  fly = { a: { ...view }, b, t0: performance.now(), dur }; relax(b); }
+// độ phóng để một mô hình chiếm khoảng nửa màn hình
+const zCan = () => Math.min(ZMAX, Math.max(6, (sw < 700 ? sw * .85 : Math.min(sw * .5, sh * .9)) / (SITE_W * s0())));
+
+/* ---------- nhãn và ghim (vẽ theo pixel màn hình) ---------- */
+const NHAN = [[107.12, 15.3, 'LÀO', 'chu', '#8a7a5a', 26], [107.62, 16.2, 'TP. HUẾ', 'chu', '#9a8c70', 17], [108.38, 14.93, 'QUẢNG NGÃI', 'chu', '#9a8c70', 17],
+  [107.58, 15.42, 'NÚI', 'the', '#4F6E2C', 26], [108.36, 15.765, 'ĐỒNG BẰNG', 'the', '#9A6A12', 22], [108.08, 15.6, 'TRUNG DU', 'the', '#6E7A2C', 20], [109.4, 15.5, 'BIỂN', 'the', '#17608A', 26],
+  [109.4, 15.82, 'Đặc khu Hoàng Sa ↗', 'chu', '#17608A', 15], [108.207, 16.05, 'Hải Châu', 'chu', '#7a3520', 14, 2.2], [108.328, 15.862, 'Hội An', 'chu', '#7a3520', 14, 2.2], [108.575, 15.57, 'Tam Kỳ', 'chu', '#7a3520', 14, 2.2]];
+let nhanEl = [];
+function taoNhan() {
+  ov.innerHTML = `<defs><filter id="bong" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter></defs><g id="gNhan"></g><g id="gGhim"></g>`;
+  const g = $('#gNhan');
+  nhanEl = NHAN.map(([lon, lat, t, kieu, col, fs, zmin]) => { const e = document.createElementNS(NS, 'g');
+    if (kieu === 'the') { const w = t.length * fs * .62 + 34; e.innerHTML = `<g filter="url(#bong)"><rect x="${-w / 2}" y="${-fs * .8}" width="${w}" height="${fs * 1.6}" rx="10" fill="#FFFDF6"/><rect x="${-w / 2 + 4}" y="${-fs * .8 + 4}" width="${w - 8}" height="${fs * 1.6 - 8}" rx="8" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/></g><text y="${fs * .36}" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="${fs}" fill="${col}" letter-spacing="1.5">${t}</text>`; }
+    else e.innerHTML = `<text text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="${fs}" fill="${col}" stroke="#FFFDF6" stroke-width="4" paint-order="stroke">${t}</text>`;
+    g.appendChild(e); return { e, x: MX(lon), y: MY(lat), zmin: zmin || 0, the: kieu === 'the' }; });
+}
+const ghim = new Map(); let focusI = -1, nayDB = false, hienNhan = false;
+// nút bật/tắt từng ngành: ngành đang tắt thì ẩn cả ghim lẫn mô hình
+const tat = new Set();
+function taoLoc() { $('#loc').innerHTML = NG.map((n) => `<button type="button" data-ng="${n.id}" aria-pressed="true" style="--m:${n.c}"><b>✓</b>${n.ic} <span class="ch">${n.ten}</span></button>`).join('');
+  $('#loc').querySelectorAll('button').forEach((b) => b.onclick = (e) => { e.stopPropagation(); const id = b.dataset.ng, bat = tat.has(id);
+    if (bat) { tat.delete(id); hienGhim(PTS.map((p, i) => i).filter((i) => PTS[i][0] === id)); } else { tat.add(id); if (focusI >= 0 && PTS[focusI][0] === id) dongThe(); }
+    b.setAttribute('aria-pressed', bat ? 'true' : 'false'); relax(view); }); }
+function hienGhim(list) { const now = performance.now();
+  list.forEach((i) => { if (ghim.has(i)) return; const p = PTS[i], n = NGc[p[0]], g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ghim'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', p[1]);
+    g.innerHTML = `<ellipse rx="5" ry="2.5" fill="#000" opacity=".25"/><line stroke="${n.d}" stroke-width="2.6" stroke-linecap="round"/><circle class="goc" r="3.6" fill="${n.d}" stroke="#fff" stroke-width="1"/><g class="dau" filter="url(#bong)"><circle class="vien" r="27" fill="none" stroke="#fff" stroke-width="4" opacity="0"/><circle class="vo" r="18" fill="${n.c}" stroke="#fff" stroke-width="3"/><text y="6.5" text-anchor="middle" font-size="19">${n.ic}</text><circle r="26" fill="transparent"/></g>`;
+    g.addEventListener('click', (e) => { e.stopPropagation(); if (!vuaKeo) bamGhim(i); }); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bamGhim(i); } });
+    $('#gGhim').appendChild(g); ghim.set(i, { g, ox: 0, oy: -36, tx: 0, ty: -36, t0: now, db: !inPoly(p[3], p[2], D.nui) }); });
+  relax(fly ? fly.b : view);
+}
+function datGhim(list) { [...ghim.keys()].forEach((i) => { if (!list.includes(i)) { ghim.get(i).g.remove(); ghim.delete(i); } }); hienGhim(list); }
+function relax(v) { // tính chỗ đặt đầu ghim để không chồng lên nhau, theo khung nhìn đích
+  const r = 18, m = 42, arr = [...ghim.entries()].filter(([i]) => !tat.has(PTS[i][0])).map(([i, o]) => { const [x, y] = toScr(MX(PTS[i][3]), MY(PTS[i][2]), v); return { o, x, y, hx: x, hy: y - 36 }; });
+  for (let it = 0; it < 300; it++) {
+    for (let a = 0; a < arr.length; a++) for (let b = a + 1; b < arr.length; b++) { const A = arr[a], B = arr[b], dx = B.hx - A.hx, dy = B.hy - A.hy, d = Math.hypot(dx, dy) || 1;
+      if (d < m) { const f = (m - d) / 2, ux = dx / d, uy = dy / d; A.hx -= ux * f; A.hy -= uy * f; B.hx += ux * f; B.hy += uy * f; } }
+    for (const h of arr) { h.hx += (h.x - h.hx) * .02; h.hy += (h.y - 36 - h.hy) * .02;
+      for (const o of arr) { const dx = h.hx - o.x, dy = h.hy - o.y, d = Math.hypot(dx, dy) || 1; if (d < r + 6) { h.hx += dx / d * (r + 6 - d) * .5; h.hy += dy / d * (r + 6 - d) * .5; } } } }
+  arr.forEach((h) => { h.o.tx = h.hx - h.x; h.o.ty = h.hy - h.y; });
+}
+
+/* ---------- vòng vẽ ---------- */
+let tRelax = 0;
+function frame(now) {
+  if (fly) { const t = Math.min(1, (now - fly.t0) / fly.dur), e = ease(t), a = fly.a, b = fly.b;
+    view = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: Math.exp(Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * e), r: a.r + (b.r - a.r) * e, t: a.t + (b.t - a.t) * e }; if (t >= 1) fly = null; }
+  const str = tf(view); cam.style.transform = str; M = new DOMMatrix(str);
+  $('#bac span').style.transform = `rotate(${view.r}rad)`; $('#chuGiai').classList.toggle('an', view.z > 3 || $('#noiTag').classList.contains('on'));
+  if (keoMap && now - tRelax > 150) { tRelax = now; relax(view); }
+  capNhatMoHinh(now);
+  const kl = Math.min(1, Math.max(.55, sw / 1100));
+  nhanEl.forEach((n) => { const [x, y, w] = toScr(n.x, n.y); n.e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${kl.toFixed(2)})`);
+    n.e.style.opacity = hienNhan && view.z >= n.zmin && w > 0 && !(n.the && view.z > 4) ? 1 : 0; });
+  ghim.forEach((o, i) => { const p = PTS[i], m = MH[i], [x, y] = toScr(MX(p[3]), MY(p[2])); o.ox += (o.tx - o.ox) * .12; o.oy += (o.ty - o.oy) * .12;
+    const k = Math.min(1, (now - o.t0) / 550), sc = k < 1 ? 1 + 2.70158 * Math.pow(k - 1, 3) + 1.70158 * Math.pow(k - 1, 2) : 1;
+    const bo = nayDB && o.db ? -Math.abs(Math.sin(now / 260 + i)) * 9 : 0, hx = x + o.ox * Math.min(1, k * 1.5), hy = y + o.oy * Math.min(1, k * 1.5) + bo, f = i === focusI;
+    const [el, ln, goc, dau] = o.g.children; el.setAttribute('cx', x); el.setAttribute('cy', y + 1);
+    ln.setAttribute('x1', x); ln.setAttribute('y1', y); ln.setAttribute('x2', hx); ln.setAttribute('y2', hy); goc.setAttribute('cx', x); goc.setAttribute('cy', y);
+    dau.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${(sc * (f ? 1.25 : 1)).toFixed(3)})`); dau.firstElementChild.setAttribute('opacity', f ? 1 : 0);
+    o.g.style.opacity = m && m.k > .5 ? 0 : 1; o.g.style.pointerEvents = m && m.k > .5 ? 'none' : ''; o.g.style.display = tat.has(p[0]) ? 'none' : ''; });
+  // nhãn tên trên đầu mô hình đã bật lên
+  MH.forEach((m, i) => { const an = tat.has(PTS[i][0]); m.el.style.display = an ? 'none' : ''; const on = m.k > .6 && !an; if (on) { const [x, y, w] = toScr(m.x, m.y, view, m.top * m.k); m.tag.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`; if (w <= 0 || x < -100 || x > sw + 100 || y < -40 || y > sh + 60) { m.tag.classList.remove('on'); return; } }
+    m.tag.classList.toggle('on', on); });
+  if (cur >= 0) { const c = CH[cur], frac = Math.min(1, (now - buocT0) / Math.max(1, buocDur)); doanEl.forEach((d, j) => d.querySelector('i').style.width = (j < cur ? 100 : j > cur ? 0 : Math.min(100, (buoc + (playing ? frac : 0)) / c.st.length * 100)) + '%'); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- học sinh tự điều khiển: kéo để xoay và nghiêng, chụm 2 ngón / lăn chuột để phóng to, chuột phải hoặc 2 ngón để di chuyển ---------- */
+let keoMap = false, vuaKeo = false;
+function tuDieuKhien() { if (playing) dung(); fly = null; $('#chips').hidden = true; $('#noiTag').classList.remove('on'); }
+function zoomTai(X, Y, f) { const [wx, wy] = fromScr(X, Y); view = clampV({ ...view, z: view.z * f }); M = new DOMMatrix(tf(view)); const [nx, ny] = fromScr(X, Y); view = clampV({ ...view, x: view.x + wx - nx, y: view.y + wy - ny }); M = new DOMMatrix(tf(view)); }
+function keo(X0, Y0, X1, Y1) { const [ax, ay] = fromScr(X0, Y0), [bx, by] = fromScr(X1, Y1); if (!isFinite(ax + ay + bx + by)) return; view = clampV({ ...view, x: view.x - (bx - ax), y: view.y - (by - ay) }); M = new DOMMatrix(tf(view)); }
+function xoay(da, dt) { view = clampV({ ...view, r: view.r + da, t: view.t + dt }); M = new DOMMatrix(tf(view)); }
+const tay = new Map(); let g0 = null, kieuKeo = 'xoay';
+const khongKeo = (t) => t.closest('#the, #dk, #batDau, #goiY, .tagMH, #loc');
+stage.addEventListener('contextmenu', (e) => e.preventDefault());
+stage.addEventListener('dragstart', (e) => e.preventDefault());
+stage.addEventListener('pointerdown', (e) => { if (khongKeo(e.target)) return; const r = stage.getBoundingClientRect();
+  tay.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top, x0: e.clientX, y0: e.clientY }); g0 = null; vuaKeo = false;
+  kieuKeo = e.pointerType === 'mouse' && (e.button === 2 || e.shiftKey || e.ctrlKey) ? 'keo' : 'xoay'; });
+stage.addEventListener('pointermove', (e) => { const p = tay.get(e.pointerId); if (!p) return; const r = stage.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top;
+  if (tay.size === 1) { if (!keoMap && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 6) return;
+    if (!keoMap) { keoMap = true; tuDieuKhien(); stage.classList.add('dangKeo'); try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (kieuKeo === 'keo') keo(p.x, p.y, X, Y); else xoay((X - p.x) * .006, -(Y - p.y) * .005);
+    p.x = X; p.y = Y; return; }
+  p.x = X; p.y = Y; const [a, b] = [...tay.values()], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(b.x - a.x, b.y - a.y), an = Math.atan2(b.y - a.y, b.x - a.x);
+  if (!keoMap) { keoMap = true; tuDieuKhien(); }
+  if (g0) { keo(g0.mx, g0.my, mx, my); zoomTai(mx, my, d / g0.d); let da = an - g0.an; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; xoay(da, 0); }
+  g0 = { mx, my, d, an }; });
+function thaTay(e) { if (!tay.has(e.pointerId)) return; tay.delete(e.pointerId); g0 = null; if (tay.size === 0 && keoMap) { keoMap = false; vuaKeo = true; stage.classList.remove('dangKeo'); relax(view); setTimeout(() => { vuaKeo = false; }, 60); } }
+stage.addEventListener('pointerup', thaTay); stage.addEventListener('pointercancel', thaTay);
+stage.addEventListener('wheel', (e) => { if (khongKeo(e.target)) return; e.preventDefault(); tuDieuKhien(); const r = stage.getBoundingClientRect();
+  zoomTai(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); relax(view); }, { passive: false });
+stage.addEventListener('dblclick', (e) => { if (khongKeo(e.target)) return; const r = stage.getBoundingClientRect(); nut(() => zoomTai(e.clientX - r.left, e.clientY - r.top, 2)); });
+function nut(f) { tuDieuKhien(); const a = { ...view }; f(); const b = view; view = a; M = null; fly = { a, b, t0: performance.now(), dur: 450 }; relax(b); }
+$('#zIn').onclick = () => nut(() => zoomTai(sw / 2, sh / 2, 1.7));
+$('#zOut').onclick = () => nut(() => zoomTai(sw / 2, sh / 2, 1 / 1.7));
+$('#bac').onclick = () => { tuDieuKhien(); camTo(null, 900, .35, 0); };
+function meo() { const m = $('#meo'); m.textContent = matchMedia('(pointer: coarse)').matches ? '☝️ 1 ngón: xoay, nghiêng bản đồ · ✌️ 2 ngón: phóng to, di chuyển' : '🖱️ Kéo chuột: xoay, nghiêng · Lăn chuột: phóng to · Chuột phải (hoặc giữ Shift): di chuyển';
+  m.classList.remove('an'); clearTimeout(meo.t); meo.t = setTimeout(() => m.classList.add('an'), 7000); }
+
+/* ---------- phát ---------- */
+const CHI = (() => { const g = new URLSearchParams(location.search).get('nganh'); return g ? CH.findIndex((c) => c.ng === g) : -1; })(); let chi = CHI;
+let curSay = '', D, cur = -1, buoc = 0, playing = false, token = 0, ccOn = true, buocT0 = 0, buocDur = 1, doanEl = [];
+function moThe(i) { const p = PTS[i], n = NGc[p[0]], t = $('#the');
+  t.innerHTML = (p[4] ? `<img class="anh" src="anh/${p[4]}.webp" alt="${p[1]}">` : `<div class="anh chua">Chưa có ảnh.<br>Thầy cô có thể bổ sung.</div>`) +
+    `<span class="tag" style="background:${n.c}">${n.ic} ${n.ten}</span><h3>${p[1]}</h3><p>${p[5]}</p><div class="ng">${p[6]}</div><button class="x" type="button" aria-label="Đóng">✕</button>`;
+  t.classList.remove('an'); t.querySelector('.x').onclick = (e) => { e.stopPropagation(); dongThe(); }; focusI = i; }
+function dongThe() { $('#the').classList.add('an'); focusI = -1; }
+function ghimDen(k, b) { // các điểm phải hiện khi đang ở đoạn k, bước b
+  const ds = []; CH.forEach((c, j) => { if (!c.ng) return; PTS.forEach((p, i) => { if (p[0] !== c.ng) return; if ((j < k && chi < 0) || chi < 0 && CH[k].ng === undefined && k > 0) ds.push(i); });
+    if (j === k) c.st.slice(0, b + 1).forEach((s) => { if (s.hien) s.hien.forEach((t) => ds.push(P(t))); else if (!s.cam && b === c.st.length - 1) PTS.forEach((p, i) => p[0] === c.ng && ds.push(i)); }); });
+  return [...new Set(ds)]; }
+const wait = (ms, my) => new Promise((ok, no) => setTimeout(() => (my === token ? ok() : no('huy')), ms));
+const noi = (txt, my) => Promise.race([GiongDoc.speak(txt, 1.15), new Promise((ok) => setTimeout(ok, txt.length * 80 + 2000))]).then(() => { if (my !== token) throw 'huy'; });
+function noiTag(s, c) { const el = $("#noiTag"); if (!s) { el.classList.remove("on"); return; } const n = NGc[c.ng]; el.innerHTML = `<span style="background:${n.c}">${n.ic} ${n.ten}</span>📍 ${s.noi}`; el.classList.add('on'); }
+async function choi(k, b, user) {
+  if (k < 0 || k >= CH.length) return;
+  if (chi >= 0 && k !== chi) { chi = -1; $('#xemCa') && $('#xemCa').remove(); }
+  cur = k; buoc = b; const my = ++token, c = CH[k], s = c.st[b];
+  doanEl.forEach((d, j) => d.classList.toggle('dang', j === k));
+  const gy = $('#goiY'); if (gy && !s.goiY) gy.remove(); $('#hl').classList.toggle('sang', !!s.goiY); nayDB = !!s.goiY;
+  $('#cauHoi').textContent = c.ten === 'Kết luận' ? TQ2 : TQ; $('#nutGoiY').hidden = !(c.ten === 'Kết luận' && b === 0);
+  hienNhan = true; $('#chips').hidden = !s.chips; noiTag(null);
+  dongThe(); GiongDoc.stop();
+  if (user && !playing) { playing = true; ve(); }
+  const phu = (t) => { $('#phuDe').textContent = ccOn ? t : ''; curSay = t; };
+  buocT0 = performance.now(); buocDur = s.say.length * 75 + (s.can ? 6000 : 2500);
+  try {
+    if (s.can) {   // bay sát vào mô hình giấy: mô hình bật lên, người tí hon đang làm việc
+      const i = P(s.the || s.hien[0]), p = PTS[i];
+      datGhim(ghimDen(k, b - 1)); phu(''); camTo([p[3], p[2], zCan()], 2400, .95, view.r + .5);
+      await wait(1900, my); noiTag(s, c); phu(s.say);
+      if (!playing) return;
+      await noi(s.say, my); await wait(400, my);
+      noiTag(null); datGhim(ghimDen(k, b)); moThe(i); await wait(2000, my); dongThe();
+    } else {
+      camTo(s.cam || null, 1600, s.cam ? .5 : .35); datGhim(ghimDen(k, b)); phu(s.say);
+      if (s.goiY && !$('#goiY')) { $('#stage').insertAdjacentHTML('beforeend', `<div id="goiY" role="status"><img src="anh/rong-kinh-lup.webp" alt=""><b>Gợi ý</b><p>Phần lớn các điểm nằm ở <u>vùng đồng bằng ven biển</u>, vì nơi đây đất bằng phẳng, dân cư đông, đi lại thuận tiện và có biển. Vùng trung du và miền núi cũng có chè, sâm, du lịch và nghề dệt thổ cẩm.</p></div>`); }
+      if (!playing) return;
+      await noi(s.say, my); await wait(600, my);
+    }
+    if (s.hoi) { playing = false; ve(); return; }
+    if (b + 1 < c.st.length) choi(k, b + 1); else if (chi === k) { playing = false; ve(); xemCa(); } else if (k + 1 < CH.length) choi(k + 1, 0); else { playing = false; ve(); }
+  } catch (e) { /* bị cắt ngang bởi bước khác */ }
+}
+function xemCa() { if ($('#xemCa')) return; $('#stage').insertAdjacentHTML('beforeend', '<div id="xemCa"><button type="button">🗺️ Xem cả sa bàn</button></div>');
+  $('#xemCa button').onclick = () => { chi = -1; $('#xemCa').remove(); playing = true; ve(); choi(0, 0); }; }
+function ve() { $('#pp').textContent = playing ? '⏸' : '▶'; }
+function dung() { playing = false; token++; GiongDoc.stop(); ve(); }
+function bamGhim(i) { if (playing) dung(); moThe(i); }
+$('#pp').onclick = () => { if (playing) dung(); else { playing = true; ve(); if (cur < 0 || (cur === CH.length - 1 && buoc === CH[cur].st.length - 1)) choi(0, 0); else if (CH[cur].st[buoc].hoi) choi(cur, buoc + 1); else choi(cur, buoc); } };
+$('#lui').onclick = () => choi(Math.max(0, cur - (buoc > 0 ? 0 : 1)), 0, true);
+$('#toi').onclick = () => choi(Math.min(CH.length - 1, cur + 1), 0, true);
+$('#nutGoiY').onclick = () => { playing = true; ve(); choi(CH.length - 1, 1); };
+$('#cc').onclick = function () { ccOn = !ccOn; this.style.opacity = ccOn ? 1 : .5; $('#phuDe').textContent = ccOn ? curSay : ''; };
+$('#am').onclick = function () { const m = GiongDoc.on(); GiongDoc.mute(m); this.textContent = m ? '🔇' : '🔊'; };
+stage.addEventListener('click', (e) => { if (!vuaKeo && !e.target.closest('#the, .ghim, #dk, .site, .tagMH') && !playing) dongThe(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dongThe(); });
+addEventListener('resize', () => { fit(); relax(view); });
+
+Promise.all(['dn', 'nui', 'trungdu'].map((n) => fetch('du-lieu/' + n + '.json').then((r) => r.json()))).then(([dn, nui, tdu]) => {
+  D = { dn, nui, tdu }; $('#hlp').setAttribute('d', pth(dn) + pth(nui) + pth(tdu));
+  $('#doan').innerHTML = CH.map((c, j) => `<button type="button" class="doan" style="--m:${c.m};--w:${c.st.length + 1}" aria-label="${c.ten}"><span class="nhan">${c.ic} <span class="chu">${c.ten}</span></span><span class="vach"><i></i></span></button>`).join('');
+  doanEl = [...document.querySelectorAll('.doan')]; doanEl.forEach((d, j) => d.onclick = () => { $('#batDau') && $('#batDau').remove(); choi(j, 0, true); });
+  fit(); taoNhan(); taoMoHinh(); taoLoc(); hienNhan = true; requestAnimationFrame(frame);
+  if (chi >= 0) $('#batDau button').textContent = '▶ Xem ' + NGc[CH[chi].ng].ten;
+  $('#batDau button').onclick = () => { $('#batDau').remove(); playing = true; ve(); choi(chi >= 0 ? chi : 0, 0); setTimeout(meo, 1500); };
+  // trạng thái mẫu cho ảnh chụp kiểm tra: ?k=đoạn&b=bước, hoặc ?v=lon,lat,z,r,t (khung nhìn tự do)
+  const q = new URLSearchParams(location.search);
+  if (q.has('k') || q.has('v')) { $('#batDau').remove(); GiongDoc.mute(true);
+    if (q.has('v')) { const [lo, la, z, r, t] = q.get('v').split(',').map(Number); view = clampV({ x: MX(lo), y: MY(la), z, r, t }); MH.forEach((m) => { m.k = 0; }); meo(); } else choi(+q.get('k'), +q.get('b') || 0);
+    window.__bd = { view: () => view }; setTimeout(() => { window.__ready = true; }, +(q.get('w') || 4300)); }
+}).catch((e) => { console.error(e); $('#cauHoi').textContent = 'Chưa tải được bản đồ. Thầy cô tải lại trang giúp nhé.'; });
+})();
+</script>
+
+</body></html>
