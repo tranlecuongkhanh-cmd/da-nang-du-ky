@@ -1,0 +1,555 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mỹ Sơn qua thời gian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#FBF4E4;color:#2A3B40;font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,31%,620px);gap:clamp(10px,1.2vw,22px);height:100%;padding:2px}
+figure{position:relative;margin:0;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:18px;cursor:grab;touch-action:none;background:#F4EBD6;border:1px solid rgba(31,94,115,.15);box-shadow:0 6px 18px rgba(80,60,20,.08)}canvas:active{cursor:grabbing}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #FFC529;outline-offset:2px}
+.tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.tools button{min-height:clamp(34px,2.6vw,48px);min-width:clamp(34px,2.6vw,48px);padding:4px 8px;font-size:clamp(15px,1.1vw,20px);background:rgba(255,255,255,.92);color:#1F5E73;border:1px solid rgba(31,94,115,.22);border-radius:10px}
+#effect{position:absolute;left:10px;top:10px;background:#B4603A;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600;font-size:clamp(14px,1.05vw,19px)}
+.tl{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,253,247,.93);border:1px solid rgba(31,94,115,.16);border-radius:14px;padding:clamp(6px,.6vw,12px) clamp(16px,1.6vw,30px) clamp(8px,.7vw,14px);box-shadow:0 4px 14px rgba(80,60,20,.1)}
+input{display:block;width:calc(80% + 18px);margin:0 0 0 calc(10% - 9px);accent-color:#E5AE14;height:clamp(22px,1.7vw,32px)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.steps button{position:relative;justify-self:center;text-align:center;background:none;border:0;padding:3px 6px;border-radius:8px;color:#1F5E73;font-size:clamp(13px,1.05vw,20px);font-weight:500;line-height:1.2}
+.steps button::before{content:"";position:absolute;left:50%;top:-7px;width:2px;height:7px;background:rgba(31,94,115,.45)}
+.steps button[aria-pressed=true]{background:#FFC529;color:#3a2a00;font-weight:700}
+.side{display:flex;flex-direction:column;gap:clamp(8px,.9vw,16px);min-height:0}
+.caption{background:#fff;border:1px solid rgba(31,94,115,.15);border-radius:18px;padding:clamp(14px,1.4vw,28px) clamp(16px,1.5vw,30px);flex:1;min-height:0;overflow:auto}
+.caption .k{font-size:clamp(12px,.9vw,17px);letter-spacing:.12em;color:#D99A00;font-weight:700;text-transform:uppercase}
+h2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(24px,2.3vw,44px);line-height:1.2;color:#1F5E73;margin:4px 0 10px}
+#detail{margin:0;line-height:1.6;font-size:clamp(18px,1.6vw,30px);text-align:justify}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#autoplay{background:#1F5E73;color:#fff;border:0;border-radius:12px;padding:clamp(9px,.8vw,15px) clamp(16px,1.4vw,26px);font-size:clamp(16px,1.3vw,24px);font-weight:700;white-space:nowrap}
+#transition{font-size:clamp(13px,1vw,18px);color:#B4603A}
+.note{font-size:clamp(11px,.8vw,15px);color:#7a6f5a;margin:0;line-height:1.4}
+@media(max-width:640px){.wrap{grid-template-columns:1fr;grid-template-rows:minmax(260px,1fr) auto}.steps button{font-size:11px}}
+</style>
+<div class="wrap"><figure><canvas id="scene" aria-label="Sa bàn 3D thung lũng Mỹ Sơn"></canvas>
+<button id="effect" hidden>Xem cảnh sụp đổ</button>
+<div class="tools"><button id="left" aria-label="Xoay trái">↶</button><button id="right" aria-label="Xoay phải">↷</button><button id="zoom-out" aria-label="Thu nhỏ">−</button><button id="zoom-in" aria-label="Phóng to">+</button><button id="reset" aria-label="Góc ban đầu">⟲</button></div>
+<div class="tl"><input id="time" aria-label="Mốc thời gian" type="range" min="0" max="4" step="0.01" value="0">
+<div class="steps"><button>Trước thế kỉ IV</button><button>Thế kỉ IV – đầu XIV</button><button>Đến năm 1975</button><button>Từ năm 1980</button><button>Ngày nay</button></div></div></figure>
+<div class="side"><div class="caption" aria-live="polite"><div class="k">Mỹ Sơn qua thời gian</div><h2 id="heading"></h2><p id="detail"></p></div>
+<div class="ctrl"><button id="autoplay" type="button">▶ Chạy tự động</button><span id="transition"></span></div>
+<p class="note">Kéo để xoay sa bàn. Hình dáng công trình dựa trên ảnh tham khảo; cảnh thời kỳ đầu, chiến tranh và trùng tu là minh họa.</p></div></div>
+<script>
+const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'), slider=document.querySelector('#time');
+const stages=[
+ ['Trước khi xây đền tháp','Giữa thung lũng có núi rừng bao bọc là khoảng đất nơi các cụm đền tháp sẽ được dựng lên.'],
+ ['Đền tháp mọc lên','Từ thế kỉ IV đến đầu thế kỉ XIV, các vương triều Chăm-pa xây dựng hơn 70 công trình đền tháp. Mỹ Sơn là nơi thờ tự và tế lễ quan trọng.'],
+ ['Đền tháp sau chiến tranh','Chiến tranh làm nhiều tháp sập mái hoặc chỉ còn nền móng. Đến năm 1975, Mỹ Sơn còn 32 công trình, trong đó khoảng 20 công trình giữ được dáng vẻ ban đầu.'],
+ ['Trùng tu và bảo tồn','Từ năm 1980, các công trình và dấu tích còn lại được trùng tu, bảo tồn. Quan sát giàn giáo, sàn thao tác và phần gạch đang được gia cố.'],
+ ['Mỹ Sơn ngày nay','Cảnh minh họa sau khi hoàn thành đợt gia cố. Giàn giáo đã được tháo và các nền móng, tường cổ còn lại vẫn được bảo tồn.']
+];
+let yaw=-.26, pitch=.68, zoom=1, position=0, drag, faces=[], effectStart=null, frame=0;
+const effect=document.querySelector('#effect');
+const palette=(r,g,b)=>[r,g,b];
+let brick,trim;
+const earth=palette(86,67,48);
+function face(points,color,masonry=false,cull=false){faces.push({points,color,masonry,cull});}
+function tier(x,z,y,w,d,h,top,color){
+ const ring=(a,b,k)=>[[x-a,k,z-b],[x+a,k,z-b],[x+a,k,z+b],[x-a,k,z+b]];
+ const bottom=ring(w/2,d/2,y), upper=ring(w*top/2,d*top/2,y+h);
+ for(let i=0;i<4;i++){const j=(i+1)%4;face([bottom[i],bottom[j],upper[j],upper[i]],color,color===brick || color===trim,top<=1.05);}
+ face(upper,color,false,true);
+}
+function hill(x,z,w,d,h,color){
+ const rings=Array.from({length:5},(_,j)=>Array.from({length:18},(_,i)=>{
+  const a=i*Math.PI/9, r=1-j*.225, profile=1+.12*Math.sin(i*2.4+j*.4);
+  return [x+Math.cos(a)*w*r*profile+j*w*.025,h*Math.sin(j*Math.PI/8),z+Math.sin(a)*d*r*profile];
+ }));
+ for(let j=0;j<4;j++)for(let i=0;i<18;i++){
+  const n=(i+1)%18, variation=6*Math.sin(i*.8+j);
+  face([rings[j][i],rings[j][n],rings[j+1][n],rings[j+1][i]],color.map(v=>v+variation));
+ }
+ face(rings[4],color);
+}
+function tower(x,z,s,status){
+ const firstFace=faces.length;
+ const block=(y,w,d,h,t,c)=>tier(x,z,y*s,w*s,d*s,h*s,t,c);
+ block(0,2.15,1.96,.15,1,earth);block(.15,1.97,1.8,.22,.96,trim);
+ if(status===0)return;
+ if(status===1){
+  for(let i=0;i<5;i++)tier(x+(i-2)*.34*s,z-.47*s,.37*s,.34*s,.68*s,(.36+(i*3%5)*.19)*s,1,brick);
+  tier(x+.65*s,z+.22*s,.37*s,.38*s,1.2*s,.75*s,1,brick);
+  for(let i=0;i<6;i++)tier(x+(i%3-1)*.44*s,z+(i<3?1.12:-1.08)*s,0,.24*s,.19*s,.13*s,.8,trim);
+  return;
+ }
+ block(.37,1.63,1.48,1.66,1,brick);
+ for(let side=0;side<4;side++){
+  const a=side*Math.PI/2;
+  for(const dx of [-.64,-.44,.44,.64]){
+   const front=(side%2?.815:.74)+.035;
+   tier(x+(dx*Math.cos(a)+front*Math.sin(a))*s,z+(-dx*Math.sin(a)+front*Math.cos(a))*s,.42*s,.12*s,.12*s,1.55*s,1,trim);
+  }
+ }
+ const arch=(width,bottom,spring,rise,depth,color)=>{
+  const points=[[x-width*s,(bottom)*s,z+depth*s],[x+width*s,bottom*s,z+depth*s]];
+  for(let i=0;i<=14;i++){const a=i*Math.PI/14;points.push([x+Math.cos(a)*width*s,(spring+Math.sin(a)*rise)*s,z+depth*s]);}
+  face(points,color);
+ };
+ arch(.37,.38,1.15,.57,.844,[49,31,23]);
+ arch(.29,.38,1.10,.48,.859,[35,22,17]);
+ arch(.21,.38,1.06,.39,.877,[20,14,11]);
+ for(let i=0;i<3;i++)block(.05+i*.11,1.05-i*.14,2.47-i*.16,.10,1,[146,104,78]);
+ block(1.91,1.76,1.60,.10,1,trim);
+ block(2.01,1.94,1.80,.16,1,brick);
+ for(let i=0;i<(status===3?1:3);i++){
+  const y=2.17+i*.44,w=1.77-i*.43,d=1.63-i*.40;
+  block(y,w,d,.12,1,trim);
+  block(y+.12,w*.93,d*.93,.31,.68,brick);
+  for(const dx of [-1,1])for(const dz of [-1,1])
+   tier(x+dx*w*.39*s,z+dz*d*.39*s,y*s,.25*s,.25*s,.30*s,.32,trim);
+ }
+ if(status===3){
+  for(let i=0;i<8;i++)tier(x+(i%4-1.5)*.29*s,z+(i<4?-.27:.24)*s,2.53*s,.29*s,.39*s,(.08+(i*7%6)*.033)*s,.82,brick);
+ }else block(3.49,.49,.46,.38,.06,trim);
+ if(z>2 || (x>2 && z<0))for(const f of faces.slice(firstFace))f.points=f.points.map(([x,y,z])=>[x,y*.77,z]);
+}
+// Looking from the entrance, the excavated central enclosure is to the right.
+const temples=[[-3.5,1.35,1.46,3],[3.82,-2.55,1.15,2],[4.75,2.32,1,3],
+ [-1.26,-1.87,.75,3],[.3,-1.56,.75,1],[-4.8,3.7,.65,1],
+ [-4.9,-.12,.58,1],[3.72,.04,.64,1],[-.85,2.8,.6,1]];
+function hall(x,z,modern){
+ tier(x,z,0,2.24,3.06,.23,1,earth);
+ tier(x,z,.23,1.95,2.82,1.15,1,brick);
+ for(const side of [-1,1])for(let j=0;j<6;j++)
+  tier(x+side*.98,z+(j-2.5)*.43,.24,.15,.16,1.13,1,trim);
+ for(const side of [-1,1]){
+  face([[x,modern?1.57:2.24,z-1.49],[x+side*1.06,1.39,z-1.49],
+        [x+side*1.06,1.39,z+1.49],[x,modern?1.57:2.24,z+1.49]],modern?[125,88,72]:trim,true);
+ }
+ for(const end of [-1,1]){
+  const edge=z+end*1.43;
+  face([[x-.97,1.37,edge],[x+.97,1.37,edge],[x,2.24,edge]],brick);
+  face([[x-.24,.24,edge],[x+.24,.24,edge],[x+.24,.93,edge],[x,1.21,edge],[x-.24,.93,edge]],[23,16,13]);
+ }
+}
+function rectangle(x,z,w,d,color,y=.011){
+ face([[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],color);
+}
+function wall(x,z,w,d){
+ tier(x,z,0,w,d,.12,1,[99,82,64]);
+ const long=w>d,count=Math.ceil(Math.max(w,d)/.28);
+ for(let i=0;i<count;i++){
+  const t=(i+.5)/count-.5;
+  tier(x+(long?t*w:0),z+(long?0:t*d),.12,long?w/count*.97:w,long?d:d/count*.97,.09+.08*(.5+.5*Math.sin(i*4.3)),.85,i%3?[108,88,70]:[81,74,57]);
+ }
+}
+function enclosure(){
+ for(const dx of [-1.52,1.52])wall(1.94+dx,.75,.26,3.5);
+ wall(1.94,-.96,3.22,.27);
+ for(const x of [.83,3.05])wall(x,2.48,1.02,.28);
+ tier(1.94,.62,0,1.17,1.31,.15,1,earth);
+ tier(1.94,.62,.15,.56,.62,.25,.82,[103,99,86]);
+}
+function scaffold(){
+ const frameColor=[176,107,53],deck=[209,158,100];
+ for(const x of [3.53,4.13,4.73,5.33,5.93])for(const z of [3.30,3.90])
+  tier(x,z,0,.052,.052,2.74,1,frameColor);
+ for(const y of [.62,1.30,2.03,2.68]){
+  for(const z of [3.30,3.90])tier(4.73,z,y,2.45,.055,.055,1,frameColor);
+  if(y!==2.68)tier(4.73,3.59,y,2.40,.62,.048,1,deck);
+ }
+ for(let i=0;i<4;i++)for(let j=0;j<12;j++){
+  const t=(j+.5)/12;
+  tier(3.53+i*.6+t*.6,3.92,.66+t*1.37,.075,.06,.14,1,frameColor);
+ }
+ for(let i=0;i<6;i++)tier(5.44+i%3*.22,4.14+Math.floor(i/3)*.24,0,.18,.19,.13,1,[163,98,70]);
+ tier(4.75,3.26,.42,.77,.11,.20,1,[177,108,76]);
+}
+let seed=51;
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const trees=Array.from({length:320},()=>{let x=(rand()-.5)*19,z=(rand()-.5)*14,s=.35+rand()*.55;return {x,z,s};}).filter(({x,z})=>Math.abs(x)>6.15||z< -5.25||z>5.6);
+function rockTexture(){
+ const img=document.createElement('canvas');img.width=256;img.height=256;
+ const g=img.getContext('2d');g.fillStyle='#805546';g.fillRect(0,0,256,256);
+ for(let row=0;row<16;row++)for(let col=-1;col<6;col++){
+  const x=col*48+row%2*24,y=row*16,n=rand();
+  g.fillStyle='rgb('+[163+n*49,77+n*37,48+n*30].map(Math.round).join(',')+')';
+  g.fillRect(x,y,47.6,15.6);
+ }
+ for(let i=0;i<9500;i++){g.fillStyle=i%2?'#251d1819':'#eec9a020';g.fillRect(rand()*256,rand()*256,1+rand()*3,1+rand()*2);}
+ return img;
+}
+const texture=rockTexture();
+const weathered=document.createElement('canvas');
+weathered.width=weathered.height=256;
+const surface=weathered.getContext('2d');
+surface.drawImage(texture,0,0);
+surface.fillStyle='#29282579';surface.fillRect(0,0,256,256);
+for(let i=0;i<1800;i++){
+ const x=rand()*256,y=rand()*256;
+ const patch=Math.sin(x*.075+Math.cos(y*.041)*2)+Math.cos(y*.092+x*.035);
+ if(patch<.23)continue;
+ surface.fillStyle=i%3===0?'#82935466':i%3===1?'#b9b09863':'#303c286e';
+ surface.fillRect(x,y,1+rand()*4,1+rand()*2);
+}
+const layers=Array.from({length:8},()=>document.createElement('canvas'));
+let viewKey='';
+const cachedStages=new Set();
+function camera(){
+ const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ return ([x,y,z])=>{const u=x*c-z*s,v=x*s+z*c;return [u,-y*cp+v*sp,y*sp+v*cp];};
+}
+const clamp=value=>Math.max(0,Math.min(1,value));
+function rise(progress,draw){
+ if(progress<=0)return;
+ const first=faces.length;
+ draw();
+ if(progress<1)for(let i=first;i<faces.length;i++){
+  faces[i].points=faces[i].points.map(([x,y,z])=>[x,y*progress,z]);
+ }
+}
+function clearing(){
+ const oval=(rx,rz,y,color)=>face(Array.from({length:40},(_,i)=>{
+  const angle=i*Math.PI/20, edge=1+.06*Math.sin(3*angle)+.035*Math.cos(7*angle);
+  return [Math.cos(angle)*rx*edge,y,-.34+Math.sin(angle)*rz*edge];
+ }),color);
+ oval(6.65,5.18,.004,[147,166,96]);
+ oval(5.63,4.21,.007,[185,154,110]);
+ oval(5.29,3.87,.009,[198,170,125]);
+ for(let i=0;i<92;i++){
+  const angle=i*2.399, radius=Math.sqrt((i+.5)/92);
+  const x=Math.cos(angle)*5.08*radius,z=-.34+Math.sin(angle)*3.62*radius;
+  rectangle(x,z,.09+(i%8)*.035,.07+(i%5)*.025,
+    i%3===0?[181,151,109]:[205,178,136],.011);
+ }
+}
+let staticFaces=null,staticKey='',staticView=[];
+function buildStatic(){
+ const keep=faces;faces=[];
+ tier(0,0,-.58,20,15,.58,1,[114,140,79]);
+ for(const [x,z,w,d,h] of [[-7,-4.6,2.8,2.8,3.5],[-3.8,-5.5,3,1.95,3.6],[.1,-5.8,3.1,1.65,3.25],[4.5,-5.35,3.5,2.1,3.95],[7.4,-3.7,2.5,3.4,3.65],[-7.8,.1,2,2.6,2.4],[8.1,1.3,1.75,2.8,2.55]])hill(x,z,w,d,h,[63,104,73]);
+ for(const {x,z,s} of trees){
+  tier(x,z,0,.12*s,.12*s,.43*s,1,earth);
+  tier(x,z,.33*s,.43*s,.40*s,.27*s,1.8,[43,88,57]);
+  tier(x,z,.60*s,.78*s,.72*s,.31*s,.90,[54,104,63]);
+  tier(x+.08*s,z-.05*s,.91*s,.68*s,.63*s,.28*s,.47,[65,117,72]);
+  tier(x-.07*s,z,.93*s,.40*s,.43*s,.21*s,.35,[72,122,72]);
+ }
+ staticFaces=faces;faces=keep;
+}
+function toView({points,color,masonry,cull},project){
+ const p=points.map(project);
+ if(cull){let area=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];area+=a[0]*b[1]-b[0]*a[1];}if(area*CULL>0)return null;}
+ const a3=points[0], b3=points[1], c3=points[2];
+ const u=b3.map((v,i)=>v-a3[i]), v=c3.map((v,i)=>v-a3[i]);
+ const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+ const length=Math.hypot(...normal)||1;
+ const light=.80+.31*Math.abs((normal[0]*.47+normal[1]*.81+normal[2]*.34)/length);
+ const floor=points.every(v=>v[1]<.015);
+ return {p,masonry,light,fill:'rgb('+color.map(k=>Math.round(k*light)).join(',')+')',depth:floor?-100+points[0][1]:p.reduce((total,v)=>total+v[2],0)/p.length};
+}
+let CULL=-1,LITE=false,slow=false;
+const patCache=new WeakMap();
+function getPat(ctx,early){let m=patCache.get(ctx);if(!m){m={};patCache.set(ctx,m);}const k=early?'e':'w';return m[k]||(m[k]=ctx.createPattern(early?texture:weathered,'repeat'));}
+function drawStage(stage,ctx,W,H,scale,project,build=1,collapse=0,restoration=stage-2){
+ const early=stage<=1;
+ const ruined=stage>=2;
+ faces=[];
+ if(build===0)clearing();
+ if(build>0){
+ rectangle(-.1,-.46,11.28,9.15,[164,131,93]);
+ const ground=ruined?[140,111,80].map((value,i)=>value+[52,46,35][i]*clamp(restoration)):[192,157,115];
+ rectangle(.08,-.39,10.69,8.72,ground,.012);
+ rectangle(-2.98,5.51,1.1,2.84,[196,165,122],.013);
+ rectangle(.04,-.37,.67,8.67,[171,139,98],.013);
+ if(ruined)rectangle(1.94,.74,2.8,3.22,[105,124,66],.014);
+ rise(clamp(build*2),()=>{
+ wall(-4.18,4.26,2.02,.19);wall(1.74,4.26,7.05,.19);
+ for(const x of [-5.57,5.54])wall(x,-.4,.18,8.8);
+ });
+ }
+ brick=early?[165,85,55]:[105,75,61];
+ trim=early?[194,111,71]:[134,98,76];
+ const buildPart=(order,draw)=>{
+  const progress=clamp((build-order*.045)/.49);
+  if(progress<=0)return;
+  const first=faces.length;
+  draw();
+  if(progress===1)return;
+  const limit=progress*Math.max(...faces.slice(first).flatMap(f=>f.points.map(point=>point[1])));
+  const partial=faces.splice(first);
+  for(const f of partial){
+   if(f.points.every(point=>point[1]>limit))continue;
+   f.points=f.points.map(([x,y,z])=>[x,Math.min(y,limit),z]);
+   faces.push(f);
+  }
+ };
+ buildPart(3,()=>rise(ruined?.39+.61*clamp(restoration*.82):1,()=>hall(-3.34,-3.5,ruined)));
+ buildPart(5,()=>hall(-.24,-3.77,ruined));
+ temples.forEach(([x,z,s,status],i)=>{
+  const damaged=i===2 || i===3 || i===7;
+  const repairedHeight=damaged?.32+.68*clamp(restoration*(i===2?.69:1)):1;
+  const height=early?1-collapse*(damaged?.87:status===2?0:.56):repairedHeight;
+  buildPart(i+2,()=>rise(height,()=>tower(x,z,s,early?2:status)));
+ });
+ if(ruined){
+  for(const [x,z] of [[-3.34,-3.5],[4.75,2.32],[-1.26,-1.87],[1.94,.75]]){
+   for(let i=0;i<15;i++){
+    const angle=i*2.399,r=.75+(i%8)*.14;
+    const retained=1-clamp(restoration*.66);
+    const height=.11+(i%5)*.042;
+    if(i/15>retained)continue;
+    tier(x+Math.cos(angle)*r,z+Math.sin(angle)*r,0,.17+i%4*.05,.19,height,.73,
+     i%3?[101,74,59]:[132,94,72]);
+   }
+  }
+ }
+ if(early)buildPart(0,()=>rise(1-collapse*.91,()=>tower(1.94,.75,1.53,2)));
+ else enclosure();
+ if(ruined && restoration>0 && restoration<2)
+  rise(clamp(restoration*2)*clamp((2-restoration)*2),scaffold);
+ if(ruined && restoration>1){
+  for(let i=0;i<3;i++){
+   const course=clamp((restoration-1)*3-i);
+   if(course>0)tier(4.75,3.26,.39+i*.11,.81-i*.08,.15,.11*course,1,[161-i*8,101-i*5,74-i*4]);
+  }
+  rise(clamp((restoration-1)*2),()=>wall(4.76,3.47,.99,.18));
+ }
+ if(!staticFaces)buildStatic();
+ const key=yaw+'/'+pitch;
+ if(key!==staticKey){staticKey=key;staticView=staticFaces.map(f=>toView(f,project)).filter(Boolean).sort((a,b)=>a.depth-b.depth);}
+ const dyn=faces.map(f=>toView(f,project)).filter(Boolean).sort((a,b)=>a.depth-b.depth);
+ const view=[];let si=0,di=0;
+ while(si<staticView.length||di<dyn.length){if(di>=dyn.length||(si<staticView.length&&staticView[si].depth<=dyn[di].depth))view.push(staticView[si++]);else view.push(dyn[di++]);}
+ ctx.lineJoin='round';
+ for(const {p,fill,masonry,light} of view){
+  ctx.beginPath();p.forEach(([x,y],i)=>{const sx=W*.5+x*scale,sy=H*.47+y*scale;i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy);});
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=fill;ctx.lineWidth=.55;ctx.stroke();
+  if(masonry && !LITE){
+   const [a,b,,d]=p;
+   const ux=(b[0]-a[0])*scale,uy=(b[1]-a[1])*scale,vx=(d[0]-a[0])*scale,vy=(d[1]-a[1])*scale;
+   if(Math.abs(ux*vy-uy*vx)<3)continue;
+   const pat=getPat(ctx,early);
+   pat.setTransform(new DOMMatrix([ux/256,uy/256,vx/256,vy/256,W*.5+a[0]*scale,H*.47+a[1]*scale]).translate(-3,-3).scale(262/256));
+   ctx.globalAlpha=early?.60:.65;ctx.fillStyle=pat;ctx.fill();
+   ctx.fillStyle=light<.96?'#2b1d17':'#ffd3a0';
+   ctx.globalAlpha=Math.abs(light-.96)*1.25;ctx.fill();ctx.globalAlpha=1;
+  }
+ }
+}
+function render(){
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(!W || !H)return;
+ const width=Math.round(W*dpr),height=Math.round(H*dpr);
+ const key=[width,height,W,H,yaw,pitch,zoom].join('/');
+ if(key!==viewKey){viewKey=key;cachedStages.clear();}
+ const scale=Math.min(W/25.9,H/15.9)*zoom,project=camera();
+ const elapsed=effectStart===null?null:(performance.now()-effectStart)/1000;
+ const visual=position===2 && elapsed!==null && replayCollapse?1+clamp(elapsed/1.55):position;
+ const growing=visual>0 && visual<1;
+ const collapsing=visual>1 && visual<2;
+ const repairing=visual>2 && visual<4 && visual!==3;
+ const lower=growing?5:collapsing?6:repairing?7:Math.floor(visual);
+ const upper=growing||repairing?lower:Math.ceil(visual);
+ const mix=collapsing?visual-1:growing||repairing?0:visual-lower;
+ for(const stage of new Set([lower,upper])){
+  if(stage<5 && cachedStages.has(stage))continue;
+  const layer=layers[stage];
+  if(layer.width!==width||layer.height!==height){layer.width=width;layer.height=height;}
+  const brush=layer.getContext('2d');
+  brush.setTransform(dpr,0,0,dpr,0,0);
+  const t0=performance.now();LITE=stage>=5&&slow;
+  const sky=brush.createRadialGradient(W*.5,H*.32,0,W*.5,H*.32,Math.max(W*.6,H*.72));
+  sky.addColorStop(0,'#FFF9EC');sky.addColorStop(1,'#EADFC4');
+  brush.fillStyle=sky;brush.fillRect(0,0,W+1,H+1);
+  drawStage(stage===7?3:stage>=5?1:stage,brush,W,H,scale,project,stage===0?0:stage===5?visual:1,stage===6?visual-1:0,stage===7?visual-2:stage-2);
+  LITE=false;
+  if(stage>=5&&performance.now()-t0>26)slow=true;
+  if(stage<5)cachedStages.add(stage);
+ }
+ if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.drawImage(layers[lower],0,0,W,H);
+ if(mix){
+  ctx.globalAlpha=mix;ctx.drawImage(layers[upper],0,0,W,H);ctx.globalAlpha=1;
+ }
+ const fall=visual>1 && visual<2?visual-1:0;
+ if(fall>0 || (elapsed!==null && elapsed<1.75)){
+  const t=fall>0?fall:clamp(elapsed/1.75);
+  for(const [x,z] of [[1.94,.75],[-3.5,1.35],[4.75,2.32]]){
+   for(let i=0;i<23;i++){
+    const age=clamp((t-i%5*.027)*1.15);
+    if(!age || age>=1)continue;
+    const angle=i*2.399, radius=(.53+i%7*.13)*age*1.8;
+    const y=Math.max(.035,(2.9+i%6*.21)*(1-age*age)-age*.76);
+    const [u,v]=project([x+Math.cos(angle)*radius,y,z+Math.sin(angle)*radius]);
+    ctx.save();ctx.translate(W*.5+u*scale,H*.47+v*scale);ctx.rotate(i+age*8);
+    ctx.fillStyle=['#b4805d','#79503e','#9e664b'][i%3];
+    const size=scale*(.075+i%4*.025);
+    ctx.fillRect(-size/2,-size/3,size,size*.64);ctx.restore();
+   }
+  }
+ }
+ const smokeTime=elapsed===null?fall*3:elapsed;
+ if(elapsed!==null || fall>0){
+  ctx.globalAlpha=fall>0?clamp(fall*2.8):clamp(1-Math.abs(position-2)*2);
+  if(smokeTime<6){
+   for(const [x,z,delay] of [[1.94,.75,0],[-3.5,1.35,.8],[4.75,2.32,1.5]]){
+    const t=smokeTime-delay;
+    if(t<0)continue;
+    for(let i=0;i<12;i++){
+     const age=t-i*.13;
+     if(age<0)continue;
+     const [u,v]=project([x+age*.23+Math.sin(i*2)*.22,.48+age*.63,z+Math.cos(i)*.18]);
+     const px=W*.5+u*scale,py=H*.47+v*scale,r=scale*(.19+age*.13);
+     const g=ctx.createRadialGradient(px,py,0,px,py,r);
+     g.addColorStop(0,'rgba(42,38,33,'+Math.max(0,.34-age*.057)+')');g.addColorStop(1,'rgba(42,38,33,0)');
+     ctx.fillStyle=g;ctx.fillRect(px-r,py-r,r*2,r*2);
+    }
+    if(t<2.9){
+     const [u,v]=project([x,.41,z]);
+     const px=W*.5+u*scale,py=H*.47+v*scale,r=scale*(.25+.08*Math.sin(t*8));
+     const g=ctx.createRadialGradient(px,py,0,px,py,r);
+     g.addColorStop(0,'#ffd582');g.addColorStop(.48,'#e67934');g.addColorStop(1,'#dd552500');
+     ctx.fillStyle=g;ctx.fillRect(px-r,py-r,2*r,2*r);
+    }
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+}
+const buttons=[...document.querySelectorAll('.steps button')];
+const autoplay=document.querySelector('#autoplay');
+const transition=document.querySelector('#transition');
+const transitionNames=[
+ 'Đang xây đền tháp từ nền đất',
+ 'Tháp sụp đổ, gạch văng và khói bốc lên',
+ 'Dựng giàn giáo và gia cố tường',
+ 'Xây thêm từng hàng gạch và tháo giàn giáo'
+];
+let replayCollapse=false;
+function animate(){
+ render();
+ if(effectStart!==null && performance.now()-effectStart<6000)frame=requestAnimationFrame(animate);
+ else {effectStart=null;effect.textContent='Xem lại cảnh sụp đổ';render();}
+}
+function stopEffect(){
+ cancelAnimationFrame(frame);
+ effectStart=null;
+ effect.textContent='Xem lại cảnh sụp đổ';
+}
+function playEffect(replay=false){
+ replayCollapse=replay;
+ cancelAnimationFrame(frame);
+ effectStart=performance.now();
+ effect.textContent='Dừng hiệu ứng';
+ animate();
+}
+effect.onclick=()=>{
+ if(effectStart===null)playEffect(position===2);
+ else {stopEffect();render();}
+};
+function select(value,fromButton=false){
+ const previous=position;
+ position=value;
+ const nearest=Math.round(value);
+ const previousNearest=Math.round(previous);
+ slider.value=value;
+ slider.style.accentColor=Number.isInteger(value)?'#f4bf81':'#f8d49c';
+ transition.textContent=Number.isInteger(value)
+  ? buttons[value].textContent
+  : transitionNames[Math.floor(value)]+' · '+Math.round((value%1)*100)+'%';
+ slider.setAttribute('aria-valuetext',Number.isInteger(value)
+  ? buttons[value].textContent
+  : 'Chuyển tiếp giữa '+buttons[Math.floor(value)].textContent+' và '+buttons[Math.ceil(value)].textContent);
+ effect.hidden=nearest!==2;
+ if(nearest!==2 && effectStart!==null)stopEffect();
+ if(previousNearest!==nearest || !document.querySelector('#heading').textContent){
+  document.querySelector('#heading').textContent=stages[nearest][0];
+  document.querySelector('#detail').textContent=stages[nearest][1];
+ }
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===nearest)));
+ const nearDamage=Math.abs(value-2)<=.10;
+ const enteredDamage=nearDamage && Math.abs(previous-2)>.10;
+ if(nearest===2 && (fromButton || (effectStart===null && enteredDamage)))playEffect(fromButton);
+ else render();
+}
+let constructionFrame=0;
+function playConstruction(){
+ const start=performance.now();
+ select(0);
+ function advance(now){
+  const progress=clamp((now-start)/2400);
+  select(progress);
+  if(progress<1)constructionFrame=requestAnimationFrame(advance);
+ }
+ constructionFrame=requestAnimationFrame(advance);
+}
+const durations=[2400,1800,2200,2400];
+let autoFrame=null;
+let autoElapsed=0;
+function pauseAutoplay(label='▶ Tiếp tục'){
+ if(autoFrame!==null)cancelAnimationFrame(autoFrame);
+ autoFrame=null;
+ autoplay.textContent=label;
+}
+function elapsedAt(value){
+ const segment=Math.floor(value);
+ return durations.slice(0,segment).reduce((total,duration)=>total+duration,0)
+  +(value-segment)*(durations[segment]||0);
+}
+autoplay.onclick=()=>{
+ if(autoFrame!==null){pauseAutoplay();return;}
+ cancelAnimationFrame(constructionFrame);
+ if(effectStart!==null)stopEffect();
+ if(position===4)select(0);
+ autoElapsed=elapsedAt(position);
+ let lastTime=performance.now();
+ autoplay.textContent='⏸ Tạm dừng';
+ function advance(now){
+  autoElapsed+=Math.min(100,Math.max(0,now-lastTime));
+  lastTime=now;
+  let remaining=autoElapsed;
+  let segment=0;
+  while(segment<durations.length && remaining>=durations[segment]){
+   remaining-=durations[segment++];
+  }
+  if(segment===durations.length){
+   select(4);pauseAutoplay('↻ Chạy lại');return;
+  }
+  select(segment+remaining/durations[segment]);
+  autoFrame=requestAnimationFrame(advance);
+ }
+ autoFrame=requestAnimationFrame(advance);
+};
+slider.oninput=()=>{
+ pauseAutoplay('▶ Chạy tự động');
+ cancelAnimationFrame(constructionFrame);
+ if(replayCollapse && effectStart!==null)stopEffect();
+ select(Number(slider.value));
+};
+buttons.forEach((button,i)=>button.onclick=()=>{
+ pauseAutoplay('▶ Chạy tự động');
+ cancelAnimationFrame(constructionFrame);
+ if(i===1)playConstruction();
+ else select(i,true);
+});
+document.querySelector('#left').onclick=()=>{yaw+=.28;render();};
+document.querySelector('#right').onclick=()=>{yaw-=.28;render();};
+function changeZoom(factor){
+ const next=Math.max(.85,Math.min(2.8,zoom*factor));
+ if(next===zoom)return;
+ zoom=next;
+ render();
+}
+document.querySelector('#zoom-in').onclick=()=>changeZoom(1.25);
+document.querySelector('#zoom-out').onclick=()=>changeZoom(1/1.25);
+canvas.addEventListener('wheel',event=>{
+ if(event.ctrlKey || !event.deltaY)return;
+ event.preventDefault();
+ changeZoom(event.deltaY<0?1.12:1/1.12);
+},{passive:false});
+document.querySelector('#reset').onclick=()=>{yaw=-.26;pitch=.68;zoom=1;render();};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId);};
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.008;pitch=Math.max(.26,Math.min(1.24,drag[3]+(e.clientY-drag[1])*.006));render();};
+canvas.onlostpointercapture=()=>{drag=null;};
+new ResizeObserver(render).observe(canvas);select(0);
+</script></html>
