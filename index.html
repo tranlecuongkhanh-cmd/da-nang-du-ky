@@ -178,7 +178,7 @@ var dn = document.getElementById('dn'), P = DNK.phien();
 function paintBtns() {
   var b = document.getElementById('btns');
   if (P) {
-    b.innerHTML = '<a class="bt hs" href="sanh.html">Bắt đầu →</a><span class="chao">Đang đăng nhập: <b>' + DNK.esc(P.ten || '') + '</b>' + (P.lop ? ' · Lớp ' + DNK.esc(P.lop.ten) : '') + ' · <a id="outBtn">Đăng xuất</a></span>';
+    b.innerHTML = '<a class="bt hs" href="sanh.html">Bắt đầu →</a><span class="chao">Đang đăng nhập: <b>' + (P.vaitro === 'gv' ? 'Giáo viên' : 'Học sinh') + '</b> · <a id="outBtn">Đăng xuất</a></span>';
     document.getElementById('outBtn').onclick = DNK.dangXuat;
   } else {
     b.innerHTML = '<button class="bt hs" type="button" data-open="hs">' + HS_IC + 'Học sinh</button><button class="bt gv" type="button" data-open="gv">' + GV_IC + 'Giáo viên</button>';
