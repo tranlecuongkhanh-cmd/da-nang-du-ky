@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Em làm đầu bếp xứ Quảng — Đà Nẵng Du Ký</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ground: #261308; --glow: #45210d; --frame: #5a2e12; --accent: #e8601c; --gold: #ffc83a; --text: #ffe9c7; --muted: #d6a774; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: radial-gradient(ellipse at 50% 35%, var(--glow) 0%, var(--ground) 72%); color: var(--text); font-family: "Baloo 2", system-ui, sans-serif; }
+.wrap { width: min(980px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.chao { display: flex; align-items: center; gap: 16px; }
+.chao img { width: clamp(90px, 16vw, 150px); height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+.bong { background: #fff4df; color: #4a2410; border-radius: 22px; padding: 12px 20px; font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 700; line-height: 1.35; position: relative; max-width: 520px; }
+.bong::before { content: ""; position: absolute; left: -12px; top: 50%; transform: translateY(-50%); border: 12px solid transparent; border-right-color: #fff4df; border-left: 0; }
+h1 { margin: 0; font-size: clamp(1.7rem, 4.4vw, 2.6rem); color: var(--gold); text-align: center; line-height: 1.1; text-shadow: 0 3px 0 #5a2e12; }
+.mon { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(12px, 2.5vw, 24px); width: 100%; }
+.mon a { display: block; text-decoration: none; color: var(--text); background: #3a1d0c; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 0 0 3px var(--frame), 0 0 0 6px var(--accent), 0 16px 34px rgba(0,0,0,.5); transition: transform .15s; }
+.mon a:hover, .mon a:focus-visible { transform: translateY(-4px); outline: none; }
+.mon img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.mon b { display: block; padding: 10px 14px 2px; font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--gold); }
+.mon span { display: block; padding: 0 14px 14px; color: var(--muted); font-size: clamp(.9rem, 1.8vw, 1.05rem); font-weight: 600; }
+.note { margin: 0; font-size: 14px; color: var(--muted); text-align: center; opacity: .9; }
+@media (max-width: 560px) { .mon { grid-template-columns: 1fr; } .chao { flex-direction: column; } .bong::before { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Em làm đầu bếp xứ Quảng</h1>
+  <div class="chao"><img src="ba-tam.webp" alt="Bà Tám"><div class="bong">Chào các cháu! Hôm nay mình nấu món gì đây? Cháu chọn một món nhé!</div></div>
+  <div class="mon">
+    <a href="mi-quang.html"><img src="mon-mi-quang.webp" alt=""><b>🍜 Mì Quảng</b><span>Sợi mì gạo, nhân gà tôm và nước dùng xâm xấp.</span></a>
+    <a href="banh-trang.html"><img src="mon-banh-trang.webp" alt=""><b>🌯 Bánh tráng cuốn thịt heo</b><span>Tự tráng bánh, bánh phở lá, thịt luộc và mắm nêm.</span></a>
+  </div>
+  <p class="note"><a href="../../trai-nghiem.html#tc-2" style="color:#ffc83a;font-weight:700;text-decoration:none">‹ Về Góc trải nghiệm</a> · Đà Nẵng Du Ký — Học liệu tương tác lớp 4</p>
+</main>
+</body>
+</html>

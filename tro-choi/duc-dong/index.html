@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Em làm thợ đúc đồng – Làng nghề Phước Kiều</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="goi.js" data-goi="goi-duc-dong.wasm" data-main="./assets/index-04Ia-6uQ.js" data-ve="../../trai-nghiem.html#tc-3"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BnCRiRDf.css">
+</head>
+<body>
+  <div id="stage">
+    <!-- Camera Rig: shakes, nudges & zoom-pulses cleanly without disturbing HUD or Chú Năm -->
+    <div id="cameraRig">
+      <div id="bgLayer">
+        <div class="bg-img" id="bgWs"></div>
+        <div class="bg-img" id="bgBench"></div>
+        <div class="bg-img" id="bgKiln"></div>
+        <div class="bg-vig"></div>
+        <div class="bg-heat-warn" id="heatWarn"></div>
+      </div>
+
+      <div id="scene"></div>
+      <canvas id="vfxCanvas" width="1600" height="900"></canvas>
+      <div id="fx"></div>
+    </div>
+
+    <!-- Brief white-gold flash layer on big shatter / strike impacts -->
+    <div id="impactFlash"></div>
+
+    <!-- Compact Live Cross-Section Toggle & Drawer during Step 4.2 pouring -->
+    <button id="btnToggleMc" class="mc-pill-btn" type="button" style="display:none">
+      🔍 Xem mặt cắt trực tiếp
+    </button>
+    <div id="liveMc" class="live-mc">
+      <div class="live-mc-head">
+        <span id="liveMcTitle">Mặt cắt khuôn đúc</span>
+        <span class="live-mc-pct" id="liveMcPct">0%</span>
+        <button id="liveMcClose" class="mini-x" title="Thu gọn mặt cắt">✕</button>
+      </div>
+      <div class="live-mc-body" id="liveMcBody"></div>
+    </div>
+
+    <!-- Chú Năm & Speech Bubble -->
+    <img id="chuNam" alt="Chú Năm nghệ nhân Phước Kiều">
+    <div id="bubble"></div>
+
+    <!-- Bottom Interactive Tool Tray Dock -->
+    <div id="dock"></div>
+
+    <!-- First-person Hand / Tool Cursor -->
+    <img id="hand" alt="">
+    <img id="loadEl" alt="">
+
+    <!-- Top HUD -->
+    <div id="hud">
+      <div id="brand">
+        Em làm thợ đúc đồng
+        <small>Làng nghề Phước Kiều · Đà Nẵng Du Ký</small>
+      </div>
+      <div id="steps"></div>
+      <div id="sub"></div>
+      <div id="tools">
+        <button class="tb" id="bMc" title="Bật/tắt mặt cắt khuôn" style="display:none">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l8-4 8 4v10l-8 4-8-4z"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </button>
+        <button class="tb" id="bInspect" title="Chế độ xoay quan sát sản phẩm" style="display:none">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="tb" id="bHint" title="Gợi ý (phím H)">
+          <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        </button>
+        <button class="tb" id="bRedo" title="Làm lại hoạt động này">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button class="tb" id="bPause" title="Tạm dừng (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+        </button>
+        <button class="tb" id="bSound" title="Bật/tắt toàn bộ âm thanh (phím M)">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        </button>
+        <button class="tb" id="bMusic" title="Bật/tắt nhạc nền (phím B)">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button class="tb" id="bVoice" title="Bật/tắt giọng nói Chú Năm (phím V)">
+          <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+        </button>
+        <button class="tb" id="bFull" title="Toàn màn hình">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Intro & Product Picker -->
+    <div class="ov" id="intro">
+      <div class="card intro-card">
+        <img class="bacbig" id="introArtisan" alt="Chú Năm nghệ nhân">
+        <div class="intro-right">
+          <div class="intro-badge">Làng nghề đúc đồng Phước Kiều · Hơn 400 năm tuổi</div>
+          <h1>Em làm thợ đúc đồng</h1>
+          <p>Chào cháu! Chú là <b>Chú Năm</b>. Hôm nay cháu vào xưởng cùng chú trải nghiệm đủ <b>5 công đoạn</b> đúc đồng truyền thống, rồi tự tay gõ thử âm thanh sản phẩm nhé!</p>
+          <div class="resume-bar" id="resumeBar" style="display:none">
+            <span id="resumeText"></span>
+            <button class="btn sm" id="btnResumeSave">Làm tiếp ▶</button>
+          </div>
+          <div class="picks" id="picks"></div>
+          <div class="collection-bar" id="collectionBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Complete Card -->
+    <div class="ov" id="stepcard">
+      <div class="card step-card">
+        <img class="b" id="scArtisan" alt="Chú Năm">
+        <div class="step-pill" id="scPill">HOÀN THÀNH CÔNG ĐOẠN</div>
+        <h2 id="scTitle"></h2>
+        <div class="know"><b>Em có biết?</b><span id="scKnow"></span></div>
+        <button class="btn" id="scNext">Sang công đoạn tiếp theo ▶</button>
+      </div>
+    </div>
+
+    <!-- Full-Stage Interactive Cross-Section Explainer Modal -->
+    <div class="ov" id="mc">
+      <div class="card mc-card">
+        <div class="mc-header">
+          <div>
+            <div class="step-pill gold" id="mcBadge">KHÁM PHÁ CẤU TẠO KHUÔN ĐÚC</div>
+            <h2 id="mcT"></h2>
+          </div>
+          <button class="mini-x dark" id="mcCloseX" title="Đóng">✕</button>
+        </div>
+        <div class="mc-layout">
+          <div class="mc-stage" id="mcStage"></div>
+          <div class="mc-side">
+            <p id="mcP"></p>
+            <div class="mc-parts" id="mcParts"></div>
+            <div class="mc-note" id="mcNote">Chạm vào các chấm tròn số trên mặt cắt để xem tên và tác dụng của từng bộ phận!</div>
+            <button class="btn" id="mcOk">Đã hiểu · Tiếp tục ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Tilt Inspection Modal (Separate Mode per Brief) -->
+    <div class="ov" id="inspectOv">
+      <div class="card inspect-card">
+        <div class="inspect-head">
+          <div>
+            <h2 id="inspectTitle">Quan sát sản phẩm</h2>
+            <div class="sub" id="inspectSub">Kéo sang trái/phải hoặc lên/xuống để xoay nghiêng ngắm độ nổi khối & hoa văn</div>
+          </div>
+          <button class="btn sm ghost" id="inspectClose">Đóng quan sát ✕</button>
+        </div>
+        <div class="inspect-viewport" id="inspectViewport">
+          <div class="inspect-obj" id="inspectObj">
+            <img id="inspectImg" alt="">
+            <div class="inspect-sheen" id="inspectSheen"></div>
+          </div>
+        </div>
+        <div class="inspect-callout" id="inspectCallout"></div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div class="ov" id="pause">
+      <div class="card pause-card">
+        <h2>Tạm nghỉ</h2>
+        <div class="sub">Chú Năm pha ấm trà, cháu nghỉ tay chút nhé</div>
+        <button class="btn" id="pResume">Làm tiếp ▶</button>
+        <button class="btn ghost" id="pRedo">Làm lại hoạt động này</button>
+        <button class="btn ghost" id="pOther">Đổi sản phẩm khác</button>
+      </div>
+    </div>
+
+    <!-- Final Completion + Mini Quiz Challenge Modal -->
+    <div class="ov" id="final">
+      <div class="card final-card">
+        <img class="b" id="fArtisan" alt="Chú Năm">
+        <div class="final-content">
+          <div class="step-pill gold">NGHỆ NHÂN NHÍ PHƯỚC KIỀU</div>
+          <h2 id="fTitle"></h2>
+          <div id="fText" class="ftext"></div>
+          <div id="fQuiz" class="fquiz"></div>
+          <div class="row">
+            <button class="btn" id="fAgain">Gõ thử tiếp</button>
+            <button class="btn ghost" id="fOther">Đúc sản phẩm khác</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="curtain"></div>
+
+    <div id="loading">
+      <div class="load-title">Em làm thợ đúc đồng</div>
+      <div class="load-sub">Đang chuẩn bị xưởng đúc Phước Kiều…</div>
+      <div class="bar"><i id="loadBar"></i></div>
+    </div>
+  </div>
+
+</body>
+</html>
