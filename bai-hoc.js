@@ -234,5 +234,7 @@ var ITEMS = [];
     if (d.sb === 'full') fsB.click();
     if (d.sb === 'close' || d === 'dd-close') { if (dangFS()) fsB.click(); else location.href = 'chu-de.html'; }
   });
+  DNK.set('cd-gan', B.so || 1);
   veMenu(); open((location.hash || '').slice(1));
+  if (gv() && /[?&]xem=kh/.test(location.search)) setView('kh');
 })();

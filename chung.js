@@ -41,6 +41,7 @@ var DNK = (function () {
     var nutVe = p && ve ? '<a class="ve" href="' + ve[0] + '">‹ ' + esc(ve[1]) + '</a>' : '';
     var h = '<header class="top"><a class="brand" href="index.html" title="Về trang chủ"><img src="mascot.webp" alt=""><span>Đà Nẵng<b>Du Ký</b></span></a>' + nutVe + '<span class="sp"></span>' + acc + '</header>';
     (box || document.body).insertAdjacentHTML('afterbegin', h);
+    if (p && !window.DNK_TRANG_CHU && !box) thanhBen(p);
     var top = (box || document).querySelector('.top');
     var ab = top.querySelector('.accbtn');
     if (ab) {
@@ -48,6 +49,42 @@ var DNK = (function () {
       document.addEventListener('click', function () { var a = top.querySelector('.acc'); if (a) a.classList.remove('open'); });
       top.querySelector('.out').onclick = dangXuat;
     }
+  }
+  /* Thanh điều hướng bên trái */
+  var IC2 = { home: '🏠', lop: '👥', kp: '🧭', kh: '📖', tv: '🗂️', tn: '🎮', hs: '🎒' };
+  function thanhBen(p) {
+    var gvv = p.vaitro === 'gv', trang = location.pathname.split('/').pop() || 'index.html', xemKH = /[?&]xem=kh/.test(location.search);
+    var cd = get('cd-gan', 1), khLink = 'chu-de-' + cd + '.html?xem=kh';
+    var nhom = gvv ? [
+      [null, [['sanh.html', 'Tổng quan', 'home']]],
+      ['Giảng dạy & quản lý', [['lop-hoc.html', 'Lớp của tôi', 'lop']]],
+      ['Chuẩn bị nội dung', [['chu-de.html', 'Khám phá 3 chủ đề', 'kp'], [khLink, 'Kế hoạch bài dạy', 'kh'], ['thu-vien.html', 'Thư viện học liệu', 'tv']]],
+      ['Trải nghiệm', [['trai-nghiem.html', 'Góc trải nghiệm', 'tn']]]
+    ] : [
+      [null, [['sanh.html', 'Tổng quan', 'home']]],
+      ['Học tập', [['chu-de.html', 'Khám phá', 'kp'], ['kiem-tra.html#ho-so', 'Hồ sơ học tập', 'hs']]],
+      ['Tài liệu & trò chơi', [['thu-vien.html', 'Thư viện', 'tv'], ['trai-nghiem.html', 'Góc trải nghiệm', 'tn']]]
+    ];
+    function laDang(l) {
+      if (l[2] === 'kh') return xemKH;
+      var f = l[0].split(/[?#]/)[0];
+      if (f === 'chu-de.html') return !xemKH && (trang === 'chu-de.html' || /^chu-de-\d\.html$/.test(trang) || trang === 'kham-pha.html');
+      return f === trang;
+    }
+    var h = '<nav class="sb" aria-label="Điều hướng"><div class="sb-dau"><a class="sb-logo" href="sanh.html" title="Về Tổng quan"><img src="mascot.webp" alt=""><span>Đà Nẵng<b>Du Ký</b></span></a><span class="sb-nhan">' + (gvv ? 'Giáo viên' : 'Học sinh') + '</span></div><div class="sb-ds">' +
+      nhom.map(function (g) { return (g[0] ? '<div class="sb-nhom">' + g[0] + '</div>' : '') + g[1].map(function (l) {
+        return '<a class="sb-muc' + (laDang(l) ? ' on' : '') + '" href="' + l[0] + '" title="' + l[1] + '"><i>' + IC2[l[2]] + '</i><span>' + l[1] + '</span></a>'; }).join(''); }).join('') +
+      '</div><button type="button" class="sb-thu" title="Thu gọn / mở rộng thanh bên"><i>⇤</i><span>Thu gọn thanh bên</span></button></nav><div class="sb-mo-nen"></div>';
+    document.body.insertAdjacentHTML('afterbegin', h);
+    var root = document.documentElement, KEY = window.BH ? 'sb-thu-bh' : 'sb-thu';
+    root.classList.add('co-sb');
+    function thu(v) { root.classList.toggle('sb-gon', v); set(KEY, v ? 1 : 0); }
+    root.classList.toggle('sb-gon', !!get(KEY, window.BH ? 1 : 0));
+    document.querySelector('.sb-thu').onclick = function () { if (root.classList.contains('sb-mo')) { root.classList.remove('sb-mo'); return; } thu(!root.classList.contains('sb-gon')); };
+    var top = document.querySelector('.top');
+    if (top) { top.insertAdjacentHTML('afterbegin', '<button type="button" class="sb-menu" aria-label="Mở menu">☰</button>');
+      top.querySelector('.sb-menu').onclick = function () { root.classList.add('sb-mo'); }; }
+    document.querySelector('.sb-mo-nen').onclick = function () { root.classList.remove('sb-mo'); };
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
