@@ -252,7 +252,7 @@ function hien() {
   else if (x.l === 'sotay') {
     var MAU = ['#1F6F8B', '#2E8B57', '#C76B1E', '#8E44AD', '#C0392B'];
     md.innerHTML = '<div class="std"><div class="std-tam">' + esc(x.tam) + '</div><div class="std-nh">' + x.nh.map(function (n, k) {
-      return '<button type="button" class="std-n" style="--c:' + MAU[k % MAU.length] + '" data-k="' + k + '"><b><i>' + n[0] + '</i>' + esc(n[1]) + '</b><span class="goi">Bấm để mở · 🔊</span><ul>' + n[2].map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul></button>'; }).join('') +
+      return '<button type="button" class="std-n" style="--c:' + MAU[(n[3] != null ? n[3] : k) % MAU.length] + '" data-k="' + k + '"><b><i>' + n[0] + '</i>' + esc(n[1]) + '</b><span class="goi">Bấm để mở · 🔊</span><ul>' + n[2].map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul></button>'; }).join('') +
       '</div>' + (x.kb ? '<div class="std-kb">💡 <b>Em có biết?</b> ' + esc(x.kb) + '</div>' : '') + '</div>';
     md.querySelectorAll('.std-n').forEach(function (b) { b.onclick = function () { var n = x.nh[+b.dataset.k], mo = !b.classList.contains('mo'); b.classList.toggle('mo', mo); if (mo) docTo(n[1] + '. ' + n[2].join(' ')); else docTo(''); }; });
   }
