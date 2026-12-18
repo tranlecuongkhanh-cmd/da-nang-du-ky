@@ -167,9 +167,11 @@ function veChuDe(cd) {
   }).join('') + '</div>';
 }
 function veNhom(sid, coCrumb) {
-  var s = SEC[sid], L = trongNhom(sid).filter(function (x) { return locLoai(x, LOCF); });
+  var s = SEC[sid], L0 = trongNhom(sid), coLoai = LOC.filter(function (o) { return o[0] === 'tat' || (o[0] === 'sotay' ? /^gt/.test(sid) : L0.some(function (x) { return locLoai(x, o[0]); })); });
+  if (!coLoai.some(function (o) { return o[0] === LOCF; })) LOCF = 'tat';
+  var L = L0.filter(function (x) { return locLoai(x, LOCF); });
   return (coCrumb ? crumb([['Thư viện', '#'], [CDT[s.cd], '#cd' + s.cd], [s.t, '']]) : '<h2 style="margin:0 0 10px;font-size:1.3rem">' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</h2>') +
-    '<div class="tool"><div class="seg" id="locSeg">' + LOC.map(function (o) { return '<button type="button" data-f="' + o[0] + '" class="' + (LOCF === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' + nutXem() + '</div>' + luoi(L) +
+    '<div class="tool"><div class="seg" id="locSeg">' + coLoai.map(function (o) { return '<button type="button" data-f="' + o[0] + '" class="' + (LOCF === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' + nutXem() + '</div>' + luoi(L) +
     '<p style="margin-top:16px"><a class="btn ghost" href="' + baiHoc(sid) + '">📖 Xem nội dung này trong bài học</a></p>';
 }
 function veTim(q) {
@@ -259,7 +261,7 @@ function hien() {
   var nhom = x.g.map(function (g) { var s = SEC[g]; return 'Chủ đề ' + s.cd + ' › ' + s.t; });
   dv.querySelector('.in').innerHTML = '<span class="dem">' + (cur + 1) + ' / ' + DS.length + '</span><h2>' + esc(GV ? x.f : x.t) + '</h2>' + (x.gc ? '<p class="cap">' + esc(x.gc) + '</p>' : GV ? '' : '<p class="cap">' + esc(x.f) + '</p>') +
     '<dl><dt>Loại</dt><dd>' + LOAI[x.l] + (x.mh ? ' (hình minh họa)' : '') + '</dd><dt>Nội dung</dt><dd>' + nhom.map(esc).join('<br>') + '</dd><dt>Nguồn</dt><dd>' + esc(x.n) + '</dd>' + (GV ? '<dt>Mã</dt><dd><span class="ma">' + x.id + '</span></dd>' : '') + '</dl>' +
-    '<div class="acts"><a href="' + baiHoc(x.g[0]) + '">📖 Xem trong bài học</a>' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button><button type="button" id="dvChieu" class="' + (chieu ? 'pri' : '') + '">' + (chieu ? '⏸ Dừng trình chiếu' : '▶ Trình chiếu') + '</button>' +
+    '<div class="acts">' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button><button type="button" id="dvChieu" class="' + (chieu ? 'pri' : '') + '">' + (chieu ? '⏸ Dừng trình chiếu' : '▶ Trình chiếu') + '</button>' +
     (GV ? '<button type="button" id="dvPick">' + (BO.indexOf(x.id) >= 0 ? '✓ Trong bộ của tôi' : '+ Thêm vào bộ của tôi') + '</button>' : '') + '</div>' + (x.d ? '' : '<span class="dem">Học liệu này chỉ xem trực tuyến, không tải về.</span>');
   dv.querySelector('#dvFs').onclick = function () { var m = dv.querySelector('.md'); try { (m.requestFullscreen || m.webkitRequestFullscreen).call(m); } catch (e) {} };
   dv.querySelector('#dvChieu').onclick = function () { chieu ? tatChieu() : batChieu(); hien(); };
