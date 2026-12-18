@@ -80,7 +80,17 @@
 .dv .md .open { display: grid; gap: 12px; place-items: center; color: #fff; text-align: center; padding: 20px; }
 .dv .md .open img { max-height: 60vh; border-radius: 10px; }
 .dv .md .note { background: #fff; color: var(--ink); width: 100%; height: 100%; overflow: auto; padding: 22px 26px; }
-.dv .md .note p { line-height: 1.65; } .dv .md .note .know { background: #FFF6DA; border-radius: 10px; padding: 10px 14px; }
+.dv .md .note p { line-height: 1.65; }
+.std { background: #FFFDF6; color: var(--ink); width: 100%; height: 100%; overflow: auto; padding: 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.std-tam { background: linear-gradient(135deg, #1F6F8B, #19A7A0); color: #fff; border-radius: 999px; padding: 12px 26px; font: 800 1.15rem/1.2 var(--font-d); text-align: center; box-shadow: 0 6px 16px rgba(25,167,160,.35); }
+.std-nh { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; width: 100%; align-items: start; }
+.std-n { background: #fff; border: 2px solid var(--c); border-radius: 16px; padding: 10px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.std-n b { display: flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--c); }
+.std-n b i { font-style: normal; font-size: 1.4rem; }
+.std-n ul { margin: 8px 0 0; padding-left: 18px; display: none; font-size: .92rem; line-height: 1.5; }
+.std-n.mo ul { display: block; } .std-n.mo { background: #FBFCF8; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.std-n .goi { display: block; font-size: .78rem; color: var(--muted); margin-top: 4px; } .std-n.mo .goi { display: none; }
+.std-kb { background: #FFF6DA; border-radius: 12px; padding: 10px 14px; width: 100%; font-size: .95rem; } .dv .md .note .know { background: #FFF6DA; border-radius: 10px; padding: 10px 14px; }
 .dv .nv { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); font-size: 1.6rem; cursor: pointer; z-index: 2; }
 .dv .nv.pv { left: 10px; } .dv .nv.nx { right: 10px; }
 .dv .in { padding: 18px 18px 16px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
@@ -188,7 +198,7 @@ function veBo() {
 function veNguon() {
   var h = crumb([['Thư viện', '#'], ['Danh mục nguồn', '']]) + '<p class="muted">Nguồn ghi theo từng học liệu. Dòng màu đỏ là học liệu chưa xác định được nguồn gốc ban đầu, cần bổ sung. Học liệu chỉ được tải khi nguồn cho phép (giáo viên cung cấp, tự dựng, sách giáo khoa).</p>';
   [1, 2, 3].forEach(function (cd) { h += '<h3 style="margin:20px 0 8px">Chủ đề ' + cd + '. ' + CDT[cd] + '</h3><table class="nguon-tb"><tr><th>Mã</th><th>Học liệu</th><th>Loại</th><th>Nguồn</th><th>Tải</th></tr>' +
-    trongCD(cd).map(function (x) { return '<tr><td><span class="ma">' + x.id + '</span></td><td>' + esc(x.f) + '</td><td>' + LOAI[x.l] + '</td><td class="' + (/Đang cập nhật/.test(x.n) ? 'cn' : '') + '">' + esc(x.n) + '</td><td>' + (x.d ? '✓' : '–') + '</td></tr>'; }).join('') + '</table>'; });
+    trongCD(cd).map(function (x) { return '<tr><td><span class="ma">' + x.id + '</span></td><td>' + esc(x.f) + '</td><td>' + LOAI[x.l] + '</td><td class="' + (x.cn || /Đang cập nhật/.test(x.n) ? 'cn' : '') + '">' + esc(x.n) + '</td><td>' + (x.d ? '✓' : '–') + '</td></tr>'; }).join('') + '</table>'; });
   h += '<h3 style="margin:22px 0 8px">Tư liệu tham khảo cho nội dung bài học</h3><ul style="line-height:1.6">' + [
     'Chương trình giáo dục phổ thông 2018 môn Lịch sử và Địa lí; Tài liệu giáo dục địa phương lớp 4 thành phố Đà Nẵng.',
     'Nghị quyết 1659/NQ-UBTVQH15 (tên xã, phường mới).',
@@ -231,16 +241,23 @@ main.addEventListener('keydown', function (e) { var it = e.target.closest('.it')
 /* ---------- cửa sổ xem chi tiết ---------- */
 var dv = document.getElementById('dv'), cur = 0, chieu = 0;
 function moXem(i, tuChay) { cur = (i + DS.length) % DS.length; dv.hidden = false; hien(); if (tuChay) batChieu(); }
-function dong() { dv.hidden = true; tatChieu(); dv.querySelector('.mdc').innerHTML = ''; }
+function dong() { docTo(''); dv.hidden = true; tatChieu(); dv.querySelector('.mdc').innerHTML = ''; }
+function docTo(t) { try { speechSynthesis.cancel(); if (!t) return; var u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN'; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
 function hien() {
   var x = DS[cur], md = dv.querySelector('.mdc'), a = anhCua(x);
   if (x.l === 'anh' || x.l === 'bando') md.innerHTML = '<img src="' + x.s + '" alt="' + esc(x.f) + '">';
   else if (x.l === 'v') md.innerHTML = '<video src="' + x.s + '" controls playsinline poster="' + a + '"></video>';
-  else if (x.l === 'sotay') md.innerHTML = '<div class="note"><h2 style="margin-top:0">' + esc(x.f) + '</h2>' + x.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + (x.kb ? '<div class="know"><b>Em có biết? ' + esc(x.kb.t) + '</b><p>' + esc(x.kb.p) + '</p></div>' : '') + '</div>';
+  else if (x.l === 'sotay') {
+    var MAU = ['#1F6F8B', '#2E8B57', '#C76B1E', '#8E44AD', '#C0392B'];
+    md.innerHTML = '<div class="std"><div class="std-tam">' + esc(x.tam) + '</div><div class="std-nh">' + x.nh.map(function (n, k) {
+      return '<button type="button" class="std-n" style="--c:' + MAU[k % MAU.length] + '" data-k="' + k + '"><b><i>' + n[0] + '</i>' + esc(n[1]) + '</b><span class="goi">Bấm để mở · 🔊</span><ul>' + n[2].map(function (y) { return '<li>' + esc(y) + '</li>'; }).join('') + '</ul></button>'; }).join('') +
+      '</div>' + (x.kb ? '<div class="std-kb">💡 <b>Em có biết?</b> ' + esc(x.kb) + '</div>' : '') + '</div>';
+    md.querySelectorAll('.std-n').forEach(function (b) { b.onclick = function () { var n = x.nh[+b.dataset.k], mo = !b.classList.contains('mo'); b.classList.toggle('mo', mo); if (mo) docTo(n[1] + '. ' + n[2].join(' ')); else docTo(''); }; });
+  }
   else md.innerHTML = '<div class="open"><img src="' + a + '" alt=""><button type="button" class="btn teal" id="moHL">▶ Mở ' + LOAI[x.l].toLowerCase() + '</button></div>';
   var b = md.querySelector('#moHL'); if (b) b.onclick = function () { DNK.openFrame(x.s, x.f); };
   var nhom = x.g.map(function (g) { var s = SEC[g]; return 'Chủ đề ' + s.cd + ' › ' + s.t; });
-  dv.querySelector('.in').innerHTML = '<span class="dem">' + (cur + 1) + ' / ' + DS.length + '</span><h2>' + esc(GV ? x.f : x.t) + '</h2>' + (GV ? '' : '<p class="cap">' + esc(x.f) + '</p>') +
+  dv.querySelector('.in').innerHTML = '<span class="dem">' + (cur + 1) + ' / ' + DS.length + '</span><h2>' + esc(GV ? x.f : x.t) + '</h2>' + (x.gc ? '<p class="cap">' + esc(x.gc) + '</p>' : GV ? '' : '<p class="cap">' + esc(x.f) + '</p>') +
     '<dl><dt>Loại</dt><dd>' + LOAI[x.l] + (x.mh ? ' (hình minh họa)' : '') + '</dd><dt>Nội dung</dt><dd>' + nhom.map(esc).join('<br>') + '</dd><dt>Nguồn</dt><dd>' + esc(x.n) + '</dd>' + (GV ? '<dt>Mã</dt><dd><span class="ma">' + x.id + '</span></dd>' : '') + '</dl>' +
     '<div class="acts"><a href="' + baiHoc(x.g[0]) + '">📖 Xem trong bài học</a>' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button><button type="button" id="dvChieu" class="' + (chieu ? 'pri' : '') + '">' + (chieu ? '⏸ Dừng trình chiếu' : '▶ Trình chiếu') + '</button>' +
     (GV ? '<button type="button" id="dvPick">' + (BO.indexOf(x.id) >= 0 ? '✓ Trong bộ của tôi' : '+ Thêm vào bộ của tôi') + '</button>' : '') + '</div>' + (x.d ? '' : '<span class="dem">Học liệu này chỉ xem trực tuyến, không tải về.</span>');
