@@ -211,6 +211,9 @@ button{font-family:inherit;cursor:pointer}
 .guide li{margin-left:24px}
 .toast{position:absolute;left:50%;top:92px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 20px;border-radius:12px;font-weight:700;font-size:18px;z-index:30;display:none}
 .toast.on{display:block;animation:pop .3s}
+.flyc{position:absolute;width:54px;z-index:26;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:all .9s cubic-bezier(.4,0,.3,1);pointer-events:none}
+#hand .c.lo{animation:lo .5s 2;outline:4px solid #c62828;outline-offset:2px;border-radius:8px}
+@keyframes lo{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .fly{position:absolute;width:60px;z-index:25;transition:all .9s cubic-bezier(.5,-0.3,.4,1.2);pointer-events:none}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
@@ -395,7 +398,7 @@ const G={
     $("start").classList.remove("on");$("game").classList.add("on");
     const anh=Math.random()<.5;$("hieu").src=anh?IMG.anhhieu:IMG.chihieu;$("who").textContent=anh?"Anh Hiệu:":"Chị Hiệu:";
     this.render();this.stats();this.clearStage();this.intro()},
-  quit(){this.over=true;this.awaiting=false;clearInterval(this.autoT);TIMER.stop();VOICE.stop();["mReveal","mQuiz","mEnd"].forEach(UI.close.bind(UI));$("game").classList.remove("on");$("start").classList.add("on")},
+  quit(){clearTimeout(this.sauT);this.over=true;this.awaiting=false;clearInterval(this.autoT);TIMER.stop();VOICE.stop();["mReveal","mQuiz","mEnd"].forEach(UI.close.bind(UI));$("game").classList.remove("on");$("start").classList.add("on")},
   holder(id){return this.chois.findIndex(c=>c.cards.includes(id))},
   stats(){$("pLuot").textContent="Lượt "+this.luot;$("pDung").textContent="Bấm đúng: "+this.dungLan1;$("pDung").style.display=this.mode==="solo"?"":"none";$("pDen").textContent="🏮 "+(this.mode==="solo"?this.den:this.chois.reduce((a,c)=>a+c.den,0));$("ong").textContent=this.ong.length},
   render(){
@@ -430,6 +433,7 @@ const G={
   async next(){
     if(this.over)return;this.clearStage();
     this.chois.forEach(c=>{c.stand=c.standNext;c.standNext=false});this.render();
+    if(this.mode==="solo"){const me=this.chois[0];this.ong=this.ong.filter(x=>{const h=this.holder(x);return h===0?!me.got.includes(x):this.chois[h].got.length<2})}
     const id=this.ong.shift();this.cur=id;this.luot++;this.stats();
     this.recent.push(id);if(this.recent.length>3)this.recent.shift();
     UI.msg("Xóc ống, rút bài…");$("ong").classList.add("shake");SND.drum(3);await sleep(1100);$("ong").classList.remove("shake");
@@ -468,13 +472,16 @@ const G={
     if(kind==="nham"){SND.bad();me.standNext=true}
     if(kind==="dung"){SND.mo();SND.ok();this.dungLan1++;this.give(0,id);title="Có đây! 🚩";cls="ok";say=`Chính xác! Lá <b>${c.short}</b> đã đổi thành một cờ vàng.`}
     else if(h===0){
-      if(kind!=="nham")SND.bad();this.returnCard(id);if(!this.review.includes(id))this.review.push(id);
-      title=kind==="nham"?"Bấm nhầm rồi!":(kind==="timeout"?"Hết giờ!":"Ôi, lỡ mất lá!");cls="no";
-      say=nham+`Con bài vừa hô là <b>${c.short}</b> – lá này có trên thẻ của em! Lá được trả lại vào ống.`}
+      if(kind!=="nham")SND.bad();if(!this.review.includes(id))this.review.push(id);
+      const k=me.cards.indexOf(id),el=$("hand").children[k];if(el){el.classList.remove("lo");void el.offsetWidth;el.classList.add("lo")}
+      UI.msg(`Lá ${c.short} em có đấy! Lá được trả lại vào ống.`);
+      if(kind==="nham")UI.toast("Em bấm nhầm lá "+card(tapped).short+" – đứng lượt ở lượt sau!",2400);
+      this.bay(id,$("ong"));this.returnCard(id);this.sau(2600);return}
     else{
-      if(kind!=="nham")SND.mo();this.give(h,id);
-      title=kind==="nham"?"Bấm nhầm rồi!":"Kết quả";cls=kind==="nham"?"no":"info";
-      say=nham+`Con bài vừa hô là <b>${c.short}</b>, thuộc về <b>${this.chois[h].name}</b>. ${this.chois[h].name} gõ mõ nhận cờ vàng.`}
+      if(kind!=="nham")SND.mo();
+      UI.msg(`Thẻ số ${String(id).padStart(2,"0")} – ${c.short} → ${this.chois[h].name}`);
+      if(kind==="nham")UI.toast("Em bấm nhầm lá "+card(tapped).short+" – đứng lượt ở lượt sau!",2400);
+      this.bay(id,this.el(h),()=>this.give(h,id));this.sau(2600);return}
     this.showReveal(c,say,cls,title)},
 
   /* ----- Thi đua cả lớp ----- */
@@ -486,11 +493,20 @@ const G={
     if(!TIMER.h||this.mode!=="class")return;const c=this.chois[i];
     if(c.stand){UI.toast(c.name+" đang đứng chòi!");return}
     SND.mo();
-    if(this.holder(this.cur)===i){TIMER.stop();SND.ok();this.give(i,this.cur);this.showReveal(card(this.cur),`${c.name} gõ mõ đúng, lá đổi thành một cờ vàng!`,"ok","Có đây! 🚩")}
+    if(this.holder(this.cur)===i){TIMER.stop();SND.ok();$("tobtns").style.display="none";const id=this.cur;UI.msg(`${c.name} gõ mõ đúng! Thẻ số ${String(id).padStart(2,"0")} – ${card(id).short}`);this.bay(id,this.el(i),()=>this.give(i,id));this.sau(2600)}
     else{SND.bad();c.standNext=true;$("tb"+i).classList.add("off");UI.toast(c.name+" gõ nhầm, đứng chòi ở lượt sau!",2200)}},
   classTimeout(){
-    const id=this.cur,h=this.holder(id);this.returnCard(id);if(!this.review.includes(id))this.review.push(id);
-    this.showReveal(card(id),`Hết giờ! Lá này của <b>${this.chois[h].name}</b> nhưng chưa tổ nào gõ mõ đúng. Lá được trả vào ống.`,"no","Hết giờ!")},
+    const id=this.cur,h=this.holder(id);if(!this.review.includes(id))this.review.push(id);$("tobtns").style.display="none";
+    UI.msg(`Hết giờ! Lá ${card(id).short} của ${this.chois[h].name} chưa tổ nào gõ đúng – trả về ống.`);
+    this.bay(id,$("ong"));this.returnCard(id);this.sau(2600)},
+  /* Lá bài nhỏ bay từ tay Hiệu tới chòi (hoặc về ống) */
+  bay(id,to,xong){
+    const app=$("app"),A=app.getBoundingClientRect(),s=A.width/1280,f=document.createElement("img");
+    f.src=IMG["the"+String(id).padStart(2,"0")];f.className="flyc";f.style.left="660px";f.style.top="400px";app.appendChild(f);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(to){const r=to.getBoundingClientRect();f.style.left=((r.left-A.left)/s+r.width/s/2-14)+"px";f.style.top=((r.top-A.top)/s+r.height/s/2-20)+"px"}f.style.width="28px";f.style.opacity=".85"}));
+    setTimeout(()=>{f.remove();if(xong)xong()},950)},
+  /* Sang lượt sau, không cần bảng thông tin */
+  sau(ms){clearTimeout(this.sauT);this.sauT=setTimeout(()=>{if(this.over)return;const w=this.chois.findIndex(c=>c.got.length>=3);if(w>=0){this.win(w);return}this.resolved++;if(this.resolved%4===0)this.quiz();else this.next()},ms)},
 
   /* ----- Chung ----- */
   showReveal(c,say,cls,title){
