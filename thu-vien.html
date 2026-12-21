@@ -166,7 +166,7 @@ var VIEW = DNK.get('tv-xem', 'luoi'), LOCF = 'tat', MODE = GV ? 'cay' : 'bst', D
 /* ---------- vẽ ---------- */
 function the(x, i) {
   var a = anhCua(x), pick = GV ? '<button type="button" class="pick' + (BO.indexOf(x.id) >= 0 ? ' on' : '') + '" data-pick="' + x.id + '" title="Thêm vào Bộ học liệu của tôi">' + (BO.indexOf(x.id) >= 0 ? '✓' : '+') + '</button>' : '';
-  var im = x.l === 'sotay' ? '<div class="im bia-st"><div><i>🧠</i><b>' + esc(x.tam) + '</b><small>Sơ đồ tư duy · ' + x.nh.length + ' nhánh</small></div></div>' : '<div class="im"><img loading="lazy" src="' + a + '" alt=""' + (x.mh ? ' class="mh"' : '') + '>' + (x.l !== 'anh' ? '<span class="tag">' + LOAI[x.l] + '</span>' : '') + '</div>';
+  var im = x.l === 'sotay' ? '<div class="im bia-st"><div><i>📒</i><b>' + esc(x.tam) + '</b><small>Sơ đồ tư duy · ' + x.nh.length + ' nhánh</small></div></div>' : '<div class="im"><img loading="lazy" src="' + a + '" alt=""' + (x.mh ? ' class="mh"' : '') + '>' + (x.l !== 'anh' ? '<span class="tag">' + LOAI[x.l] + '</span>' : '') + '</div>';
   var ten = GV ? x.f : x.t;
   return '<div class="it' + (x.l === 'sotay' ? ' sotay' : '') + '" role="button" tabindex="0" data-i="' + i + '">' + im + '<div class="tx">' + esc(ten) + (x.gc ? '<span class="gc">' + esc(x.gc) + '</span>' : '') + '<span class="nguon">' + (GV ? '<span class="ma">' + x.id + '</span>' : '') + 'Nguồn: ' + esc(x.n) + '</span></div>' + pick + '</div>';
 }
@@ -182,7 +182,7 @@ function veChuDe(cd) {
   var gs = TVD.sec.filter(function (s) { return s.cd === String(cd); });
   return crumb([['Thư viện', '#'], [CDT[cd], '#cd' + cd]]) + '<div class="grps">' + gs.map(function (s) {
     var L = trongNhom(s.id), a = ''; for (var i = 0; i < L.length && !a; i++) a = anhCua(L[i]);
-    return '<button type="button" class="grp" data-go="#cd' + cd + '/' + s.id + '">' + (a ? '<div class="im" style="background-image:url(' + a + ')"></div>' : '<div class="im" style="background:linear-gradient(135deg,#1F6F8B,#19A7A0);display:grid;place-items:center;color:#fff;font:800 1.05rem var(--font-d);text-align:center">🧠 Sổ tay sơ đồ tư duy</div>') + '<div class="bd"><b>' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</b><span>' + L.length + ' học liệu</span></div></button>';
+    return '<button type="button" class="grp" data-go="#cd' + cd + '/' + s.id + '">' + (a ? '<div class="im" style="background-image:url(' + a + ')"></div>' : '<div class="im" style="background:linear-gradient(135deg,#1F6F8B,#19A7A0);display:grid;place-items:center;color:#fff;font:800 1.05rem var(--font-d);text-align:center">📒<br>Sổ tay sơ đồ tư duy</div>') + '<div class="bd"><b>' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</b><span>' + L.length + ' học liệu</span></div></button>';
   }).join('') + '</div>';
 }
 function veNhom(sid, coCrumb) {
