@@ -266,7 +266,9 @@
   @keyframes fadeX { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
   .mapbox .placed { position: absolute; width: 46px; transform: translate(-50%, -85%) scale(var(--inv)); transform-origin: 50% 85%; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
   .map-src { z-index: 5; position: absolute; left: 8px; bottom: 6px; font-size: 0.68rem; color: var(--ink-soft); background: rgba(255,255,255,.85); padding: 1px 6px; border-radius: 6px; }
-  .act-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .act-side { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-width: 0; font-size: calc(var(--fs, 1) * 1em); }
+  .act-side .dock .token { width: calc(84px * var(--fs, 1)); height: calc(84px * var(--fs, 1)); } .act-side .dock .token img { width: calc(70px * var(--fs, 1)); }
+  .act-btns button { font-size: .95em !important; padding: 9px 18px !important; }
   .task { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
   .task h3 { margin: 0 0 6px; font-family: var(--font-display); color: var(--teal); font-size: 1.2em; }
   .task p { margin: 0; font-size: 1em; }
@@ -7606,9 +7608,12 @@ var MAP_SIDE = 330; // bề rộng cột nhiệm vụ bên phải
 function mapActivityHTML(avail, W) {
   // khung bản đồ chiếm toàn bộ phần còn lại; màn hình hẹp thì bản đồ ở trên
   var nar = narrow();
-  MAP_SIDE = Math.max(330, Math.round(W * 0.38));
-  var BW = nar ? W : W - MAP_SIDE - 18, BH = nar ? avail - 215 : avail;
-  return '<div class="act" style="height:' + avail + 'px;grid-template-columns:' + (nar ? 'minmax(0,1fr)' : BW + 'px minmax(0,1fr)') + '">' +
+  // khung bản đồ vừa khít tỉ lệ ảnh (1052×1280), phần còn lại dành cho cột nhiệm vụ; chữ cột nhiệm vụ to dần theo chỗ trống
+  var BH = nar ? avail - 215 : avail, BW = nar ? W : Math.round(BH * 1052 / 1280) + 4;
+  if (!nar && W - BW - 22 < 330) BW = W - 330 - 22;
+  MAP_SIDE = nar ? W : W - BW - 22;
+  var fs = nar ? 1 : MAP_SIDE >= 620 ? 1.32 : MAP_SIDE >= 520 ? 1.2 : MAP_SIDE >= 430 ? 1.1 : 1;
+  return '<div class="act" style="height:' + avail + 'px;grid-template-columns:' + (nar ? 'minmax(0,1fr)' : BW + 'px minmax(0,1fr)') + ';--fs:' + fs + '">' +
     '<div class="mapbox" id="mapbox" style="width:' + BW + 'px;height:' + BH + 'px">' +
       '<div class="mapinner" id="mapinner"><img class="base" src="anh-cd1/ban-do-viet-nam.webp" alt="Bản đồ hành chính Việt Nam năm 2025" draggable="false">' +
         '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="dn" points="' + DN_POLY + '"/>' +
