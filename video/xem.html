@@ -2,17 +2,42 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Video – Đà Nẵng Du Ký</title>
 <style>
-html,body{margin:0;height:100%;background:#0e1a24}
+html,body{margin:0;height:100%;background:#0e1a24;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 video{display:block;width:100%;height:100%;object-fit:contain;background:#0e1a24}
+.td{position:fixed;top:10px;right:10px;display:flex;align-items:center;gap:4px;background:rgba(14,26,36,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 6px 4px 12px;color:#fff;font-size:13px;font-weight:700;z-index:5}
+.td button{border:0;background:transparent;color:#fff;font:700 13px/1 inherit;padding:6px 9px;border-radius:999px;cursor:pointer}
+.td button.on{background:#FFC72C;color:#173a63}
+.xl{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#FFC72C;color:#173a63;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:6;display:none}
+.xl.show{display:block}
+@media(max-width:600px){.td{top:6px;right:6px;font-size:11.5px;padding:3px 4px 3px 9px}.td button{font-size:11.5px;padding:5px 7px}.xl{font-size:13px;top:44px}}
 </style><script src="../quay-lai.js"></script>
 </head>
 <body>
 <video id="v" controls playsinline preload="metadata"></video>
+<div class="td" id="td">Tốc độ<button type="button" data-r="1">1×</button><button type="button" data-r="1.25">1,25×</button><button type="button" data-r="1.5">1,5×</button></div>
+<div class="xl" id="xl">🐉 Em xem lại đoạn này nhé!</div>
 <script>
 /* Trình phát video bài học: xem.html?v=<tên tệp không đuôi> (tệp nằm cùng thư mục) */
 (function () {
   var ten = (new URLSearchParams(location.search).get('v') || '').replace(/[^a-z0-9-]/gi, '');
   var v = document.getElementById('v'); if (ten) v.src = ten + '.mp4';
+  /* nút tốc độ, nhớ lựa chọn trên máy */
+  var td = document.getElementById('td'), toc = 1;
+  try { toc = +localStorage.getItem('dnk-toc-do') || 1; } catch (e) {}
+  function dat(r) { toc = r; v.playbackRate = r; v.defaultPlaybackRate = r; td.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.r === r); }); try { localStorage.setItem('dnk-toc-do', r); } catch (e) {} }
+  td.onclick = function (e) { var b = e.target.closest('button'); if (b) dat(+b.dataset.r); };
+  v.addEventListener('loadedmetadata', function () { v.playbackRate = toc; });
+  dat(toc);
+  /* câu hỏi nhanh trả lời sai: tua lại đúng đoạn có thông tin */
+  var xl = document.getElementById('xl'), den = 0;
+  v.addEventListener('timeupdate', function () { if (den && v.currentTime >= den) { den = 0; v.pause(); xl.classList.remove('show'); } });
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.dnk !== 'xem-lai' || typeof d.t !== 'number') return;
+    den = d.den || 0; xl.classList.add('show');
+    function tua() { v.currentTime = d.t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (v.readyState >= 1) tua(); else v.addEventListener('loadedmetadata', tua, { once: true });
+    clearTimeout(xl.h); xl.h = setTimeout(function () { xl.classList.remove('show'); }, 4000);
+  });
 })();
 </script>
 </body></html>

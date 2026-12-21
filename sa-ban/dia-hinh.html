@@ -4005,5 +4005,26 @@ void main() {
   };
 })();
 </script>
+<div id="xlai" style="display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;background:#FFC72C;color:#173a63;font:800 15px/1.35 'Be Vietnam Pro',system-ui,sans-serif;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;max-width:calc(100vw - 32px)"></div>
+<script>
+/* câu hỏi nhanh trả lời sai: đưa sa bàn về góc nhìn ban đầu rồi lần lượt tô sáng núi – trung du – đồng bằng (tây → đông) */
+(function () {
+  var xl = document.getElementById('xlai'), hen = [];
+  function noi(t) { xl.textContent = t; xl.style.display = t ? 'block' : 'none'; }
+  function bam(k) { var b = document.querySelector('#legend [data-hl="' + k + '"]'); if (b) b.click(); }
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.dnk !== 'xem-lai' || !d.diaHinh) return;
+    hen.forEach(clearTimeout); hen = [];
+    var lg = document.getElementById('legend'); if (lg) lg.classList.remove('mini');
+    var rot = document.getElementById('tRotate'); if (rot && rot.classList.contains('on')) rot.click();
+    var home = document.getElementById('tHome'); if (home) home.click();
+    var buoc = [[1, '🐉 Phía tây: núi cao, rừng rậm'], [2, '🐉 Ở giữa: trung du, đồi thấp'], [3, '🐉 Phía đông: đồng bằng ven biển']];
+    noi('🐉 Em xem lại sa bàn từ tây sang đông nhé!');
+    buoc.forEach(function (b, i) { hen.push(setTimeout(function () { bam(b[0]); noi(b[1]); }, 1500 + i * 2600)); });
+    hen.push(setTimeout(function () { bam(3); noi('🐉 Địa hình thấp dần từ tây sang đông. Em trả lời lại nhé!'); }, 1500 + 3 * 2600));
+    hen.push(setTimeout(function () { noi(''); }, 1500 + 3 * 2600 + 4500));
+  });
+})();
+</script>
 </body>
 </html>
