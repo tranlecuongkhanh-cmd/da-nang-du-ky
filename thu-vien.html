@@ -53,6 +53,10 @@
 .it .tx { padding: 8px 10px 10px; font: 600 .92rem/1.3 var(--font-b); color: var(--ink); min-height: 2.6em; }
 .it .pick { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); font-weight: 800; color: var(--teal); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .it .pick.on { background: var(--teal); color: #fff; }
+.it .gc { display: block; margin-top: 4px; font: 400 .82rem/1.4 var(--font-b); color: #4A5A6A; }
+.it .im.bia-st { background: linear-gradient(135deg, #1F6F8B, #19A7A0); color: #fff; display: grid; place-items: center; text-align: center; padding: 10px; }
+.it .im.bia-st b { font: 800 1rem/1.2 var(--font-d); } .it .im.bia-st i { font-style: normal; font-size: 2rem; display: block; }
+.it .im.bia-st small { display: block; font-size: .75rem; opacity: .9; margin-top: 4px; }
 .items.ds { grid-template-columns: 1fr; gap: 6px; }
 .items.ds .it { flex-direction: row; align-items: center; }
 .items.ds .it .im { width: 96px; flex: 0 0 96px; }
@@ -76,6 +80,21 @@
 .dv[hidden] { display: none; }
 .dv .box { width: min(1180px, 100%); height: min(760px, 100%); background: #fff; border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; overflow: hidden; position: relative; }
 .dv .md { background: #0f1d27; display: grid; place-items: center; position: relative; min-height: 0; }
+.dv .md:fullscreen { display: grid; width: 100vw; height: 100vh; grid-template: 1fr / 1fr; }
+.dv .md:fullscreen { grid-template: 1fr / 1fr; }
+.dv .md:fullscreen .mdc { grid-area: 1 / 1; width: 100vw; height: 100vh; display: grid; place-items: center; }
+.dv .md:fullscreen .mdc > * { width: 100%; height: 100%; max-width: none; max-height: none; }
+.dv .md:fullscreen .nv { grid-area: 1 / 1; z-index: 3; }
+.dv .md:fullscreen .nv.pv { justify-self: start; margin-left: 16px; } .dv .md:fullscreen .nv.nx { justify-self: end; margin-right: 16px; }
+.dv .md:fullscreen img, .dv .md:fullscreen video { width: 100%; height: 100%; object-fit: contain; }
+.dv .md:fullscreen iframe { width: 100%; height: 100%; border: 0; }
+.dv .md:fullscreen .std { justify-content: center; padding: 3vh 6vw; gap: 2.2vh; }
+.dv .md:fullscreen .std-tam { font-size: clamp(18px, 2.2vw, 44px); padding: 1.4vh 2.4vw; }
+.dv .md:fullscreen .std-nh { grid-template-columns: repeat(auto-fit, minmax(clamp(220px, 24vw, 520px), 1fr)); gap: 1.6vh 1.4vw; }
+.dv .md:fullscreen .std-n { padding: 1.4vh 1.2vw; border-width: 3px; }
+.dv .md:fullscreen .std-n b { font-size: clamp(16px, 1.55vw, 34px); } .dv .md:fullscreen .std-n b i { font-size: clamp(20px, 2.1vw, 44px); }
+.dv .md:fullscreen .std-n ul { font-size: clamp(14px, 1.25vw, 28px); } .dv .md:fullscreen .std-n .goi { font-size: clamp(12px, .95vw, 20px); }
+.dv .md:fullscreen .std-kb { font-size: clamp(14px, 1.3vw, 28px); padding: 1.4vh 1.4vw; }
 .dv .md img, .dv .md video { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .dv .md .open { display: grid; gap: 12px; place-items: center; color: #fff; text-align: center; padding: 20px; }
 .dv .md .open img { max-height: 60vh; border-radius: 10px; }
@@ -147,9 +166,9 @@ var VIEW = DNK.get('tv-xem', 'luoi'), LOCF = 'tat', MODE = GV ? 'cay' : 'bst', D
 /* ---------- vẽ ---------- */
 function the(x, i) {
   var a = anhCua(x), pick = GV ? '<button type="button" class="pick' + (BO.indexOf(x.id) >= 0 ? ' on' : '') + '" data-pick="' + x.id + '" title="Thêm vào Bộ học liệu của tôi">' + (BO.indexOf(x.id) >= 0 ? '✓' : '+') + '</button>' : '';
-  var im = x.l === 'sotay' ? '<div class="im">📒</div>' : '<div class="im"><img loading="lazy" src="' + a + '" alt=""' + (x.mh ? ' class="mh"' : '') + '>' + (x.l !== 'anh' ? '<span class="tag">' + LOAI[x.l] + '</span>' : '') + '</div>';
+  var im = x.l === 'sotay' ? '<div class="im bia-st"><div><i>🧠</i><b>' + esc(x.tam) + '</b><small>Sơ đồ tư duy · ' + x.nh.length + ' nhánh</small></div></div>' : '<div class="im"><img loading="lazy" src="' + a + '" alt=""' + (x.mh ? ' class="mh"' : '') + '>' + (x.l !== 'anh' ? '<span class="tag">' + LOAI[x.l] + '</span>' : '') + '</div>';
   var ten = GV ? x.f : x.t;
-  return '<div class="it' + (x.l === 'sotay' ? ' sotay' : '') + '" role="button" tabindex="0" data-i="' + i + '">' + im + '<div class="tx">' + esc(ten) + '<span class="nguon">' + (GV ? '<span class="ma">' + x.id + '</span>' : '') + 'Nguồn: ' + esc(x.n) + '</span></div>' + pick + '</div>';
+  return '<div class="it' + (x.l === 'sotay' ? ' sotay' : '') + '" role="button" tabindex="0" data-i="' + i + '">' + im + '<div class="tx">' + esc(ten) + (x.gc ? '<span class="gc">' + esc(x.gc) + '</span>' : '') + '<span class="nguon">' + (GV ? '<span class="ma">' + x.id + '</span>' : '') + 'Nguồn: ' + esc(x.n) + '</span></div>' + pick + '</div>';
 }
 function luoi(list) { DS = list; return list.length ? '<div class="items' + (VIEW === 'ds' ? ' ds' : '') + '">' + list.map(the).join('') + '</div>' : '<div class="empty">Chưa có học liệu loại này trong nhóm.</div>'; }
 function crumb(parts) { return '<nav class="crumb" aria-label="Đường dẫn">' + parts.map(function (p, i) { return i === parts.length - 1 ? '<b>' + esc(p[0]) + '</b>' : '<a href="' + p[1] + '">' + esc(p[0]) + '</a>'; }).join(' › ') + '</nav>'; }
@@ -163,7 +182,7 @@ function veChuDe(cd) {
   var gs = TVD.sec.filter(function (s) { return s.cd === String(cd); });
   return crumb([['Thư viện', '#'], [CDT[cd], '#cd' + cd]]) + '<div class="grps">' + gs.map(function (s) {
     var L = trongNhom(s.id), a = ''; for (var i = 0; i < L.length && !a; i++) a = anhCua(L[i]);
-    return '<button type="button" class="grp" data-go="#cd' + cd + '/' + s.id + '"><div class="im" style="background-image:url(' + a + ')"></div><div class="bd"><b>' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</b><span>' + L.length + ' học liệu</span></div></button>';
+    return '<button type="button" class="grp" data-go="#cd' + cd + '/' + s.id + '">' + (a ? '<div class="im" style="background-image:url(' + a + ')"></div>' : '<div class="im" style="background:linear-gradient(135deg,#1F6F8B,#19A7A0);display:grid;place-items:center;color:#fff;font:800 1.05rem var(--font-d);text-align:center">🧠 Sổ tay sơ đồ tư duy</div>') + '<div class="bd"><b>' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</b><span>' + L.length + ' học liệu</span></div></button>';
   }).join('') + '</div>';
 }
 function veNhom(sid, coCrumb) {
@@ -171,8 +190,7 @@ function veNhom(sid, coCrumb) {
   if (!coLoai.some(function (o) { return o[0] === LOCF; })) LOCF = 'tat';
   var L = L0.filter(function (x) { return locLoai(x, LOCF); });
   return (coCrumb ? crumb([['Thư viện', '#'], [CDT[s.cd], '#cd' + s.cd], [s.t, '']]) : '<h2 style="margin:0 0 10px;font-size:1.3rem">' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</h2>') +
-    '<div class="tool"><div class="seg" id="locSeg">' + coLoai.map(function (o) { return '<button type="button" data-f="' + o[0] + '" class="' + (LOCF === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' + nutXem() + '</div>' + luoi(L) +
-    '<p style="margin-top:16px"><a class="btn ghost" href="' + baiHoc(sid) + '">📖 Xem nội dung này trong bài học</a></p>';
+    '<div class="tool"><div class="seg" id="locSeg">' + coLoai.map(function (o) { return '<button type="button" data-f="' + o[0] + '" class="' + (LOCF === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' + nutXem() + '</div>' + luoi(L);
 }
 function veTim(q) {
   var k = khongDau(q.trim()); if (!k) return '';
@@ -195,7 +213,7 @@ function veCay(sel) {
 function veBo() {
   var L = BO.map(function (id) { return BYID[id]; }).filter(Boolean);
   return crumb([['Thư viện', '#'], ['Bộ học liệu của tôi', '']]) + '<div class="bo"><p style="margin:0 0 10px">Bấm dấu <b>+</b> trên thẻ học liệu để thêm vào bộ. Bộ được lưu trên máy này, dùng để trình chiếu nhanh trong tiết dạy.</p><div class="tool"><div style="display:flex;gap:8px;flex-wrap:wrap">' +
-    (L.length ? '<button type="button" class="btn teal" id="boChieu">▶ Trình chiếu bộ này</button><button type="button" class="btn ghost" id="boXoa">Xóa hết</button>' : '') + '</div>' + nutXem() + '</div>' + (L.length ? luoi(L) : '<div class="empty">Bộ học liệu đang trống.</div>') + '</div>';
+    (L.length ? '<button type="button" class="btn ghost" id="boXoa">Xóa hết</button>' : '') + '</div>' + nutXem() + '</div>' + (L.length ? luoi(L) : '<div class="empty">Bộ học liệu đang trống.</div>') + '</div>';
 }
 function veNguon() {
   var h = crumb([['Thư viện', '#'], ['Danh mục nguồn', '']]) + '<p class="muted">Nguồn ghi theo từng học liệu. Dòng màu đỏ là học liệu chưa xác định được nguồn gốc ban đầu, cần bổ sung. Học liệu chỉ được tải khi nguồn cho phép (giáo viên cung cấp, tự dựng, sách giáo khoa).</p>';
@@ -260,11 +278,10 @@ function hien() {
   var b = md.querySelector('#moHL'); if (b) b.onclick = function () { DNK.openFrame(x.s, x.f); };
   var nhom = x.g.map(function (g) { var s = SEC[g]; return 'Chủ đề ' + s.cd + ' › ' + s.t; });
   dv.querySelector('.in').innerHTML = '<span class="dem">' + (cur + 1) + ' / ' + DS.length + '</span><h2>' + esc(GV ? x.f : x.t) + '</h2>' + (x.gc ? '<p class="cap">' + esc(x.gc) + '</p>' : GV ? '' : '<p class="cap">' + esc(x.f) + '</p>') +
-    '<dl><dt>Loại</dt><dd>' + LOAI[x.l] + (x.mh ? ' (hình minh họa)' : '') + '</dd><dt>Nội dung</dt><dd>' + nhom.map(esc).join('<br>') + '</dd><dt>Nguồn</dt><dd>' + esc(x.n) + '</dd>' + (GV ? '<dt>Mã</dt><dd><span class="ma">' + x.id + '</span></dd>' : '') + '</dl>' +
-    '<div class="acts">' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button><button type="button" id="dvChieu" class="' + (chieu ? 'pri' : '') + '">' + (chieu ? '⏸ Dừng trình chiếu' : '▶ Trình chiếu') + '</button>' +
+    '<dl><dt>Loại</dt><dd>' + LOAI[x.l] + (x.mh ? ' (hình minh họa)' : '') + '</dd><dt>Nguồn</dt><dd>' + esc(x.n) + '</dd>' + (GV ? '<dt>Mã</dt><dd><span class="ma">' + x.id + '</span></dd>' : '') + '</dl>' +
+    '<div class="acts">' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button>' +
     (GV ? '<button type="button" id="dvPick">' + (BO.indexOf(x.id) >= 0 ? '✓ Trong bộ của tôi' : '+ Thêm vào bộ của tôi') + '</button>' : '') + '</div>' + (x.d ? '' : '<span class="dem">Học liệu này chỉ xem trực tuyến, không tải về.</span>');
   dv.querySelector('#dvFs').onclick = function () { var m = dv.querySelector('.md'); try { (m.requestFullscreen || m.webkitRequestFullscreen).call(m); } catch (e) {} };
-  dv.querySelector('#dvChieu').onclick = function () { chieu ? tatChieu() : batChieu(); hien(); };
   var pk = dv.querySelector('#dvPick'); if (pk) pk.onclick = function () { var k = BO.indexOf(x.id); if (k >= 0) BO.splice(k, 1); else BO.push(x.id); luuBo(); hien(); };
 }
 function batChieu() { tatChieu(); chieu = setInterval(function () { var x = DS[cur]; if (x.l === 'v') return; cur = (cur + 1) % DS.length; hien(); }, 6000); }
