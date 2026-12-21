@@ -59,10 +59,5 @@
     var s = document.createElement('script'); s.type = 'module'; s.src = MAIN;
     s.onload = function () { setTimeout(function () { ov.remove(); }, 300); };
     document.head.appendChild(s);
-    if (VE && /[?&]tu=tn/.test(location.search)) {
-      var a = document.createElement('a'); a.href = VE; a.textContent = '‹ Góc trải nghiệm';
-      a.setAttribute('style', 'position:fixed;left:10px;bottom:10px;z-index:9999;padding:6px 14px;border-radius:999px;background:#fff8e8;color:#5a2e12;font:700 15px "Baloo 2",system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.35)');
-      document.body.appendChild(a);
-    }
   }).catch(function () { ov.firstChild.textContent = 'Chưa mở được trò chơi. Em tải lại trang thử nhé.'; });
 })();

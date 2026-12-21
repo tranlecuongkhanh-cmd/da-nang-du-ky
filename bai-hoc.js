@@ -60,6 +60,7 @@ var ITEMS = [];
     hdVe(m);
     seen[m.id] = 1; DNK.set(B.key + '-seen', seen);
     try { history.replaceState(null, '', '#' + m.id); } catch (e) {}
+    if (window.DNK_QL) DNK_QL.ghi();
     var i = L.indexOf(m), nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
     nb.hidden = i >= L.length - 1; nb.onclick = function () { open(L[i + 1].id); };
     pv.hidden = i <= 0; pv.onclick = function () { open(L[i - 1].id); };
@@ -234,6 +235,7 @@ var ITEMS = [];
     if (d.sb === 'full') fsB.click();
     if (d.sb === 'close' || d === 'dd-close') { if (dangFS()) fsB.click(); else location.href = 'chu-de.html'; }
   });
+  window.DNK_QL_MO = function (h) { open(h); };
   DNK.set('cd-gan', B.so || 1);
   veMenu(); open((location.hash || '').slice(1));
   if (gv() && /[?&]xem=kh/.test(location.search)) setView('kh');

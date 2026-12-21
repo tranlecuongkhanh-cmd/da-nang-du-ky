@@ -38,7 +38,7 @@ var DNK = (function () {
       '<div class="accmenu"><b>' + esc(p.ten || '') + '</b><small>' + (p.vaitro === 'gv' ? (p.kieu === 'thu' ? 'Giáo viên · dùng thử' : 'Giáo viên' + (p.email ? ' · ' + esc(p.email) : '')) : (p.lop ? 'Học sinh · Lớp ' + esc(p.lop.ten) + ' (' + esc(p.lop.ma) + ')' : 'Học sinh · học tự do')) + '</small><button type="button" class="out">Đăng xuất</button></div></div>'
       : '<a class="acclogin" href="index.html#dang-nhap">Đăng nhập</a>';
     var trang = (location.pathname.split('/').pop() || 'index.html'), ve = window.DNK_VE || VE[trang];
-    var nutVe = p && ve ? '<a class="ve" href="' + ve[0] + '">‹ ' + esc(ve[1]) + '</a>' : '';
+    var nutVe = p && trang !== 'sanh.html' && trang !== 'index.html' ? '<a class="ve" href="#" data-ql>‹ Quay lại</a>' : '';
     var h = '<header class="top"><a class="brand" href="index.html" title="Về trang chủ"><img src="mascot.webp" alt=""><span>Đà Nẵng<b>Du Ký</b></span></a>' + nutVe + '<span class="sp"></span>' + acc + '</header>';
     (box || document.body).insertAdjacentHTML('afterbegin', h);
     if (p && !window.DNK_TRANG_CHU && !box) thanhBen(p);
