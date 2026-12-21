@@ -112,7 +112,6 @@ body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: v
     <p class="khau">Khám phá quê hương – Kiến tạo tri thức</p>
     <p class="mota">Không gian học tập số tương tác dành cho học sinh và giáo viên.</p>
     <div class="btns" id="btns"></div>
-    <button type="button" class="thu-nhanh" id="thuNhanh">Trải nghiệm không cần đăng nhập</button>
   </div>
 </div>
 
@@ -179,8 +178,7 @@ var dn = document.getElementById('dn'), P = DNK.phien();
 function paintBtns() {
   var b = document.getElementById('btns');
   if (P) {
-    b.innerHTML = '<a class="bt hs" href="sanh.html">Bắt đầu →</a><span class="chao">Đang đăng nhập: <b>' + (P.vaitro === 'gv' ? 'Giáo viên' : 'Học sinh') + '</b> · <a id="outBtn">Đăng xuất</a></span>';
-    document.getElementById('outBtn').onclick = DNK.dangXuat;
+    b.innerHTML = '<a class="bt hs" href="sanh.html">Bắt đầu →</a>';
   } else {
     b.innerHTML = '<button class="bt hs" type="button" data-open="hs">' + HS_IC + 'Học sinh</button><button class="bt gv" type="button" data-open="gv">' + GV_IC + 'Giáo viên</button>';
     b.querySelectorAll('[data-open]').forEach(function (x) { x.onclick = function () { moDN(x.dataset.open); }; });
@@ -227,8 +225,6 @@ document.getElementById('gg').onclick = function () {
     .catch(function (x) { b.disabled = false; er.textContent = x && /popup-closed|cancelled/.test(x.code || '') ? 'Thầy cô đã đóng cửa sổ đăng nhập.' : 'Chưa đăng nhập được. Thầy cô kiểm tra mạng hoặc cho phép cửa sổ bật lên rồi thử lại.'; });
 };
 document.getElementById('thu').onclick = function () { vao({ vaitro: 'gv', kieu: 'thu', ten: 'Giáo viên (dùng thử)' }); };
-document.getElementById('thuNhanh').onclick = function () { if (DNK.phien()) location.href = 'sanh.html'; else vao({ vaitro: 'hs', kieu: 'tudo', ten: 'Học sinh tự do' }); };
-if (P) document.getElementById('thuNhanh').hidden = true;
 paintBtns();
 var qma = new URLSearchParams(location.search).get('ma');
 if (qma && !P) { moDN('hs'); dn.querySelector('.tabs2 [data-t=lop]').click(); document.getElementById('lMa').value = TK.chuan(qma); document.getElementById('lSo').focus(); }
