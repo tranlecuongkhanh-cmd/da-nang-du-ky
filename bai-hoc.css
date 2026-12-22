@@ -175,3 +175,18 @@ html[data-role="gv"] .tabs3 { display: flex; }
   .main.co-hoi > .frame { grid-row: 3; min-height: 260px; }
   .main.co-hoi > .hdp { grid-column: 1; grid-row: 4; border-left: 0; border-top: 1px solid var(--line); max-height: 42vh; overflow: auto; }
 }
+
+/* câu hỏi nhanh dạng la bàn */
+.hdp .lb { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 4px 0 10px; align-items: stretch; }
+.hdp .lb-g { display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1; background: #FFC72C; color: #173a63; font-weight: 800; font-size: .82rem; text-align: center; box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px #FFC72C; }
+.hdp .lb-o { border: 2px dashed #B9CBD3; background: #F6FAFB; border-radius: 10px; min-height: 62px; padding: 6px 4px; font: 700 .8rem/1.25 var(--font-b); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; }
+.hdp .lb-o small { font-size: .68rem; font-weight: 800; color: #1d7f86; text-transform: uppercase; letter-spacing: .03em; }
+.hdp .lb-o.co { border-style: solid; border-color: #1d7f86; background: #fff; }
+.hdp .lb-o.tren { background: #FFF4CF; border-color: #FFC72C; }
+.hdp .lb-o.dung { background: #E3F3E6; border-color: #7CC48C; }
+.hdp .lb-o.sai { background: #FDECEA; border-color: #F2A69B; }
+.hdp .lb-o em { font-style: normal; font-weight: 600; font-size: .68rem; color: #1d6b3a; }
+.hdp .lb-the { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.hdp .lb-the button { border: 1px solid #1d7f86; background: #fff; color: #173a63; border-radius: 999px; padding: 6px 11px; font: 700 .84rem var(--font-b); cursor: grab; }
+.hdp .lb-the button.chon { background: #FFC72C; border-color: #E0A800; }
+.hdp .kt { margin-top: 6px; border: 0; background: #1d7f86; color: #fff; border-radius: 999px; padding: 8px 18px; font: 700 .92rem var(--font-b); cursor: pointer; }
