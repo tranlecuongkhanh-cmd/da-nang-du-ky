@@ -130,6 +130,7 @@ button { font: inherit; cursor: pointer; }
   .chuthich { font-size: 11px; } .bat-vung { font-size: 12px; } .cg i { width: 12px; height: 9px; } .ghi-anh { display: none; }
   .ngs { grid-template-columns: repeat(5, 1fr); } .ng .t { font-size: 10.5px; } .top h1 { font-size: 1.2rem; }
 }
+#mapbox.phong #map { cursor: grab; touch-action: none; } #mapbox.dang-keo #map { cursor: grabbing; }
 </style>
 <script src="../quay-lai.js"></script>
 </head>
@@ -208,6 +209,26 @@ function datThe() {
 }
 window.addEventListener('resize', datThe);
 function thuNho(ngay) { diToi(VB0.slice(), ngay ? 0 : 650); }
+/* kéo rê bản đồ khi đang phóng to để đi tới chấm khác */
+(function () {
+  var keo = null, vuaKeo = false;
+  MAP.addEventListener('pointerdown', function (e) {
+    if (zHien() < 1.05 || e.button > 0) return;
+    keo = { x: e.clientX, y: e.clientY, vb: vb.slice(), id: e.pointerId, di: false };
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!keo || e.pointerId !== keo.id) return;
+    var dx = e.clientX - keo.x, dy = e.clientY - keo.y;
+    if (!keo.di && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!keo.di) { keo.di = true; try { MAP.setPointerCapture(keo.id); } catch (er) {} $('#mapbox').classList.add('dang-keo'); if (hoatVB) { cancelAnimationFrame(hoatVB); hoatVB = null; } }
+    var r = MAP.getBoundingClientRect(), k = Math.max(keo.vb[2] / r.width, keo.vb[3] / r.height);
+    var x = Math.max(0, Math.min(1000 - keo.vb[2], keo.vb[0] - dx * k)), y = Math.max(0, Math.min(750 - keo.vb[3], keo.vb[1] - dy * k));
+    datVB([x, y, keo.vb[2], keo.vb[3]]); datThe();
+  });
+  function tha(e) { if (!keo || (e && e.pointerId !== keo.id)) return; vuaKeo = keo.di; keo = null; $('#mapbox').classList.remove('dang-keo'); if (vuaKeo) setTimeout(function () { vuaKeo = false; }, 0); }
+  window.addEventListener('pointerup', tha); window.addEventListener('pointercancel', tha);
+  MAP.addEventListener('click', function (e) { if (vuaKeo) { e.stopPropagation(); e.preventDefault(); vuaKeo = false; } }, true);
+})();
 $('#xemCa').onclick = function () { dongThe(); thuNho(); };
 
 /* ================= PHẦN 1: KHÁM PHÁ ================= */
