@@ -108,6 +108,16 @@
     .title h1 { font-size: 18px; }
     .hint { top: auto; bottom: 100px; white-space: nowrap; font-size: 12px; }
   }
+  /* ===== Điện thoại: nút một hàng vuốt ngang, chú giải thu gọn sẵn (máy tính giữ nguyên) ===== */
+  @media (max-width: 820px) {
+    .bar { left: 10px; right: 10px; top: 10px; gap: 6px; }
+    .title { padding: 6px 12px; } .title h1 { font-size: 14px; }
+    .tools { flex-wrap: nowrap; overflow-x: auto; gap: 6px; width: 100%; padding-bottom: 4px; scrollbar-width: none; margin-left: 0; justify-content: flex-start; }
+    .tools::-webkit-scrollbar { display: none; }
+    .tools button { flex: 0 0 auto; font-size: 12px; padding: 7px 11px; white-space: nowrap; }
+    .legend { left: 10px; top: auto; bottom: 10px; width: 180px; }
+    .hint { display: none; }
+  }
 </style>
 <script src="../quay-lai.js"></script>
 </head>
@@ -4026,5 +4036,6 @@ void main() {
   });
 })();
 </script>
+<script>try { if (matchMedia('(max-width: 820px)').matches) { var lgd = document.getElementById('legend'); if (lgd) lgd.classList.add('mini'); } } catch (e) {}</script>
 </body>
 </html>

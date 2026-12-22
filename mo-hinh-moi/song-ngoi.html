@@ -46,6 +46,20 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Be Vietnam
 .load { position: absolute; inset: 0; display: grid; place-items: center; background: #cfe7ee; color: var(--teal); font: 700 1.2rem "Baloo 2", sans-serif; z-index: 7; }
 .hint { position: absolute; left: 14px; top: 62px; color: var(--teal); background: rgba(255,255,255,.85); border-radius: 10px; padding: 4px 10px; font-size: .8rem; z-index: 2; }
 @media (max-width: 760px) { .card { top: auto; bottom: 140px; left: 12px; right: 12px; width: auto; } .note, .hint { display: none; } }
+/* Điện thoại: một hàng nút vuốt ngang, ẩn nhãn phụ, khung thông tin không đè phụ đề (máy tính giữ nguyên) */
+@media (max-width: 820px) {
+  .top { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; left: 8px; right: 8px; top: 8px; gap: 6px; }
+  .top::-webkit-scrollbar { display: none; }
+  .top > * { flex: 0 0 auto; }
+  .lbl { font-size: .72rem; padding: 1px 6px; }
+  .lbl.big { font-size: .95rem; }
+  .lbl.ndt, .lbl.basin { display: none; }
+  .card { top: 52px; bottom: auto; left: 8px; right: 8px; width: auto; max-height: 38%; overflow: auto; padding: 10px 12px; }
+  .sub { bottom: 66px; width: 94%; font-size: .9rem; padding: 6px 10px; }
+  .credit { pointer-events: auto; cursor: pointer; font-size: 0; top: 48px; bottom: auto; right: 8px; padding: 2px 7px; }
+  .credit::before { content: 'ⓘ Nguồn'; font-size: .68rem; }
+  .credit.mo { font-size: .62rem; max-width: 80%; } .credit.mo::before { content: ''; }
+}
 </style>
 <script type="importmap">{ "imports": { "three": "../lib/three.module.min.js" } }</script>
 <script src="../quay-lai.js"></script>
@@ -56,7 +70,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Be Vietnam
 <div class="top"><h1>1.2.3 · Sông ngòi</h1><div class="parts" id="parts"></div></div>
 <div class="card hide" id="card"><b></b><p></p></div>
 <div class="hint">Kéo để xoay · cuộn để phóng to</div>
-<div class="credit">Sông ngòi, bờ biển: © Người đóng góp OpenStreetMap · Độ cao phóng đại · Quần đảo Hoàng Sa: khoảng cách tới bờ đã thu nhỏ</div>
+<div class="credit" onclick="this.classList.toggle('mo')">Sông ngòi, bờ biển: © Người đóng góp OpenStreetMap · Độ cao phóng đại · Quần đảo Hoàng Sa: khoảng cách tới bờ đã thu nhỏ</div>
 <div class="sub" id="sub"></div>
 <div class="start" id="start"><button type="button">▶ Xem mô hình</button></div>
 <div class="load" id="load">Đang dựng mô hình…</div>
@@ -262,7 +276,7 @@ const LB = [
   ['Lưu vực sông Vu Gia – Thu Bồn', -110, 105, 'basin', 30], ['Đầu nguồn sông Vu Gia', -217.9, 44.9, 'nguon', 6], ['Đầu nguồn sông Thu Bồn', -46.6, 159.7, 'nguon', 6], ['Quần đảo Hoàng Sa', 142, -36, 'dao', 6],
   ['Sông Vu Gia', -100, 33, 'river', 4, 'vugia'], ['Sông Thu Bồn', -31.6, 41.2, 'river', 4, 'thubon'], ['Sông Hàn', 14.8, -36.1, 'river', 3, 'han'],
   ['Sông Túy Loan', -30, -24, 'river phu', 3, 'tuyloan'], ['Sông Vĩnh Điện', 20.2, 5.9, 'river phu', 3, 'vinhdien'], ['Sông Yên', -5.8, -0.2, 'river phu', 3, 'yen'], ['Sông Cẩm Lệ', 9.1, -23.1, 'river phu', 3, 'camle']
-].map(([t, x, z, c, dy, rv]) => { const el = document.createElement('div'); el.className = 'lbl ' + c; el.textContent = t; document.getElementById('labels').appendChild(el);
+].map(([t, x, z, c, dy, rv]) => { const el = document.createElement('div'); el.className = 'lbl ' + c + (c ? '' : ' ndt'); el.textContent = t; document.getElementById('labels').appendChild(el);
   return { el, p: new THREE.Vector3(x, Math.max(0, H(x, z)) * 1.1 + dy, z), rv, place: !c.startsWith('river'), only: c.includes('phu') ? 'phu' : c.includes('nguon') ? 'nguon' : '' }; });
 
 /* ---------- kịch bản ---------- */

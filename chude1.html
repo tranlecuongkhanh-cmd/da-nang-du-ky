@@ -1081,6 +1081,19 @@
     .nav.menu-open .nav-links a.active::after { display: none; }
     .nav.menu-open .nav-links a.active { background: #FFF3C9; }
   }
+
+  /* ===== Điện thoại: khung thoại Rồng Nhỏ (chỉ màn hình hẹp, máy tính giữ nguyên) ===== */
+  @media (max-width: 820px) {
+    .talk { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 12px 4% 46px; overflow-y: auto; }
+    .talk-rong { height: auto; width: 92px; max-height: none; align-self: flex-start; margin-left: 8px; }
+    .talk-side { flex: 0 0 auto; width: 100%; gap: 12px; }
+    .talk-title { position: absolute; top: 18px; left: 120px; font-size: 1em; }
+    .talk-bub { font-size: 1.02em; min-height: 0; padding: .7em 1em; }
+    .talk-bub::before { left: 30px; top: -24px; border: 12px solid transparent; border-bottom: 20px solid var(--gold); }
+    .talk-bub::after { left: 33px; top: -16px; border: 9px solid transparent; border-bottom: 16px solid #fff; }
+    .talk-go { min-height: 0; }
+    .vd-menu .vmenu img { width: 64px; height: 64px; }
+  }
 </style>
 <script src="quay-lai.js"></script>
 </head>

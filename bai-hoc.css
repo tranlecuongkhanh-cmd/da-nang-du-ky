@@ -190,3 +190,17 @@ html[data-role="gv"] .tabs3 { display: flex; }
 .hdp .lb-the button { border: 1px solid #1d7f86; background: #fff; color: #173a63; border-radius: 999px; padding: 6px 11px; font: 700 .84rem var(--font-b); cursor: grab; }
 .hdp .lb-the button.chon { background: #FFC72C; border-color: #E0A800; }
 .hdp .kt { margin-top: 6px; border: 0; background: #1d7f86; color: #fff; border-radius: 999px; padding: 8px 18px; font: 700 .92rem var(--font-b); cursor: pointer; }
+
+/* ===== Điện thoại: thu gọn thanh trên cùng để khung bài học rộng hơn (máy tính giữ nguyên) ===== */
+@media (max-width: 820px) {
+  body .top { padding: 6px 10px; gap: 8px; }
+  body .brand img { width: 34px; height: 34px; }
+  body .brand span { font-size: 1rem; }
+  body .top .ve { padding: 5px 11px; font-size: .8rem; margin-left: 6px; }
+  .tabs3 { gap: 4px; }
+  .tabs3 button { padding: 6px 10px; font-size: .8rem; }
+  .mhead { min-height: 40px; padding: 4px 8px; }
+  .mhead h1 { font-size: .98rem; }
+  .hdbar { padding: 4px 8px; font-size: .8rem; }
+  .hdbar button { font-size: .8rem; padding: 5px 10px; }
+}
