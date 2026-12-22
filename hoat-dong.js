@@ -6,7 +6,6 @@
    Mục nào không cần hoạt động thì không khai báo. */
 var HDNG = {
   /* Chủ đề 1 */
-  'ban-do-vn': { r: 'Đà Nẵng nằm ở miền nào của nước ta? Em hãy tìm trên bản đồ nhé!', q: 'Phía đông thành phố Đà Nẵng giáp với đâu?', o: ['Nước Lào', 'Biển Đông', 'Tỉnh Quảng Ngãi'], a: 1, nho: 'Đà Nẵng nằm ở khu vực Nam Trung Bộ, phía đông giáp Biển Đông.', tv: '1-1' },
   '1-1': { xem: { t: 32.5, den: 49 }, r: 'Xem video: Đà Nẵng giáp với những nơi nào ở bốn phía?', q: 'Phía tây Đà Nẵng giáp với đâu?', o: ['Thành phố Huế', 'Biển Đông', 'Nước CHDCND Lào'], a: 2, nho: 'Đà Nẵng giáp Huế (bắc), Lào (tây), Quảng Ngãi (nam), Biển Đông (đông); là đầu mối giao thông quan trọng của miền Trung.', tv: '1-1' },
   '1-2-1': { xem: { diaHinh: 1 }, r: 'Khi xoay sa bàn từ tây sang đông, em thấy độ cao thay đổi thế nào?', q: 'Địa hình Đà Nẵng thấp dần theo hướng nào?', o: ['Từ tây sang đông', 'Từ đông sang tây', 'Từ nam ra bắc'], a: 0, nho: 'Địa hình đa dạng, thấp dần từ tây sang đông: núi cao – trung du – đồng bằng ven biển.', tv: '1-2-1' },
   '1-2-2': { r: 'Ở Đà Nẵng, tháng nào hay có bão? Em xem sa bàn để tìm câu trả lời nhé!', q: 'Khí hậu Đà Nẵng chia thành mấy mùa rõ rệt?', o: ['Bốn mùa: xuân, hạ, thu, đông', 'Hai mùa: mùa mưa và mùa khô', 'Một mùa nóng quanh năm'], a: 1, nho: 'Khí hậu nhiệt đới gió mùa, nóng quanh năm, có mùa mưa và mùa khô.', tv: '1-2-2' },
