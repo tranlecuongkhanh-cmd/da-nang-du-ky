@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thuyền rồng về đích</title>
+<!-- Hình thuyền rồng: lấy từ sách lật 3D (dựng từ ảnh cô cung cấp) -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -11,13 +12,13 @@ body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color:#17324d;
 #top{padding:10px 16px 0;text-align:center}
 #top h1{font-size:clamp(18px,2.6vw,26px);color:#8e2a1e}
 #top p{font-size:14px;color:#5b6b7a;margin-top:2px}
-#song{position:relative;height:64px;margin:8px 16px 0;border-radius:14px;background:linear-gradient(#5cc1e8,#2f8fc4);overflow:hidden;flex:0 0 auto}
+#song{--bw:clamp(110px,18vw,170px);position:relative;height:78px;margin:8px 16px 0;border-radius:14px;background:linear-gradient(#5cc1e8,#2f8fc4);overflow:hidden;flex:0 0 auto}
 #song::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.25) 34px 54px);background-size:88px 100%;animation:song 2.4s linear infinite;mask:linear-gradient(transparent 55%,#000 56%,#000 62%,transparent 63%,transparent 78%,#000 79%,#000 84%,transparent 85%)}
 @keyframes song{to{background-position:-88px 0}}
 .moc{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);transform:translateX(-50%)}
 .moc.qua{background:#ffd23f}
 #dich{position:absolute;right:10px;top:6px;font-size:26px}
-#thuyen{position:absolute;left:2%;top:10px;width:96px;transition:left .9s cubic-bezier(.3,1.4,.5,1)}
+#thuyen{position:absolute;left:6px;top:24px;width:clamp(110px,18vw,170px);transition:left .9s cubic-bezier(.3,1.4,.5,1)}
 #thuyen.cheo{animation:cheo .35s ease-in-out 3}
 @keyframes cheo{50%{transform:translateY(-4px) rotate(-3deg)}}
 #giua{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px 4px}
@@ -44,15 +45,7 @@ canvas{position:absolute;inset:0;pointer-events:none;z-index:4}
 </head>
 <body>
 <div id="top"><h1>🚣 Thuyền rồng về đích</h1><p>Nhìn ảnh, chọn đúng tên để thuyền chèo tới đích!</p></div>
-<div id="song"><span id="dich">🏁</span><svg id="thuyen" viewBox="0 0 120 50" aria-hidden="true">
-<path d="M6 30 Q60 46 108 30 L102 38 Q60 50 12 38 Z" fill="#c0392b"/>
-<path d="M8 30 Q60 42 106 30" stroke="#ffd23f" stroke-width="3" fill="none"/>
-<path d="M104 31 Q112 18 106 10 Q116 12 118 20 Q120 28 110 32 Z" fill="#2e9b4f"/>
-<circle cx="112" cy="16" r="1.8" fill="#fff"/>
-<path d="M8 31 Q0 24 4 18 Q8 26 14 30 Z" fill="#2e9b4f"/>
-<g fill="#ffd23f"><circle cx="34" cy="26" r="4"/><circle cx="52" cy="28" r="4"/><circle cx="70" cy="28" r="4"/><circle cx="88" cy="26" r="4"/></g>
-<g stroke="#8a5a2b" stroke-width="2.5"><line x1="34" y1="28" x2="26" y2="44"/><line x1="52" y1="30" x2="44" y2="46"/><line x1="70" y1="30" x2="62" y2="46"/><line x1="88" y1="28" x2="80" y2="44"/></g>
-</svg></div>
+<div id="song"><span id="dich">🏁</span><img id="thuyen" src="thuyen-rong.webp" alt=""></div>
 <div id="giua"><div id="khung"><img id="anh" alt=""><div id="nguon"></div></div></div>
 <div id="hoi">Đây là lễ hội hay loại hình nghệ thuật nào?</div>
 <div id="nut"><button type="button"></button><button type="button"></button></div>
@@ -75,8 +68,8 @@ const N=5,$=id=>document.getElementById(id),btns=[...document.querySelectorAll('
 let luot,i,khoa,saiLan;
 const tron=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]];}return a;};
 DS.forEach(d=>{const im=new Image();im.src=A+d.anh;});
-function moc(){const s=$('song');s.querySelectorAll('.moc').forEach(e=>e.remove());for(let k=1;k<=N;k++){const m=document.createElement('span');m.className='moc'+(k<=i?' qua':'');m.style.left=(4+k*(84/N))+'%';s.appendChild(m);}}
-function dat(){$('thuyen').style.left=`calc(${2+i*(84/N)}% - ${i===N?40:0}px)`;}
+function moc(){const s=$('song');s.querySelectorAll('.moc').forEach(e=>e.remove());for(let k=1;k<=N;k++){const m=document.createElement('span');m.className='moc'+(k<=i?' qua':'');m.style.left=`calc((100% - var(--bw) - 48px)*${k/N} + var(--bw) + 6px)`;s.appendChild(m);}}
+function dat(){$('thuyen').style.left=`calc((100% - var(--bw) - 48px)*${i/N} + 6px)`;}
 function batDau(){luot=tron(DS).slice(0,N);i=0;$('het').classList.remove('hien');dung();moc();dat();hien();}
 function hien(){
  const d=luot[i];khoa=false;saiLan=0;
