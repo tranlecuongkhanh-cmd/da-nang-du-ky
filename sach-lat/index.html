@@ -262,25 +262,24 @@ IMAGE_CREDITS[0].push({title:'Hậu cảnh biển',note:'Minh họa AI biển, b
 const scenic=(cut,w,z,x=0)=>({cut,w,z,x,scenery:true});
 const point=(uv,t,p)=>({uv,t,p});
 SPREADS[0].L=[{...scenic('openSea',3.95,-1.96),heightScale:1.55},
- scenic('cauNguAltar',3.85,-1.6),
+ {...scenic('cauNguAltar',3.85,-1.6),dots:[point([.5,.47],'Di sản quốc gia','Lễ hội Cầu Ngư tại thành phố Đà Nẵng được công nhận là Di sản văn hóa phi vật thể quốc gia năm 2016.')]},
  {cut:'cauNguPeople',w:2.9,z:.12,dots:[
- point([.5,.57],'Nghi lễ Cầu Ngư','Ngư dân tổ chức lễ để bày tỏ lòng biết ơn cá Ông và cầu mong đi biển bình an, đánh bắt thuận lợi. Hình minh họa dựa theo ảnh lễ ven biển đã cung cấp.'),
+ point([.5,.57],'Nghi lễ Cầu Ngư','Ngư dân làm lễ tri ân cá Ông, cầu trời yên biển lặng, tàu thuyền ra khơi bình an, đánh bắt bội thu.'),
  point([.13,.6],'Lễ vật','Người dự lễ dâng lễ vật trong không khí trang nghiêm. Cách tổ chức và trang phục có thể khác nhau giữa các làng biển.')]}];
 SPREADS[0].R=[{...scenic('openSea',3.95,-1.96),heightScale:1.55},
  {cut:'baTraoPeople',w:3.85,z:.12,dots:[
- point([.52,.38],'Hò bả trạo','Diễn xướng dân gian gắn với cộng đồng ngư dân, thường xuất hiện trong lễ hội Cầu Ngư.'),
- point([.2,.7],'Mái chèo và nhịp hò','Các con trạo cầm mái chèo, phối hợp động tác và lời đáp theo người hò chính, thể hiện sự đồng lòng của người đi biển.')]}];
+ point([.52,.38],'Người hò chính','Hát bả trạo do các nghệ nhân đứng đầu đội (gọi là ông Tổng) lĩnh xướng, các con trạo hò đáp theo.'),
+ point([.2,.7],'Nắm chắc mái chèo','"Bả" nghĩa là nắm chắc, "trạo" là mái chèo. Đội hát có từ 12 con trạo trở lên, vừa hò vừa múa chèo như đưa thuyền vượt sóng.')]}];
 
 SPREADS[1].place='Những đội thuyền tranh tài trên sông';
 SPREADS[1].nR='Nhịp chèo ngày hội';
 SPREADS[1].cR='Cùng khám phá';
 SPREADS[1].L=[
  {...scenic('riverBridge',7.6,-1.98,2),sharedBackdrop:true},
- {cut:'coVuTrai',w:.8,x:-1.25,z:-1.72,dots:[point([.48,.44],'Cổ vũ bên bờ','Người dân đứng trên bờ, theo dõi và cổ vũ các đội đua. Mỗi lớp cảnh được đặt riêng để nhìn rõ dòng sông khi xoay sách.')]},
+ {cut:'coVuTrai',w:.8,x:-1.25,z:-1.72,dots:[point([.48,.44],'Đua thuyền trên sông Hàn','Giải đua thuyền truyền thống trên sông Hàn được tổ chức hằng năm vào dịp Quốc khánh 2/9. Hàng nghìn người dân và du khách đứng hai bên bờ cổ vũ.')]},
  {cut:'coVuPhai',w:.78,x:1.15,z:-1.72},
  {cut:'duaThuyen',w:3.75,z:.2,dots:[
- point([.48,.45],'Đội chèo','Các tay chèo phối hợp động tác và giữ nhịp để đưa thuyền tiến về phía trước.'),
- point([.88,.55],'Thuyền trên sông','Thuyền được đặt phía trên mặt nước nằm ngang. Khoảng nước thoáng giúp quan sát rõ các đội đang tranh tài.')]}];
+ point([.48,.45],'Đội chèo','Các tay chèo phối hợp động tác và giữ nhịp để đưa thuyền tiến về phía trước.')]}];
 SPREADS[1].R=[
  
  {cut:'coVuPhai',w:.72,x:1.18,z:-1.72},
@@ -297,23 +296,22 @@ IMAGE_CREDITS[1]=[
 SPREADS[2].title='Túy Loan và Mục đồng Phong Lệ';
 SPREADS[2].place='Rước sắc phong · Ngày hội trẻ chăn trâu';
 SPREADS[2].L=[scenic('bamboo',3.85,-2.05),
- {cut:'communalHall',w:3.85,z:-1.85,scenery:true,dots:[point([.5,.28],'Đình làng Túy Loan','Đình là nơi diễn ra lễ tế và tưởng nhớ tiền hiền.')]},
+ {cut:'communalHall',w:3.85,z:-1.85,scenery:true,dots:[point([.5,.28],'Đình làng Túy Loan','Đình làng Túy Loan là Di tích lịch sử – văn hóa cấp quốc gia (năm 1999), nơi tế lễ tưởng nhớ các vị tiền hiền lập làng.')]},
  {cut:'tuyLoanKieu',w:2.75,z:.35,dots:[
- point([.5,.33],'Rước sắc phong','Sắc phong là văn bản do vua ban. Đoàn rước đưa sắc từ nhà thờ tộc Đặng về đình Túy Loan để làm lễ an vị.'),
+ point([.5,.33],'Rước sắc phong','Vào mùng 10 tháng Giêng âm lịch, dân làng rước sắc phong (văn bản do vua ban) về đình để làm lễ.'),
  point([.15,.5],'Tri ân tiền hiền','Lễ hội tưởng nhớ công lao những người khai khẩn, lập làng thuộc năm tộc Đặng, Lâm, Nguyễn, Trần, Lê. Đây là điểm khác với ngày hội tôn vinh trẻ mục đồng ở Phong Lệ.')]}];
 SPREADS[2].R=[scenic('bamboo',3.85,-1.9),
  {cut:'mucDongRuoc',w:3.8,x:0,z:.25,dots:[
- point([.2,.5],'Trâu, người bạn của nhà nông','Mục đồng là trẻ chăn trâu. Trong Lễ Mục đồng làng Phong Lệ, con trâu được dắt đi cùng đoàn rước, gắn với đời sống ruộng đồng.'),
+ point([.2,.5],'Ba năm một lần','Mục đồng là trẻ chăn trâu. Lễ thường tổ chức sau vụ gặt lúa đông xuân, theo lệ ba năm một lần ("tam niên nhất lệ").'),
  point([.87,.42],'Rước Thần Nông','Lễ hội có nghi thức rước Thần Nông, vị thần bảo trợ nông nghiệp trong tín ngưỡng dân gian. Người dân cầu mong mùa màng tốt tươi.'),
  point([.66,.22],'Cờ hội','Cờ ngũ sắc tung bay dẫn đầu đoàn rước, tạo không khí rộn ràng của ngày hội làng.')]}];
-SPREADS[3].L=[scenic('bamboo',3.85,-2.03),scenic('baiChoiHuts',3.7,-1.25),
+SPREADS[3].L=[scenic('bamboo',3.85,-2.03),{...scenic('baiChoiHuts',3.7,-1.25),dots:[point([.85,.3],'Chòi tre','Người chơi ngồi trong các chòi tre dựng quanh sân, nghe trúng con bài của mình thì báo.')]},
  {cut:'baiChoiPeople',w:2.75,z:.35,dots:[
- point([.39,.32],'Người hiệu','Anh hiệu hoặc chị hiệu rút thẻ và hô hát gợi tên con bài. Người chơi lắng nghe, dò các con bài trên thẻ.'),
- point([.73,.64],'Người chơi bài chòi','Không gian hội chơi gồm các chòi tre, người hiệu và người chơi. Người chơi nghe câu hô để tìm con bài trùng với thẻ mình nhận.')]}];
-SPREADS[3].R=[scenic('theatreCurtains',3.8,-1.65),
- {cut:'tuongPeople',w:2.85,z:.3,dots:[
- point([.5,.47],'Áo, mão và điệu bộ','Trang phục sân khấu, mão đội đầu, hia và động tác cách điệu giúp người diễn thể hiện vai tuồng.'),
- point([.48,.2],'Mặt vẽ','Mảng màu và đường nét hóa trang gợi tính cách, dáng vẻ của nhân vật.'),
+ point([.39,.32],'Anh Hiệu, chị Hiệu','Anh Hiệu, chị Hiệu rút thẻ và hô hát câu thai để gợi tên con bài.'),
+ point([.73,.64],'Di sản của nhân loại','Năm 2017, Nghệ thuật Bài chòi Trung Bộ Việt Nam được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại.')]}];
+SPREADS[3].R=[{...scenic('theatreCurtains',3.8,-1.65),dots:[point([.5,.12],'Di sản quốc gia','Nghệ thuật tuồng xứ Quảng ở Đà Nẵng được công nhận là Di sản văn hóa phi vật thể quốc gia năm 2015.')]},
+ {cut:'tuongPeople',w:2.85,z:.3,dots:[,
+ point([.48,.2],'Hóa trang vẽ mặt','Diễn viên tuồng vẽ mặt nhiều màu. Màu sắc và đường nét gợi tính cách, dáng vẻ của nhân vật.'),
  point([.13,.7],'Trống chầu','Tiếng trống chầu nhận xét, tán thưởng lời hát và động tác theo quy ước biểu diễn.')]}];
 IMAGE_CREDITS[2][0].note='Trên trang sách: đoàn khiêng kiệu là hình minh họa tạo bằng AI (ChatGPT) do cô cung cấp; đình làng phía sau tách nền từ ảnh cô cung cấp. Hình đoàn rước trên bìa dùng cùng minh họa này. Minh họa AI 3D rước sắc phong và sân đình, tách thành lớp người và kiến trúc. Tham khảo tin, ảnh Ngọc Hà trên Báo Đà Nẵng. Không phải ảnh chụp hay mô hình đo đạc di tích.';
 IMAGE_CREDITS[2][1].note='Đoàn rước dắt trâu và kiệu Thần Nông: hình minh họa tạo bằng AI (ChatGPT) do cô cung cấp, không phải ảnh chụp tư liệu.';
@@ -321,8 +319,8 @@ IMAGE_CREDITS[2][1].links.push(['Báo Nhân Dân · Ảnh Anh Đào · Không gi
 
 SPREADS[4].L=[scenic('quanAmRocks',3.85,-2.1),
  {cut:'quanAmShrine',w:2.4,z:-1.25,x:.38,dots:[
- point([.50,.35],'Ngày chính lễ','Ngày chính lễ là 19 tháng Hai âm lịch, gắn với lễ vía Bồ Tát Quán Thế Âm.'),
- point([.77,.79],'Di sản quốc gia','Lễ hội được đưa vào Danh mục di sản văn hóa phi vật thể quốc gia ngày 03/02/2021, theo Quyết định 601/QĐ-BVHTTDL.')]},
+ point([.50,.35],'Ngày chính lễ','Lễ hội diễn ra từ ngày 17 đến 19 tháng 2 âm lịch; ngày chính là 19/2, ngày vía Bồ Tát Quán Thế Âm.'),
+ point([.77,.79],'Di sản quốc gia','Lễ hội Quán Thế Âm Ngũ Hành Sơn được công nhận là Di sản văn hóa phi vật thể quốc gia năm 2021.')]},
  {cut:'quanAmMonks',w:1.95,x:-.7,z:.52,dots:[
  point([.37,.45],'Ý nghĩa','Lễ hội gửi gắm ước nguyện bình an, khuyến khích lòng nhân ái và sự gắn kết cộng đồng.')]}
 ];
