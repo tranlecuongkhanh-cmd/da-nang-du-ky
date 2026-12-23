@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thuyền rồng về đích</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color:#17324d;background:linear-gradient(#fdf6e6,#f6ead0);display:flex;flex-direction:column;overflow:hidden}
+#top{padding:10px 16px 0;text-align:center}
+#top h1{font-size:clamp(18px,2.6vw,26px);color:#8e2a1e}
+#top p{font-size:14px;color:#5b6b7a;margin-top:2px}
+#song{position:relative;height:64px;margin:8px 16px 0;border-radius:14px;background:linear-gradient(#5cc1e8,#2f8fc4);overflow:hidden;flex:0 0 auto}
+#song::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.25) 34px 54px);background-size:88px 100%;animation:song 2.4s linear infinite;mask:linear-gradient(transparent 55%,#000 56%,#000 62%,transparent 63%,transparent 78%,#000 79%,#000 84%,transparent 85%)}
+@keyframes song{to{background-position:-88px 0}}
+.moc{position:absolute;top:6px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+.moc.qua{background:#ffd23f}
+#dich{position:absolute;right:10px;top:6px;font-size:26px}
+#thuyen{position:absolute;left:2%;top:10px;width:96px;transition:left .9s cubic-bezier(.3,1.4,.5,1)}
+#thuyen.cheo{animation:cheo .35s ease-in-out 3}
+@keyframes cheo{50%{transform:translateY(-4px) rotate(-3deg)}}
+#giua{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px 4px}
+#khung{position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;min-height:0}
+#anh{display:block;max-width:min(720px,100%);max-height:calc(100vh - 290px);min-height:120px;object-fit:contain;border-radius:14px;border:4px solid #fff;box-shadow:0 10px 28px -16px rgba(0,0,0,.5);background:#eee}
+#nguon{font-size:11px;color:#6b7785;margin-top:4px;text-align:center;max-width:720px}
+#hoi{font-weight:700;font-size:clamp(16px,2.2vw,20px);margin:6px 0 2px;text-align:center}
+#nut{display:flex;gap:14px;justify-content:center;padding:6px 16px 6px;flex-wrap:wrap}
+#nut button{min-width:min(260px,42vw);padding:14px 18px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:clamp(15px,2vw,18px);color:#fff;background:#1d5fa8;box-shadow:0 5px 0 #133f73;cursor:pointer;transition:transform .1s}
+#nut button:nth-child(2){background:#d4572a;box-shadow:0 5px 0 #8e2a1e}
+#nut button:active{transform:translateY(3px)}
+#nut button.dung{background:#2e9b4f!important;box-shadow:0 5px 0 #1d6b35!important}
+#nut button.sai{animation:rung .4s;opacity:.55}
+@keyframes rung{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#loi{min-height:24px;text-align:center;font-weight:700;padding-bottom:10px;font-size:15px}
+#loi.ok{color:#2e9b4f}#loi.no{color:#c0392b}
+#het{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(253,246,230,.82);text-align:center;padding:20px;z-index:5}
+#het.hien{display:flex}
+#het h2{font-size:clamp(24px,4vw,38px);color:#8e2a1e}
+#het p{font-size:17px;max-width:520px}
+#het button{padding:14px 30px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:18px;color:#fff;background:#1d5fa8;box-shadow:0 5px 0 #133f73;cursor:pointer}
+canvas{position:absolute;inset:0;pointer-events:none;z-index:4}
+</style>
+</head>
+<body>
+<div id="top"><h1>🚣 Thuyền rồng về đích</h1><p>Nhìn ảnh, chọn đúng tên để thuyền chèo tới đích!</p></div>
+<div id="song"><span id="dich">🏁</span><svg id="thuyen" viewBox="0 0 120 50" aria-hidden="true">
+<path d="M6 30 Q60 46 108 30 L102 38 Q60 50 12 38 Z" fill="#c0392b"/>
+<path d="M8 30 Q60 42 106 30" stroke="#ffd23f" stroke-width="3" fill="none"/>
+<path d="M104 31 Q112 18 106 10 Q116 12 118 20 Q120 28 110 32 Z" fill="#2e9b4f"/>
+<circle cx="112" cy="16" r="1.8" fill="#fff"/>
+<path d="M8 31 Q0 24 4 18 Q8 26 14 30 Z" fill="#2e9b4f"/>
+<g fill="#ffd23f"><circle cx="34" cy="26" r="4"/><circle cx="52" cy="28" r="4"/><circle cx="70" cy="28" r="4"/><circle cx="88" cy="26" r="4"/></g>
+<g stroke="#8a5a2b" stroke-width="2.5"><line x1="34" y1="28" x2="26" y2="44"/><line x1="52" y1="30" x2="44" y2="46"/><line x1="70" y1="30" x2="62" y2="46"/><line x1="88" y1="28" x2="80" y2="44"/></g>
+</svg></div>
+<div id="giua"><div id="khung"><img id="anh" alt=""><div id="nguon"></div></div></div>
+<div id="hoi">Đây là lễ hội hay loại hình nghệ thuật nào?</div>
+<div id="nut"><button type="button"></button><button type="button"></button></div>
+<div id="loi"></div>
+<div id="het"><h2>🎉 Về đích rồi!</h2><p id="khen"></p><button type="button" id="lai">Chơi lại</button></div>
+<canvas id="phao"></canvas>
+<script>
+const A='../anh-cd1/';
+const DS=[
+ {ten:'Lễ hội Cầu Ngư',anh:'lh-cn-le-cung.webp',nguon:'Cục Du lịch Quốc gia Việt Nam (vietnamtourism.gov.vn)',goi:'Lễ cúng cá Ông trên bãi biển.'},
+ {ten:'Lễ hội Đua thuyền',anh:'lh-dt-xuat-phat.webp',nguon:'Báo Tuổi Trẻ (tuoitre.vn, 2024)',goi:'Các đội thuyền tranh tài trên sông Hàn.'},
+ {ten:'Lễ hội đình làng Túy Loan',anh:'lh-tl-dinh.webp',nguon:'Cổng thông tin du lịch Đà Nẵng (danangfantasticity.com)',goi:'Dân làng tế lễ tại sân đình.'},
+ {ten:'Lễ hội Mục đồng',anh:'lh-md-dat-trau.webp',nguon:'Báo Nhân Dân (nhandan.vn)',goi:'Ngày hội của trẻ chăn trâu làng Phong Lệ.'},
+ {ten:'Lễ hội Quán Thế Âm',anh:'lh-qta-le-ruoc.webp',nguon:'Cổng thông tin du lịch Đà Nẵng (danangfantasticity.com)',goi:'Lễ rước ở Ngũ Hành Sơn.'},
+ {ten:'Hò bả trạo',anh:'lt-ba-trao.webp',nguon:'Báo Tiền Phong (tienphong.vn)',goi:'Các con trạo cầm mái chèo vừa hò vừa diễn.'},
+ {ten:'Bài chòi',anh:'lt-bc-toan-canh.webp',nguon:'Báo Công dân & Khuyến học, qua hoianworldheritage.org.vn',goi:'Chòi tre dựng quanh sân, anh Hiệu hô câu thai.'},
+ {ten:'Tuồng',anh:'lt-tuong-san-khau.webp',nguon:'Cổng thông tin du lịch Đà Nẵng (danangfantasticity.com)',goi:'Diễn viên vẽ mặt nhiều màu, vừa hát vừa múa.'}
+];
+const N=5,$=id=>document.getElementById(id),btns=[...document.querySelectorAll('#nut button')];
+let luot,i,khoa,saiLan;
+const tron=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]];}return a;};
+DS.forEach(d=>{const im=new Image();im.src=A+d.anh;});
+function moc(){const s=$('song');s.querySelectorAll('.moc').forEach(e=>e.remove());for(let k=1;k<=N;k++){const m=document.createElement('span');m.className='moc'+(k<=i?' qua':'');m.style.left=(4+k*(84/N))+'%';s.appendChild(m);}}
+function dat(){$('thuyen').style.left=`calc(${2+i*(84/N)}% - ${i===N?40:0}px)`;}
+function batDau(){luot=tron(DS).slice(0,N);i=0;$('het').classList.remove('hien');dung();moc();dat();hien();}
+function hien(){
+ const d=luot[i];khoa=false;saiLan=0;
+ $('anh').src=A+d.anh;$('anh').alt=d.ten;$('nguon').textContent='Ảnh: '+d.nguon;
+ const khac=tron(DS.filter(x=>x!==d))[0];
+ tron([d,khac]).forEach((x,k)=>{btns[k].textContent=x.ten;btns[k].className='';btns[k].disabled=false;btns[k].onclick=()=>chon(btns[k],x===d);});
+ $('loi').textContent=`Lượt ${i+1}/${N}`;$('loi').className='';
+}
+function chon(b,dungRoi){
+ if(khoa)return;
+ if(dungRoi){
+  khoa=true;b.classList.add('dung');btns.forEach(x=>x.disabled=true);
+  $('loi').textContent='Đúng rồi! '+luot[i].goi;$('loi').className='ok';
+  i++;moc();dat();const t=$('thuyen');t.classList.remove('cheo');void t.offsetWidth;t.classList.add('cheo');
+  setTimeout(()=>i<N?hien():xong(),1500);
+ }else{
+  b.classList.add('sai');b.disabled=true;saiLan++;
+  $('loi').textContent='Chưa đúng, em nhìn kỹ ảnh và chọn lại nhé!';$('loi').className='no';
+ }
+}
+function xong(){$('khen').textContent='Em đã nhận ra 5 lễ hội và loại hình nghệ thuật dân gian của Đà Nẵng. Giỏi lắm!';$('het').classList.add('hien');phao();}
+let raf;
+function phao(){
+ const c=$('phao'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let ps=[],t=0;
+ const mau=['#ffd23f','#e74c3c','#2e9b4f','#1d5fa8','#ff8c42','#c86dd7'];
+ function no(){const cx=c.width*(.15+Math.random()*.7),cy=c.height*(.15+Math.random()*.35),m=mau[Math.random()*mau.length|0];for(let k=0;k<46;k++){const a=k/46*Math.PI*2,v=2+Math.random()*3;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60+Math.random()*20,m});}}
+ (function ve(){x.clearRect(0,0,c.width,c.height);if(t%28===0&&t<200)no();t++;
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l--;x.globalAlpha=Math.max(0,p.l/70);x.fillStyle=p.m;x.beginPath();x.arc(p.x,p.y,2.6,0,7);x.fill();});
+  ps=ps.filter(p=>p.l>0);x.globalAlpha=1;if(t<320)raf=requestAnimationFrame(ve);else x.clearRect(0,0,c.width,c.height);})();
+}
+function dung(){cancelAnimationFrame(raf);const c=$('phao');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+$('lai').onclick=batDau;
+batDau();
+</script>
+</body>
+</html>
