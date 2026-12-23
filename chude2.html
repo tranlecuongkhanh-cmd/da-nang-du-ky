@@ -5600,19 +5600,15 @@ var LESSONS = [
 
   { id: '2-1', parent: 'kham-pha', code: '2.1.', label: 'Văn hoá truyền thống',
     images: [['lh-tung-tung', 'Điệu múa Tung tung - Da dá của người đồng bào Cơ Tu']], hero: true,
-    cardsOf: ['2-1-1', '2-1-2', '2-1-3', '2-1-4'] },
+    cardsOf: ['2-1-1', '2-1-3', '2-1-4'] },
 
   /* sách lật 3D lễ hội và nghệ thuật dân gian, Em có biết? (DIFF) */
-  { id: '2-1-1', parent: '2-1', code: '2.1.1.', label: 'Lễ hội truyền thống',
+  { id: '2-1-1', parent: '2-1', code: '2.1.1.', label: 'Một số lễ hội truyền thống và loại hình nghệ thuật dân gian',
     pages: [{ t: 'sach' }, { t: 'diff' }],
     know: { t: 'Lễ hội pháo hoa quốc tế Đà Nẵng (DIFF)', p: 'Bên cạnh các lễ hội truyền thống, ngày nay Đà Nẵng còn có Lễ hội pháo hoa quốc tế (DIFF) vào mùa hè bên bờ sông Hàn. Đây là lễ hội hiện đại, thu hút hàng triệu du khách trong và ngoài nước.' } },
 
-  /* 3 trang: bài chòi (bài học + nút mở mô hình 3D), tuồng, hò bả trạo */
-  { id: '2-1-2', parent: '2-1', code: '2.1.2.', label: 'Nghệ thuật diễn xướng dân gian',
-    pages: [{ t: 'bclesson' }, { t: 'art', a: 'tuong' }, { t: 'art', a: 'ho' }] },
-
-  { id: '2-1-3', parent: '2-1', code: '2.1.3.', label: 'Ẩm thực đặc sản', activity: 'c2-3d', scene: 'mam' },
-  { id: '2-1-4', parent: '2-1', code: '2.1.4.', label: 'Trang phục truyền thống', activity: 'c2-3d', scene: 'manocanh' },
+  { id: '2-1-3', parent: '2-1', code: '2.1.2.', label: 'Ẩm thực đặc sản', activity: 'c2-3d', scene: 'mam' },
+  { id: '2-1-4', parent: '2-1', code: '2.1.3.', label: 'Trang phục truyền thống', activity: 'c2-3d', scene: 'manocanh' },
 
   { id: '2-2', parent: 'kham-pha', code: '2.2.', label: 'Danh nhân và di tích lịch sử', activity: 'c2-museum' },
 
@@ -5660,7 +5656,7 @@ var PR = {
 var PR_LINK = {
   matchImg: ['Các lễ hội truyền thống ở Đà Nẵng', '2-1-1', 0],
   tf: ['Các lễ hội ở Đà Nẵng', '2-1-1', 0],
-  q4: ['Đồ vật của các loại hình diễn xướng dân gian', '2-1-2', 0],
+  q4: ['Đồ vật của các loại hình diễn xướng dân gian', '2-1-1', 0],
   q5: ['Mâm cỗ đặc sản xứ Quảng', '2-1-3', 0],
   q6: ['Trang phục truyền thống', '2-1-4', 0],
   matchText: ['Danh nhân quê hương', '2-2', 0],
@@ -6039,11 +6035,11 @@ var CDQ = (function () {
 
 /* ===== Trang tổng kết Chủ đề 2: kết quả theo từng bài ===== */
 // mỗi ý nhỏ của câu hỏi được nối với bài kiến thức của nó (mảng = theo thứ tự từng ý)
-var PR_MAP = { matchImg: '2-1-1', tf: '2-1-1', q4: '2-1-2', q5: '2-1-3', q6: '2-1-4', matchText: '2-2', q8: '2-2', q9: '2-2',
-  q10: ['2-1-4', '2-1-1', '2-2', '2-1-1', '2-1-2', '2-1-3', null], q11: ['2-1-1', '2-1-1', '2-1-2', '2-1-4', '2-1-3', '2-2'] };
+var PR_MAP = { matchImg: '2-1-1', tf: '2-1-1', q4: '2-1-1', q5: '2-1-3', q6: '2-1-4', matchText: '2-2', q8: '2-2', q9: '2-2',
+  q10: ['2-1-4', '2-1-1', '2-2', '2-1-1', '2-1-1', '2-1-3', null], q11: ['2-1-1', '2-1-1', '2-1-1', '2-1-4', '2-1-3', '2-2'] };
 var PR_SUB = { q10: function (k) { return k < 6 ? 'Hàng ' + (k + 1) + ' (' + ['Váy', 'Cầu Ngư', 'Điện Hải', 'Đua thuyền', 'Bài chòi', 'Mì Quảng'][k] + ')' : 'Từ khoá'; },
   q11: function (k) { return ['Tìm hiểu ý nghĩa lễ hội', 'Xả rác khi xem đua thuyền, pháo hoa', 'Học hát bài chòi, hô bả trạo', 'Chê trang phục truyền thống', 'Giới thiệu mì Quảng, gỏi cá Nam Ô', 'Leo trèo, viết vẽ lên tường đình'][k]; } };
-var PR_LES = ['2-1-1', '2-1-2', '2-1-3', '2-1-4', '2-2'];
+var PR_LES = ['2-1-1', '2-1-3', '2-1-4', '2-2'];
 function prResultsCD() {
   var sc = prScore(), pct = Math.round(sc.ok / sc.total * 100), nw = sc.total - sc.ok;
   var R0 = 54, C = 2 * Math.PI * R0, col = pct >= 70 ? '#2F8A4E' : pct >= 50 ? '#E9A800' : '#C2453A';
