@@ -157,7 +157,7 @@ var ITEMS = [];
     var dat = {};
     if (xong || o.dapAn) { if (d.kieu === 'noi') d.L.forEach(function (l) { dat[l[1]] = l[1]; }); else d.cau.forEach(function (c, i) { dat[i] = c[1]; }); }
     var thu = d.kieu === 'noi' ? d.R.map(function (r) { return r[0]; }).sort(function () { return Math.random() - .5; }) : [];
-    hdp.hidden = false; hdp.dataset.id = m.id; hdp.dataset.da = o.dapAn ? '1' : '0'; hdp.classList.remove('nhac');
+    hdp.hidden = false; hdp.dataset.id = m.id; hdp.dataset.da = o.dapAn ? '1' : '0'; hdp.classList.remove('nhac'); hdp.classList.add('rong');
     function luu(v) { if (gvMo) return; if (v === 1 || !XONG[m.id]) { XONG[m.id] = v; DNK.set(B.key + '-nv', XONG); } }
     function dungHet() {
       if (d.kieu === 'noi') return d.L.every(function (l) { return dat[l[1]] === l[1]; });
@@ -168,12 +168,13 @@ var ITEMS = [];
       var khoa = xem || xong || o.dapAn, h = '';
       if (d.kieu === 'noi') {
         var trong = thu.filter(function (k) { return !Object.keys(dat).some(function (p) { return dat[p] === k; }); });
-        h += '<div class="nd">' + d.L.map(function (l) {
-          var k = dat[l[1]], cls = 'nd-o' + (k ? ' co' : '') + (khoa ? (k === l[1] ? ' dung' : ' sai') : '') + (chonD.p === l[1] ? ' chon' : '');
-          return '<button type="button" class="' + cls + (l[2] ? ' coanh' : '') + '" data-p="' + l[1] + '">' + (l[2] ? '<img src="anh-cd1/' + l[2] + '.webp" alt="">' : '') + '<div><b>' + esc(l[0]) + '</b><span>' + (k ? esc(TEXT[k]) : esc(d.chon || 'Bấm để chọn…')) + '</span>' +
-            ((xem && k !== l[1]) ? '<em>Đúng: ' + esc(TEXT[l[1]]) + '</em>' : '') + '</div></button>';
-        }).join('') + '</div>';
-        if (!khoa && trong.length) h += '<div class="nd-the">' + trong.map(function (k) { return '<button type="button" data-k="' + k + '"' + (chon === k ? ' class="chon"' : '') + '>' + esc(TEXT[k]) + '</button>'; }).join('') + '</div>';
+        if (!khoa && trong.length) h += '<div class="nd-bank" role="group" aria-label="Các đáp án">' + trong.map(function (k) { return '<button type="button" data-k="' + k + '"' + (chon === k ? ' class="chon" aria-pressed="true"' : '') + '>' + esc(TEXT[k]) + '</button>'; }).join('') + '</div>';
+        h += '<ol class="nd' + (chon ? ' nd-cho' : '') + '">' + d.L.map(function (l) {
+          var k = dat[l[1]], cls = 'nd-o' + (khoa ? (k === l[1] ? ' dung' : ' sai') : '') + (chonD.p === l[1] ? ' chon' : '');
+          return '<li><button type="button" class="' + cls + '" data-p="' + l[1] + '">' + (l[2] ? '<img src="anh-cd1/' + l[2] + '.webp" alt="">' : '') +
+            '<span class="nd-t"><b>' + esc(l[0]) + '</b>' + (k ? '<span class="nd-v">' + esc(TEXT[k]) + '</span>' : '<span class="nd-c">Chọn</span>') +
+            ((xem && k !== l[1]) ? '<em>Đúng: ' + esc(TEXT[l[1]]) + '</em>' : '') + '</span></button></li>';
+        }).join('') + '</ol>';
       } else {
         h += '<div class="ds">' + d.cau.map(function (c, i) {
           var v = dat[i], kq = khoa ? (v === c[1] ? ' dung' : ' sai') : '';
@@ -217,6 +218,7 @@ var ITEMS = [];
     ve();
   }
   function hdHoi(m, lai) {
+    hdp.classList.remove('rong');
     if (HDN[m.id].kieu === 'laban') return hdLaBan(m, lai);
     if (HDN[m.id].kieu === 'noi' || HDN[m.id].kieu === 'dungsai') return hdKieu(m, lai);
     var d = HDN[m.id], xong = !!XONG[m.id] && !lai;
@@ -262,6 +264,7 @@ var ITEMS = [];
     var d = HDN[m.id]; if (!d) return;
     if (!hdp.hidden && hdp.dataset.id === m.id && hdp.dataset.da === (dapAn ? '1' : '0')) { hdp.hidden = true; return; }
     if (d.kieu === 'noi' || d.kieu === 'dungsai') { hdKieu(m, false, { gv: 1, dapAn: dapAn }); return; }
+    hdp.classList.remove('rong');
     hdp.dataset.id = m.id; hdp.dataset.da = dapAn ? '1' : '0'; hdp.hidden = false;
     hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕</button><div class="k">' + (dapAn ? 'Đáp án và ghi nhớ' : 'Sau khi khám phá · Câu hỏi nhanh') + '</div><p class="q">' + esc(d.q) + '</p><div class="op">' +
       d.o.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + String.fromCharCode(65 + i) + '. ' + esc(o) + '</button>'; }).join('') + '</div><div class="kq"></div>';
