@@ -23,7 +23,7 @@ var ITEMS = [];
     '<div class="sp"><button type="button" id="prevBtn">‹ <span>Trước</span></button><button type="button" id="nextBtn"><span>Tiếp</span> ›</button><button type="button" id="fsBtn">⛶ <span>Toàn màn hình</span></button></div></div>' +
     '<div class="hdbar" id="hdbar" hidden></div><div class="frame" id="frame"><div class="wait">Đang mở…</div></div><div class="hdp" id="hdp" hidden></div></section></div>');
   /* đưa thanh tab lên ngay dưới đầu trang */
-  var top = document.querySelector('.top'); if (top) top.after(document.getElementById('tabs3'), document.getElementById('lay'));
+  var top = document.querySelector('.top'); if (top) { top.after(document.getElementById('lay')); var spT = top.querySelector('.sp'); top.insertBefore(document.getElementById('tabs3'), spT); top.classList.add('top-bh'); }
 
   var side = document.getElementById('side'), frame = document.getElementById('frame'), LAY = document.getElementById('lay'), MAIN = document.getElementById('main');
   var VIEW = 'bg', TLI = 0, cur = null, seen = DNK.get(B.key + '-seen', {});
