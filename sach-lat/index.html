@@ -1015,6 +1015,11 @@ const MEDIA={
   4:{L:{am:'',video:'https://www.youtube.com/watch?v=aA0rHPcKzG8',youtubeId:'aA0rHPcKzG8',videoTitle:'Bài chòi Hội An - Sắc màu di sản',channel:'Thanh Binh QRT'},R:{am:'',video:'https://www.youtube.com/watch?v=YTH9Fvp03nE',youtubeId:'YTH9Fvp03nE',videoTitle:'GIỚI THIỆU NGHỆ THUẬT SÂN KHẤU TUỒNG | FES-Camp 4: Thang Âm Việt',channel:'FPT Student Experience Space'}},
   5:{L:{am:'',video:'https://www.youtube.com/watch?v=63FeH0qnT_0',youtubeId:'63FeH0qnT_0',videoTitle:'Đặc sắc Lễ vía Bồ tát Quán Thế Âm ở Đà Nẵng | THDT',channel:'Truyền Hình Đồng Tháp'},R:{am:'',video:''}}
 };
+/* Đổi thứ tự: Quán Thế Âm lên trang 4, Nghệ thuật dân gian xuống trang 5 */
+(function(){const a=4,b=5;const sw=(o,x,y)=>{if(!o)return;const t=o[x];o[x]=o[y];o[y]=t;};
+sw(SPREADS,a-1,b-1);sw(IMAGE_CREDITS,a-1,b-1);sw(ANH,String(a),String(b));sw(BTN,a,b);sw(INFO,String(a),String(b));sw(MEDIA,a,b);
+SPREADS[a-1].chip='Lễ hội 4';})();
+
 const amPlayer=new Audio();let amDang='';
 function baoNho(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(baoNho.h);baoNho.h=setTimeout(()=>el.classList.remove('show'),2600);}
 function pickNut(e){
