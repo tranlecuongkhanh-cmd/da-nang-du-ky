@@ -63,9 +63,18 @@ var ITEMS = [];
     seen[m.id] = 1; DNK.set(B.key + '-seen', seen);
     try { history.replaceState(null, '', '#' + m.id); } catch (e) {}
     if (window.DNK_QL) DNK_QL.ghi();
-    var i = L.indexOf(m), nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
-    nb.hidden = i >= L.length - 1; nb.onclick = function () { open(L[i + 1].id); };
-    pv.hidden = i <= 0; pv.onclick = function () { open(L[i - 1].id); };
+    TR = { i: 0, n: 1, nh: /[?&]nhung=1/.test(m.src || '') && VIEW === 'bg' }; capNut();
+  }
+  /* Nút Trước/Tiếp: lật trang trong mục nhúng (chude?nhung) trước, hết trang mới chuyển mục */
+  var TR = { i: 0, n: 1, nh: false };
+  function iframeMuc() { return frame.querySelector('iframe'); }
+  function capNut() {
+    if (!cur) return;
+    var L = list(), i = L.indexOf(cur), nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
+    var conSau = TR.nh && TR.i < TR.n - 1, conTruoc = TR.nh && TR.i > 0;
+    nb.hidden = i >= L.length - 1 && !conSau; pv.hidden = i <= 0 && !conTruoc;
+    nb.onclick = function () { if (TR.nh && TR.i < TR.n - 1) { var f = iframeMuc(); if (f) f.contentWindow.postMessage({ dnk: 'buoc', d: 1 }, '*'); } else if (i < L.length - 1) open(L[i + 1].id); };
+    pv.onclick = function () { if (TR.nh && TR.i > 0) { var f = iframeMuc(); if (f) f.contentWindow.postMessage({ dnk: 'buoc', d: -1 }, '*'); } else if (i > 0) open(L[i - 1].id); };
   }
   /* ---- Hoạt động học tập ngắn: trước – trong – sau khi khám phá ---- */
   var HDN = window.HDNG || {}, hdbar = document.getElementById('hdbar'), hdp = document.getElementById('hdp'), XONG = DNK.get(B.key + '-nv', {}), anBar = false;
@@ -321,8 +330,9 @@ var ITEMS = [];
   });
   window.addEventListener('message', function (e) {
     var d = e.data; if (!d) return;
-    if (d.dnk === 'next') buoc(1);
-    if (d.dnk === 'prev') buoc(-1);
+    if (d.dnk === 'trang') { TR.i = d.i; TR.n = d.n; capNut(); return; }
+    if (d.dnk === 'next') { if (d.ngoai) { TR.nh = false; } buoc(1); }
+    if (d.dnk === 'prev') { if (d.ngoai) { TR.nh = false; } buoc(-1); }
     if (d.dnk === 'go' && d.id) open(d.id);
     if (d.type === 'museum-practice' && gv()) open('luyen-tap');
     if (d.sb === 'full') fsB.click();
