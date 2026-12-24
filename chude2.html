@@ -1402,13 +1402,18 @@
 .q6 { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; }
 .q6tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; align-content: start; overflow: auto; padding: 4px; }
 .q6it { display: flex !important; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px !important; border-radius: 14px !important; background: #fff !important; border: 2px solid rgba(31,94,115,.18) !important; color: #23363C !important; font: 700 .86rem/1.2 'Be Vietnam Pro', sans-serif !important; text-align: center; cursor: grab; height: auto !important; }
-.q6it svg { width: 100%; height: 62px; } .q6it.sel { border-color: #E0A21B !important; box-shadow: 0 0 0 3px #FFC52966; }
+.q6it img { width: 100%; height: clamp(58px, 10.5vh, 92px); object-fit: contain; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(70,45,15,.22)); transition: transform .2s ease; } .q6it:hover img { transform: translateY(-2px) scale(1.05); } .q6it.sel { border-color: #E0A21B !important; box-shadow: 0 0 0 3px #FFC52966; }
 .q6it.bad { animation: c3shake .45s; border-color: #E53935 !important; }
-@keyframes c3shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .q6stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 0; }
-.q6m { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; border-radius: 18px; background: linear-gradient(#F3E9D6, #FFFDF7); border: 2px solid rgba(31,94,115,.15); min-height: 0; }
-.q6m svg { flex: 1; min-height: 0; width: 100%; } .q6m b { font: 800 1.05rem 'Baloo 2', sans-serif; color: #1F5E73; } .q6m small { color: #A06A00; font-weight: 700; }
+.q6m { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; border-radius: 18px; background: radial-gradient(90% 62% at 50% 38%, #FFFDF6, #F6ECD8 62%, #EBDCBF); border: 2px solid rgba(31,94,115,.15); min-height: 0; }
+.q6v { position: relative; flex: 1; min-height: 0; width: 100%; } .q6p, .q6p img, .q6v canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .q6p img { object-fit: contain; }
+.q6v canvas { opacity: 0; cursor: grab; touch-action: pan-y; border-radius: 12px; outline-offset: -2px; } .q6v canvas:active { cursor: grabbing; } .q6v.san canvas { opacity: 1; } .q6v.san .q6p { visibility: hidden; }
+.q6x { position: absolute; right: 2px; top: 2px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.8); color: #1F5E73; font: 600 .78rem/1.4 'Be Vietnam Pro', sans-serif; pointer-events: none; opacity: 0; transition: opacity .3s; } .q6v.san .q6x { opacity: 1; } .q6v.da-xoay .q6x { opacity: 0; } .q6m b { font: 800 1.05rem 'Baloo 2', sans-serif; color: #1F5E73; } .q6m small { color: #A06A00; font-weight: 700; }
 .q6m.target { border: 2px dashed #E0A21B; } .q6m.over { background: #FFF3C4; box-shadow: 0 0 0 3px #FFC529; }
+@keyframes c3shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (max-width: 900px) { .q6 { grid-template-columns: 1fr; grid-template-rows: auto minmax(300px, 1fr); overflow: auto; } .q6tray { overflow: visible; } .q6it img { height: 58px; } }
+@media (max-width: 600px) { .q6 { grid-template-rows: 116px minmax(190px, 1fr); gap: 8px; overflow: hidden; } .q6tray { display: flex; align-items: stretch; overflow-x: auto; } .q6it { flex: 0 0 92px; font-size: .78rem !important; touch-action: pan-x !important; } .q6x { display: none; } }
+@media (max-width: 600px) { .pr-foot { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; } .pr-foot .prfb { order: -1; flex: 1 0 100%; font-size: .85em; } }
 .q6w { animation: c3in .4s ease; }
 .q8 { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: center; }
 .q8 figure { margin: 0; } .q8 img { width: 100%; max-height: 44vh; object-fit: cover; border-radius: 16px; display: block; }
@@ -5720,45 +5725,39 @@ var CDQ = (function () {
   /* ---------- Câu 6: mặc trang phục cho ma-nơ-canh ---------- */
   var MAN = { cotu: 'Cô gái Cơ Tu', lao: 'Bô lão tế đình' };
   var IT = [
-    { k: 'dau', n: 'Dây buộc đầu', m: 'cotu', vb: '70 26 66 34', art: '<rect x="75" y="34" width="50" height="10" rx="5" fill="#B5372C"/><path d="M78 39h44" stroke="#F3EDE0" stroke-width="2" stroke-dasharray="4 3"/><path d="M124 38q8 6 6 20M126 40q12 4 8 18" stroke="#B5372C" stroke-width="4" fill="none" stroke-linecap="round"/>', note: 'Dây buộc đầu dệt thổ cẩm.' },
-    { k: 'co', n: 'Vòng cổ hạt cườm', m: 'cotu', vb: '78 74 44 36', art: (function () { var h = '', C = ['#fff', '#C0392B', '#2D5DA1', '#F2C14E']; for (var i = 0; i <= 12; i++) { var a = Math.PI * (i / 12), x = 100 - Math.cos(a) * 17, y = 80 + Math.sin(a) * 18; h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="' + C[i % 4] + '" stroke="#333" stroke-width=".6"/>'; } return h; })(), note: 'Vòng cổ hạt cườm nhiều màu sắc rực rỡ.' },
-    { k: 'vay', n: 'Váy dài (Cơđơ ớch)', m: 'cotu', vb: '58 146 84 172', art: '<path d="M73 152h54l9 160H64z" fill="#1E1A24"/><rect x="66" y="270" width="68" height="8" fill="#B5372C"/><rect x="65" y="284" width="70" height="3" fill="#F3EDE0"/><path d="M68 296l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" stroke="#F3EDE0" stroke-width="2" fill="none"/><rect x="72" y="200" width="56" height="4" fill="#B5372C"/>', note: 'Váy dài khoảng 6 m, dệt nhiều hoa văn hình học.' },
-    { k: 'that', n: 'Dây thắt váy', m: 'cotu', vb: '62 140 76 50', art: '<rect x="70" y="146" width="60" height="11" rx="3" fill="#B5372C"/><path d="M72 151h56" stroke="#F2C14E" stroke-width="2" stroke-dasharray="3 3"/><path d="M76 157l-4 26M80 157l0 28M84 157l4 24" stroke="#2D5DA1" stroke-width="3" stroke-linecap="round"/><path d="M78 157l-1 27" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/>', note: 'Dây thắt váy giữ váy không bị tuột, hai đầu có tua nhiều màu.' },
-    { k: 'tay', n: 'Vòng tay mã não', m: 'cotu', vb: '36 170 28 24', art: '<ellipse cx="50" cy="181" rx="10" ry="5" fill="none" stroke="#D2551E" stroke-width="5"/><ellipse cx="150" cy="181" rx="10" ry="5" fill="none" stroke="#D2551E" stroke-width="5"/>', note: 'Vòng tay mã não là vật trang sức quý.' },
-    { k: 'thung', n: 'Áo thụng', m: 'lao', vb: '30 80 140 232', art: '<path d="M78 84h44l30 24 14 70-22 6-10-40v228H66V144l-10 40-22-6 14-70z" fill="#A3261C"/><path d="M100 86v220" stroke="#D9A845" stroke-width="3"/><path d="M66 300h68" stroke="#D9A845" stroke-width="6"/><path d="M34 176l22 6M166 176l-22 6" stroke="#D9A845" stroke-width="5"/>', note: 'Áo thụng dài, viền hoa văn, mặc khi tế lễ ở đình.' },
-    { k: 'khan', n: 'Khăn đóng', m: 'lao', vb: '72 16 56 38', art: '<path d="M76 46q24 -10 48 0l-2 -18q-22 -12 -44 0z" fill="#1B1B22"/><path d="M78 40q22 -8 44 0M78 33q22 -8 44 0" stroke="#3A3A48" stroke-width="2" fill="none"/>', note: 'Khăn đóng quấn gọn trên đầu.' },
-    { k: 'aodai', n: 'Tà áo dài', m: null, vb: '40 80 120 232', art: '<path d="M84 84h32l22 22 10 70-16 4-8-36v164h-56V144l-8 36-16-4 10-70z" fill="#2E7FA3"/><path d="M100 86v220" stroke="#BFE3F0" stroke-width="2"/>', why: 'Tà áo dài là trang phục của người Kinh, không thuộc hai bộ trang phục này.' },
-    { k: 'khien', n: 'Khiên', m: null, vb: '60 60 80 90', art: '<ellipse cx="100" cy="105" rx="34" ry="42" fill="#7A4A1C" stroke="#4A2E18" stroke-width="5"/><path d="M100 66v78M70 105h60" stroke="#D9A845" stroke-width="4"/>', why: 'Khiên là đạo cụ của nam giới Cơ Tu khi múa Tung tung, không phải đồ để mặc.' },
-    { k: 'giao', n: 'Giáo', m: null, vb: '80 10 40 190', art: '<path d="M100 20l8 26h-16z" fill="#9AA6A8"/><rect x="97" y="46" width="6" height="150" fill="#7A4A1C"/><path d="M93 50h14" stroke="#B5372C" stroke-width="4"/>', why: 'Giáo là đạo cụ của nam giới Cơ Tu khi múa, không phải đồ để mặc.' }
+    { k: 'dau', n: 'Dây buộc đầu', m: 'cotu', note: 'Dây buộc đầu dệt thổ cẩm.' },
+    { k: 'co', n: 'Vòng cổ hạt cườm', m: 'cotu', note: 'Vòng cổ hạt cườm nhiều màu sắc rực rỡ.' },
+    { k: 'vay', n: 'Váy dài (Cơđơ ớch)', m: 'cotu', note: 'Váy dài khoảng 6 m, dệt nhiều hoa văn hình học.' },
+    { k: 'that', n: 'Dây thắt váy', m: 'cotu', note: 'Dây thắt váy giữ váy không bị tuột, hai đầu có tua nhiều màu.' },
+    { k: 'tay', n: 'Vòng tay mã não', m: 'cotu', note: 'Vòng tay mã não là vật trang sức quý.' },
+    { k: 'thung', n: 'Áo thụng', m: 'lao', note: 'Áo thụng dài, viền hoa văn, mặc khi tế lễ ở đình.' },
+    { k: 'khan', n: 'Khăn đóng', m: 'lao', note: 'Khăn đóng quấn gọn trên đầu.' },
+    { k: 'aodai', n: 'Tà áo dài', m: null, why: 'Tà áo dài là trang phục của người Kinh, không thuộc hai bộ trang phục này.' },
+    { k: 'khien', n: 'Khiên', m: null, why: 'Khiên là đạo cụ của nam giới Cơ Tu khi múa Tung tung, không phải đồ để mặc.' },
+    { k: 'giao', n: 'Giáo', m: null, why: 'Giáo là đạo cụ của nam giới Cơ Tu khi múa, không phải đồ để mặc.' }
   ];
   var ITk = {}; IT.forEach(function (x) { ITk[x.k] = x; });
   var NEED = IT.filter(function (x) { return x.m; }).length;
-  function body(m) {
-    var sk = '#E9D9BF', ln = '#C9B48F';
-    return '<path d="M64 88q36 -12 72 0l-2 66q-4 8 -6 34H72q-2 -26 -6 -34z" fill="' + sk + '" stroke="' + ln + '" stroke-width="2"/>' +
-      '<path d="M66 92L48 186M134 92l18 94" stroke="' + sk + '" stroke-width="14" stroke-linecap="round"/>' +
-      '<path d="M86 186l-2 130M114 186l2 130" stroke="' + sk + '" stroke-width="18" stroke-linecap="round"/>' +
-      '<rect x="92" y="64" width="16" height="22" fill="' + sk + '"/><ellipse cx="100" cy="46" rx="22" ry="25" fill="' + sk + '" stroke="' + ln + '" stroke-width="2"/>' +
-      '<rect x="96" y="318" width="8" height="18" fill="#8A6A44"/><ellipse cx="100" cy="340" rx="44" ry="8" fill="#6B4426"/>';
-  }
+  // đồ họa 3D dựng bằng Blender, ảnh ở thư mục anh/, mô hình xoay được ở du-lieu/
+  var TP = 'tro-choi/trang-phuc/anh/', TP_LOP = { cotu: ['vay', 'that', 'co', 'tay', 'dau'], lao: ['thung', 'khan'] };
+  function q6Gan(root, on) { if (window.TrangPhuc) TrangPhuc.gan(root, on); }
   Q.q6 = {
     html: function (S, head) {
       var s = st('q6', function () { return { on: {}, bad: {}, msg: null, order: shuffle(IT.map(function (x) { return x.k; })) }; });
       var man = function (m) {
-        var worn = IT.filter(function (x) { return x.m === m && s.on[x.k]; });
-        worn.sort(function (a, b) { return (a.k === 'thung' || a.k === 'vay') ? -1 : (b.k === 'thung' || b.k === 'vay') ? 1 : 0; });
-        return '<div class="q6m drop" data-m="' + m + '"><svg viewBox="0 0 200 352" aria-label="Ma-nơ-canh ' + MAN[m] + '">' + body(m) + worn.map(function (x) { return '<g class="q6w">' + x.art + '</g>'; }).join('') + '</svg><b>' + MAN[m] + '</b><small>' + IT.filter(function (x) { return x.m === m && s.on[x.k]; }).length + '/' + IT.filter(function (x) { return x.m === m; }).length + ' món</small></div>';
+        var lop = ['man'].concat(TP_LOP[m].filter(function (k) { return s.on[k]; }));
+        return '<div class="q6m drop" data-m="' + m + '"><div class="q6v" data-v="' + m + '" data-ten="Ma-nơ-canh ' + MAN[m] + '"><div class="q6p">' + lop.map(function (k) { return '<img src="' + TP + 'lop-' + m + '-' + k + '.webp" alt="" draggable="false">'; }).join('') + '</div><i class="q6x" aria-hidden="true">⟲ Kéo để xoay</i></div><b>' + MAN[m] + '</b><small>' + IT.filter(function (x) { return x.m === m && s.on[x.k]; }).length + '/' + IT.filter(function (x) { return x.m === m; }).length + ' món</small></div>';
       };
       var left = s.order.filter(function (k) { return !s.on[k]; });
       var done = Object.keys(s.on).length === NEED;
       return head('Em hãy kéo từng món đồ mặc lên đúng ma-nơ-canh. Cẩn thận, trong khay có món không thuộc hai bộ trang phục này!') +
-        '<div class="q6"><div class="q6tray">' + left.map(function (k) { var x = ITk[k]; return '<button type="button" class="q6it prchip' + (s.shake === k ? ' bad' : '') + '" data-id="' + k + '"><svg viewBox="' + x.vb + '">' + x.art + '</svg><span>' + E(x.n) + '</span></button>'; }).join('') + '</div>' +
+        '<div class="q6"><div class="q6tray">' + left.map(function (k) { var x = ITk[k]; return '<button type="button" class="q6it prchip' + (s.shake === k ? ' bad' : '') + '" data-id="' + k + '"><img src="' + TP + k + '.webp" alt="" draggable="false"><span>' + E(x.n) + '</span></button>'; }).join('') + '</div>' +
         '<div class="q6stage">' + man('cotu') + man('lao') + '</div></div>' +
         (done ? say(s.wrongN ? 'no' : 'ok', s.wrongN ? 'Em đã mặc xong hai bộ trang phục! Lần sau em cẩn thận hơn để không đặt nhầm nhé.' : 'Tuyệt vời! Em mặc đúng hết hai bộ trang phục ngay từ đầu.') :
           s.msg ? say(s.msg[0], s.msg[1]) : say('', 'Kéo món đồ thả lên ma-nơ-canh (hoặc bấm chọn món đồ rồi bấm vào ma-nơ-canh).'));
     },
     init: function (root, rr) {
-      var s = pr.a.q6; s.shake = null;
+      var s = pr.a.q6; s.shake = null; q6Gan(root, s.on);
       prDrag(root, '.q6it', '.q6m', function (c, d) {
         var x = ITk[c.dataset.id], m = d.dataset.m;
         if (x.m === m) { s.on[x.k] = 1; s.msg = ['ok', '✓ ' + x.n + ': ' + x.note]; }
@@ -8119,6 +8118,7 @@ html.che-do-choi body { overflow: hidden; background: #FBF4E6; }
 html.che-do-choi #choi .bc-rieng { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border-radius: 0; box-shadow: none; display: block; }
 html.che-do-choi #choi .bc-rieng .c2-sb { height: 100%; overflow: auto; }
 </style>
+<script src="tro-choi/trang-phuc/js/ma-no-canh-3d.js" defer></script>
 <script src="nhung.js"></script>
 </body>
 </html>
