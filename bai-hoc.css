@@ -217,3 +217,29 @@ html[data-role="gv"] .tabs3 { display: flex; }
   .top.top-bh .tabs3 { order: 9; flex-basis: 100%; margin: 0; overflow-x: auto; }
   .top.top-bh .tabs3 button { white-space: nowrap; }
 }
+
+/* Câu hỏi nhanh dạng nối và đúng/sai */
+.hdp .nd { display: grid; gap: 6px; margin-bottom: 8px; }
+.hdp .nd-o { text-align: left; border: 2px dashed #B9CBD3; background: #F6FAFB; border-radius: 10px; padding: 7px 10px; cursor: pointer; display: grid; gap: 2px; font: 500 .88rem/1.35 var(--font-b); color: var(--ink); }
+.hdp .nd-o > div { display: grid; gap: 2px; }
+.hdp .nd-o.coanh { grid-template-columns: 54px 1fr; align-items: center; gap: 10px; }
+.hdp .nd-o img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+.hdp .nd-o b { color: var(--teal); font-size: .92rem; }
+.hdp .nd-o span { color: var(--muted); }
+.hdp .nd-o.co { border-style: solid; border-color: #1d7f86; background: #fff; }
+.hdp .nd-o.co span { color: var(--ink); }
+.hdp .nd-o.chon { border-color: var(--sun-deep, #E0A800); box-shadow: 0 0 0 3px rgba(255,197,41,.4); }
+.hdp .nd-o.dung { border-color: #7CC48C; background: #E3F3E6; }
+.hdp .nd-o.sai { border-color: #F2A69B; background: #FDECEA; }
+.hdp .nd-o em, .hdp .ds-r em { display: block; font-style: normal; color: #1d6b3a; font-weight: 700; font-size: .82rem; }
+.hdp .nd-the { display: grid; gap: 6px; margin-bottom: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+.hdp .nd-the button { text-align: left; border: 1px solid var(--line); background: #FFF8E1; border-radius: 8px; padding: 7px 10px; font: 500 .86rem/1.35 var(--font-b); color: var(--ink); cursor: pointer; }
+.hdp .nd-the button.chon { border-color: var(--sun-deep, #E0A800); box-shadow: 0 0 0 3px rgba(255,197,41,.4); }
+.hdp .ds { display: grid; gap: 6px; margin-bottom: 6px; }
+.hdp .ds-r { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: .88rem; line-height: 1.35; background: #FBFAF6; }
+.hdp .ds-r.dung { background: #E3F3E6; border-color: #7CC48C; }
+.hdp .ds-r.sai { background: #FDECEA; border-color: #F2A69B; }
+.hdp .ds-r button { width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 7px; background: #fff; font-weight: 800; color: var(--teal); cursor: pointer; }
+.hdp .ds-r button.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+.hdp .ds-r button:disabled { cursor: default; }
+.hdp .kt { margin-top: 6px; border: 0; background: var(--teal); color: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; }
