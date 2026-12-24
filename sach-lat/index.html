@@ -1127,7 +1127,7 @@ let talkIdx=0,talkStarted=0,talkChars=[],talkShown=0,talkTyping=false;
 function sayLine(i){
  talkIdx=i;talkChars=Array.from(LINES[i]);talkShown=0;talkStarted=performance.now();talkTyping=true;
  bT.textContent='';speechTree.hidden=true;bubble.classList.remove('diagram');speechNext.disabled=true;
- bN.textContent=(i+1)+' / '+LINES.length;speechNext.textContent=i===LINES.length-1?'Xem lại':'Tiếp';
+ bN.textContent=(i+1)+' / '+LINES.length;speechNext.textContent=i===LINES.length-1?'Xem lại sơ đồ':'Tiếp';
 }
 function advanceSpeech(now){
  if(!talkTyping)return;
@@ -1140,7 +1140,7 @@ function stopTalk(){talkTyping=false;bubble.classList.remove('show');bubble.iner
 function dismissTalk(){stopTalk();const reopen=document.getElementById('speechOpen');reopen.hidden=state!==LAST;if(!reopen.hidden)reopen.focus();}
 document.getElementById('bubbleClose').onclick=e=>{e.stopPropagation();dismissTalk();};
 document.getElementById('speechOpen').onclick=()=>{if(state===LAST&&!busy){startTalk();document.getElementById('bubbleClose').focus();}};
-function nextTalk(){if(state===LAST&&!busy&&!talkTyping)sayLine((talkIdx+1)%LINES.length);}
+function nextTalk(){if(state===LAST&&!busy&&!talkTyping)sayLine(talkIdx===LINES.length-1?1:talkIdx+1);}
 speechNext.onclick=nextTalk;
 bubble.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismissTalk();}});
 const headP=new THREE.Vector3();
