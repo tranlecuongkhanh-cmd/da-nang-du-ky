@@ -112,7 +112,7 @@ tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
 scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex })));
 const dir = (u, v) => { const th = v * Math.PI, ph = u * Math.PI * 2; return new THREE.Vector3(Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)); };
 const yawOf = u => { const d = dir(u, .5); return Math.atan2(d.z, d.x); };
-let XOAY = false, yaw = yawOf(.5), pitch = .1, fov = 85, drag = null, idle = performance.now(), goal = null;
+let XOAY = false, yaw = yawOf(SPOTS[0].u), pitch = .1, fov = 85, drag = null, idle = performance.now(), goal = null;
 
 // điểm đến
 const box = document.getElementById('spots'), quick = document.getElementById('quick');
