@@ -87,10 +87,14 @@ var ITEMS = [];
   }
   /* Học sinh: câu hỏi nhanh nằm cạnh sa bàn / video, bắt buộc trả lời đúng mới sang mục sau */
   var mainEl = document.getElementById('main');
+  /* Câu hỏi nhanh mở thành một trang riêng phủ kín khung bài học (như phần Luyện tập) */
+  function moFull() { hdp.classList.add('full'); hdp.scrollTop = 0; }
+  function ganDong() { var x = hdp.querySelector('.x'); if (x) x.onclick = function () { hdp.hidden = true; hdp.classList.remove('full'); if (cur) hdVe(cur); }; }
   function canHoi(m) { return !gv() && VIEW === 'bg' && m && HDN[m.id]; }
   function chan(m, L) {
     if (!cur || m === cur || !canHoi(cur) || XONG[cur.id]) return false;
     if (L.indexOf(m) <= L.indexOf(cur)) return false;
+    if (hdp.hidden || hdp.dataset.id !== cur.id) hdHoi(cur);
     hdp.classList.remove('nhac'); void hdp.offsetWidth; hdp.classList.add('nhac');
     var n = hdp.querySelector('.nhac-t'); if (n) n.hidden = false;
     return true;
@@ -110,11 +114,12 @@ var ITEMS = [];
         return '<button type="button" class="' + cls + '" data-p="' + p + '"><small>Phía ' + PHIA[p] + '</small>' + (k ? esc(TEN[k]) : '…') +
           ((xem && k !== p) ? '<em>Đúng: ' + esc(TEN[p]) + '</em>' : '') + '</button>';
       }
-      hdp.innerHTML = '<p class="nhac-t" hidden>Em hãy làm câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p><div class="k">Câu hỏi nhanh</div>' +
+      hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕ Quay lại bài học</button>' + '<p class="nhac-t" hidden>Em hãy làm câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p><div class="k">Câu hỏi nhanh</div>' +
         '<p class="goi">🐉 ' + esc(d.r) + '</p><p class="q">' + esc(d.lq) + '</p>' +
         '<div class="lb"><span></span>' + o('n') + '<span></span>' + o('w') + '<div class="lb-g">Đà Nẵng</div>' + o('e') + '<span></span>' + o('s') + '<span></span></div>' +
         (xem || xong ? '' : '<div class="lb-the">' + trong.map(function (k) { return '<button type="button" draggable="true" data-k="' + k + '"' + (chon === k ? ' class="chon"' : '') + '>' + esc(TEN[k]) + '</button>'; }).join('') + '</div>') +
         '<div class="kq"></div>';
+      ganDong(); moFull();
       var kq = hdp.querySelector('.kq');
       if (xong) { kq.innerHTML = '<p class="ok">✓ ' + (XONG[m.id] === 2 && !lai ? 'Em đã làm câu này.' : 'Đúng rồi! Em có thể sang mục tiếp theo.') + '</p><div class="nho"><b>Ghi nhớ:</b> ' + esc(d.nho) + '</div>' + lienKet(d) + (XONG[m.id] === 2 ? '<button type="button" class="lai">↺ Làm lại</button>' : ''); }
       else if (xem) {
@@ -183,10 +188,10 @@ var ITEMS = [];
             '<button type="button" data-i="' + i + '" data-v="0"' + (v === false ? ' class="on"' : '') + (khoa ? ' disabled' : '') + '>S</button></div>';
         }).join('') + '</div>';
       }
-      hdp.innerHTML = (gvMo ? '<button type="button" class="x" aria-label="Đóng">✕</button>' : '<p class="nhac-t" hidden>Em hãy làm câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p>') +
+      hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕ Quay lại bài học</button>' + (gvMo ? '' : '<p class="nhac-t" hidden>Em hãy làm câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p>') +
         '<div class="k">' + (o.dapAn ? 'Đáp án và ghi nhớ' : 'Câu hỏi nhanh') + '</div>' + (gvMo ? '' : '<p class="goi">🐉 ' + esc(d.r) + '</p>') +
         '<p class="q">' + esc(d.q) + '</p>' + h + '<div class="kq"></div>';
-      var x = hdp.querySelector('.x'); if (x) x.onclick = function () { hdp.hidden = true; };
+      ganDong(); moFull();
       var kq = hdp.querySelector('.kq'), ghi = '<div class="nho"><b>Ghi nhớ:</b> ' + esc(d.nho) + '</div>' + lienKet(d);
       if (o.dapAn) kq.innerHTML = ghi;
       else if (xong) kq.innerHTML = '<p class="ok">✓ ' + (XONG[m.id] === 2 && !lai ? 'Em đã làm câu này.' : 'Đúng rồi! Em có thể sang mục tiếp theo.') + '</p>' + ghi + (XONG[m.id] === 2 ? '<button type="button" class="lai">↺ Làm lại</button>' : '');
@@ -223,9 +228,10 @@ var ITEMS = [];
     if (HDN[m.id].kieu === 'noi' || HDN[m.id].kieu === 'dungsai') return hdKieu(m, lai);
     var d = HDN[m.id], xong = !!XONG[m.id] && !lai;
     hdp.hidden = false; hdp.dataset.id = m.id; hdp.classList.remove('nhac');
-    hdp.innerHTML = '<p class="nhac-t" hidden>Em hãy trả lời câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p><div class="k">Câu hỏi nhanh</div>' +
+    hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕ Quay lại bài học</button>' + '<p class="nhac-t" hidden>Em hãy trả lời câu hỏi nhanh trước khi sang mục tiếp theo nhé!</p><div class="k">Câu hỏi nhanh</div>' +
       '<p class="goi">🐉 ' + esc(d.r) + '</p><p class="q">' + esc(d.q) + '</p><div class="op">' +
       d.o.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + String.fromCharCode(65 + i) + '. ' + esc(o) + '</button>'; }).join('') + '</div><div class="kq"></div>';
+    ganDong(); moFull();
     var kq = hdp.querySelector('.kq'), nut = hdp.querySelectorAll('[data-o]');
     function dung() {
       nut.forEach(function (b) { b.disabled = true; if (+b.dataset.o === d.a) b.classList.add('dung'); });
@@ -249,7 +255,14 @@ var ITEMS = [];
   function hdVe(m) {
     var d = HDN[m.id]; hdp.hidden = true;
     var hoi = canHoi(m); mainEl.classList.toggle('co-hoi', !!hoi);
-    if (hoi) { hdbar.hidden = true; hdHoi(m); return; }
+    mainEl.classList.remove('co-hoi');
+    if (hoi) {
+      hdbar.hidden = false; hdbar.className = 'hdbar';
+      hdbar.innerHTML = '<span class="rg">🐉</span><span class="tt"><b>Trước khi khám phá:</b> ' + esc(d.r || '') + '</span>' +
+        '<button type="button" class="nvb' + (XONG[m.id] ? ' xong' : '') + '" id="nvBtn">' + (XONG[m.id] ? '✓ Câu hỏi nhanh' : '✏️ Làm câu hỏi nhanh') + '</button>';
+      hdbar.querySelector('#nvBtn').onclick = function () { hdHoi(m); };
+      return;
+    }
     if (!d || VIEW !== 'bg') { hdbar.hidden = true; return; }
     hdbar.hidden = false;
     hdbar.className = 'hdbar' + (anBar ? ' gon' : '');
@@ -266,9 +279,9 @@ var ITEMS = [];
     if (d.kieu === 'noi' || d.kieu === 'dungsai') { hdKieu(m, false, { gv: 1, dapAn: dapAn }); return; }
     hdp.classList.remove('rong');
     hdp.dataset.id = m.id; hdp.dataset.da = dapAn ? '1' : '0'; hdp.hidden = false;
-    hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕</button><div class="k">' + (dapAn ? 'Đáp án và ghi nhớ' : 'Sau khi khám phá · Câu hỏi nhanh') + '</div><p class="q">' + esc(d.q) + '</p><div class="op">' +
+    hdp.innerHTML = '<button type="button" class="x" aria-label="Đóng">✕ Quay lại bài học</button>' + '<div class="k">' + (dapAn ? 'Đáp án và ghi nhớ' : 'Sau khi khám phá · Câu hỏi nhanh') + '</div><p class="q">' + esc(d.q) + '</p><div class="op">' +
       d.o.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + String.fromCharCode(65 + i) + '. ' + esc(o) + '</button>'; }).join('') + '</div><div class="kq"></div>';
-    hdp.querySelector('.x').onclick = function () { hdp.hidden = true; };
+    ganDong(); moFull();
     var kq = hdp.querySelector('.kq');
     function hien(dung) {
       hdp.querySelectorAll('[data-o]').forEach(function (b) { b.disabled = true; if (+b.dataset.o === d.a) b.classList.add('dung'); });
