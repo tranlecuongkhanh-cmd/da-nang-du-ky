@@ -194,9 +194,9 @@ function veNhom(sid, coCrumb) {
     /* Giới thiệu chung: sổ tay + toàn bộ hình ảnh của chủ đề */
     var daCo = {}; L0.forEach(function (x) { daCo[x.id] = 1; });
     L0 = L0.concat(trongCD(s.cd).filter(function (x) { return x.l === 'anh' && !daCo[x.id] && (daCo[x.id] = 1); }));
-    coLoai = [['tat', 'Tất cả'], ['sotay', 'Sổ tay'], ['anh', 'Hình ảnh']];
+    coLoai = [['sotay', 'Sổ tay'], ['anh', 'Hình ảnh']];
   } else coLoai = LOC.filter(function (o) { return o[0] === 'tat' || (o[0] !== 'sotay' && L0.some(function (x) { return locLoai(x, o[0]); })); });
-  if (!coLoai.some(function (o) { return o[0] === LOCF; })) LOCF = 'tat';
+  if (!coLoai.some(function (o) { return o[0] === LOCF; })) LOCF = coLoai[0][0];
   var L = L0.filter(function (x) { return locLoai(x, LOCF); });
   return (coCrumb ? crumb([['Thư viện', '#'], [CDT[s.cd], '#cd' + s.cd], [s.t, '']]) : '<h2 style="margin:0 0 10px;font-size:1.3rem">' + (GV && s.ma ? '<span class="ma">' + s.ma + '</span>' : '') + esc(s.t) + '</h2>') +
     '<div class="tool"><div class="seg" id="locSeg">' + coLoai.map(function (o) { return '<button type="button" data-f="' + o[0] + '" class="' + (LOCF === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>' + nutXem() + '</div>' + luoi(L);
