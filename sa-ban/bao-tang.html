@@ -3991,6 +3991,20 @@ N\u0103m 1908, c\u1EE5 b\u1ECB th\u1EF1c d\xE2n Ph\xE1p b\u1EAFt v\xE0 \u0111\xE
 .th-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 #thu .badge{width:110px;height:110px;font-size:12.5px;margin:4px auto 6px}
 @media (max-width:640px){.th-grid,.th-bank{grid-template-columns:1fr}.th-p img{width:48px;height:48px}#thu .card{padding:14px 12px}}
+.th-buoc{display:inline-block;background:var(--red);color:#FFF4D8;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+.th-tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:6px}
+.th-tl:before{content:"";position:absolute;left:0;right:0;bottom:15px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--red))}
+.th-col{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1}
+.th-col .th-slot{width:100%;height:118px;padding:4px;flex-direction:column;justify-content:center}
+.th-col .th-slot.co{padding:3px;justify-content:flex-start;align-items:stretch}
+.th-y{background:var(--red);color:#FFF4D8;font-weight:800;font-size:15px;padding:2px 12px;border-radius:8px;box-shadow:0 0 0 3px var(--paper)}
+.th-im{display:flex;flex-direction:column;gap:3px;width:100%;height:100%}
+.th-im img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:7px;display:block;pointer-events:none}
+.th-im span{font-size:12px;font-weight:700;line-height:1.2;color:var(--ink);text-align:center}
+.th-bank.anh{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.th-bank.anh .th-c{width:118px;height:100px;padding:3px;border-width:2px}
+.th-col.ok .th-slot{border-color:#5CB531;background:#EEF8E6}.th-col.sai .th-slot{border-color:#D9443A;background:#FDECEA}
+@media (max-width:640px){.th-tl{grid-template-columns:1fr;gap:6px}.th-tl:before{display:none}.th-col{flex-direction:row-reverse}.th-col .th-slot{height:84px;flex:1}.th-col .th-slot.co .th-im{flex-direction:row;align-items:center}.th-col .th-slot.co .th-im img{width:90px;flex:none;height:100%}.th-y{min-width:62px;text-align:center}.th-bank.anh .th-c{width:calc(50% - 4px)}}
 </style>
 <div id="thu" role="dialog" aria-modal="true" aria-label="Thử thách Nhà sử học nhí"><div class="card"><h1>Thử thách Nhà sử học nhí</h1><div class="tag">Gian Tổng kết</div><div id="thuBd"></div></div></div>
 <script>
@@ -3999,15 +4013,31 @@ var D=[['Thoại Ngọc Hầu','../anh-cd1/dn-thoai-ngoc-hau.webp','Khai hoang, 
 ['Phan Châu Trinh','../anh-cd1/dn-phan-chau-trinh.webp','Khởi xướng phong trào Duy Tân "Khai dân trí, chấn dân khí, hậu dân sinh"'],
 ['Nguyễn Tri Phương','../anh-cd1/dn-nguyen-tri-phuong.webp','Chỉ huy quân dân chống liên quân Pháp – Tây Ban Nha năm 1858'],
 ['Thái Phiên và Trần Cao Vân','../anh-cd1/dn-thai-phien-tcv.webp','Lãnh đạo khởi nghĩa của Việt Nam Quang phục hội năm 1916']];
+var TL=[['1471','../anh-cd1/lh-dinh-hai-chau.webp','Đình Hải Châu','Người Việt vào khai hoang, lập làng Hải Châu và dựng đình.'],
+['1858','../anh-cd1/dt-thanh-dien-hai.webp','Thành Điện Hải','Quân dân ta dựa vào thành Điện Hải chặn đánh liên quân Pháp – Tây Ban Nha.'],
+['1916','../anh-cd1/dn-thai-phien-tcv.webp','Thái Phiên và Trần Cao Vân','Lãnh đạo khởi nghĩa của Việt Nam Quang phục hội.'],
+['1968','../anh-cd1/dt-me-nhu.webp','Mẹ Nhu','Mẹ Nhu cùng các con chiến đấu và anh dũng hy sinh.'],
+['1974','../anh-cd1/dt-thuong-duc.webp','Chiến thắng Thượng Đức','Quân ta giải phóng căn cứ Thượng Đức, "cánh cửa thép" phía tây Đà Nẵng.']];
 try{window.__dnThu=localStorage.getItem('dnk-bt-thu')==='1'}catch(e){}
-var gan,chon=null,bank,bd=document.getElementById('thuBd'),box=document.getElementById('thu');
+var buoc,gan,chon=null,bank,bd=document.getElementById('thuBd'),box=document.getElementById('thu');
 function tron(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function N(){return buoc===1?D.length:TL.length}
+function bat(b){buoc=b;gan=[];for(var i=0;i<N();i++)gan.push(null);chon=null;var o=[];for(i=0;i<N();i++)o.push(i);bank=tron(o);ve()}
 function dat(i,k){var o=gan.indexOf(k);if(o>-1)gan[o]=null;gan[i]=k;chon=null;ve()}
+function anh(k){return '<span class="th-im"><img src="'+TL[k][1]+'" alt=""><span>'+TL[k][2]+'</span></span>'}
 function ve(msg,mau){
- var h='<p class="q">Em hãy kéo mỗi chiến công thả vào đúng danh nhân.<small>Bấm vào ô đã thả để gỡ ra.</small></p><div class="th-grid">';
- D.forEach(function(d,i){var c=gan[i];h+='<div class="th-p" data-p="'+i+'"><img src="'+d[1]+'" alt=""><div class="nd"><b>'+d[0]+'</b><div class="th-slot'+(c==null?'':' co')+'" data-s="'+i+'">'+(c==null?'Thả chiến công vào đây':D[c][2])+'</div></div></div>'});
- h+='</div><div class="th-bank">';
- bank.forEach(function(k){if(gan.indexOf(k)<0)h+='<div class="th-c'+(chon===k?' chon':'')+'" data-c="'+k+'">'+D[k][2]+'</div>'});
+ var h='<div style="text-align:center"><span class="th-buoc">THỬ THÁCH '+buoc+'/2</span></div>';
+ if(buoc===1){
+  h+='<p class="q">Em hãy kéo mỗi chiến công thả vào đúng danh nhân.<small>Bấm vào ô đã thả để gỡ ra.</small></p><div class="th-grid">';
+  D.forEach(function(d,i){var c=gan[i];h+='<div class="th-p" data-p="'+i+'"><img src="'+d[1]+'" alt=""><div class="nd"><b>'+d[0]+'</b><div class="th-slot'+(c==null?'':' co')+'" data-s="'+i+'">'+(c==null?'Thả chiến công vào đây':D[c][2])+'</div></div></div>'});
+  h+='</div><div class="th-bank">';
+  bank.forEach(function(k){if(gan.indexOf(k)<0)h+='<div class="th-c'+(chon===k?' chon':'')+'" data-c="'+k+'">'+D[k][2]+'</div>'});
+ }else{
+  h+='<p class="q">Em hãy kéo mỗi bức ảnh thả vào đúng mốc năm trên trục thời gian.<small>Bấm vào ô đã thả để gỡ ra.</small></p><div class="th-tl">';
+  TL.forEach(function(t,i){var c=gan[i];h+='<div class="th-col" data-p="'+i+'"><div class="th-slot'+(c==null?'':' co')+'" data-s="'+i+'">'+(c==null?'Thả ảnh vào đây':anh(c))+'</div><b class="th-y">'+t[0]+'</b></div>'});
+  h+='</div><div class="th-bank anh">';
+  bank.forEach(function(k){if(gan.indexOf(k)<0)h+='<div class="th-c'+(chon===k?' chon':'')+'" data-c="'+k+'">'+anh(k)+'</div>'});
+ }
  h+='</div><p class="th-msg" style="color:'+(mau||'var(--ink2)')+'">'+(msg||'')+'</p><div class="th-acts"><button class="btn" id="thuKt"'+(gan.indexOf(null)>-1?' disabled':'')+'>Kiểm tra</button><button class="btn ghost" id="thuX">Để sau</button></div>';
  bd.innerHTML=h;
  bd.querySelectorAll('.th-slot').forEach(function(sl){sl.onclick=function(){var i=+sl.dataset.s;if(chon!=null)return dat(i,chon);if(gan[i]!=null){gan[i]=null;ve()}}});
@@ -4020,7 +4050,7 @@ function keo(el){
   var k=+el.dataset.c,x0=e.clientX,y0=e.clientY,r=el.getBoundingClientRect(),g=null,ov=null;
   function sAt(x,y){var t=document.elementFromPoint(x,y);return t&&t.closest?t.closest('.th-slot'):null}
   function mv(ev){var dx=ev.clientX-x0,dy=ev.clientY-y0;
-   if(!g&&Math.abs(dx)+Math.abs(dy)>6){g=el.cloneNode(true);g.classList.add('bay');g.style.width=r.width+'px';document.body.appendChild(g);el.classList.add('an')}
+   if(!g&&Math.abs(dx)+Math.abs(dy)>6){g=el.cloneNode(true);g.classList.add('bay');g.style.width=r.width+'px';g.style.height=r.height+'px';document.body.appendChild(g);el.classList.add('an')}
    if(g){g.style.left=(r.left+dx)+'px';g.style.top=(r.top+dy)+'px';var s2=sAt(ev.clientX,ev.clientY);if(ov&&ov!==s2)ov.classList.remove('over');ov=s2;if(ov)ov.classList.add('over')}}
   function up(ev){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
    if(!g){chon=chon===k?null:k;ve();return}
@@ -4029,15 +4059,19 @@ function keo(el){
  });
 }
 function kt(){
- var sai=0;bd.querySelectorAll('.th-p').forEach(function(b){var i=+b.dataset.p,ok=gan[i]===i;b.classList.add(ok?'ok':'sai');if(!ok)sai++});
- if(sai){setTimeout(function(){gan=gan.map(function(c,i){return c===i?i:null});ve('Em nối đúng '+(4-sai)+'/4. Các ô sai đã được gỡ ra, em thử lại nhé!','#B3261E')},1300);return}
+ var n=N(),sai=0;bd.querySelectorAll('[data-p]').forEach(function(b){var i=+b.dataset.p,ok=gan[i]===i;b.classList.add(ok?'ok':'sai');if(!ok)sai++});
+ if(sai){setTimeout(function(){gan=gan.map(function(c,i){return c===i?i:null});ve('Em đúng '+(n-sai)+'/'+n+'. Các ô sai đã được gỡ ra, em thử lại nhé!','#B3261E')},1300);return}
+ if(buoc===1){
+  bd.innerHTML='<div style="text-align:center"><span class="th-buoc">THỬ THÁCH 1/2</span></div><p class="q" style="font-size:19px;margin-top:6px">🎉 Giỏi lắm! Em đã nối đúng cả 4 danh nhân.</p><div style="background:#FFF4DC;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">'+D.map(function(d){return '<div><b style="color:var(--red)">'+d[0]+':</b> '+d[2]+'</div>'}).join('')+'</div><div class="th-acts"><button class="btn" id="thuTiep">Sang thử thách 2 ➜</button></div>';
+  document.getElementById('thuTiep').onclick=function(){bat(2)};return;
+ }
  window.__dnThu=true;try{localStorage.setItem('dnk-bt-thu','1')}catch(e){}
  try{window.__dnBadge&&window.__dnBadge(true)}catch(e){}
- bd.innerHTML='<div class="badge">HUY HIỆU<br>NHÀ SỬ HỌC<br>NHÍ</div><p class="q">Tuyệt vời! Em đã nối đúng cả 4 danh nhân và nhận Huy hiệu Nhà sử học nhí.</p><div style="background:#FFF4DC;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">'+D.map(function(d){return '<div><b style="color:var(--red)">'+d[0]+':</b> '+d[2]+'</div>'}).join('')+'</div><div class="th-acts"><button class="btn" id="thuX">Xem huy hiệu trong gian</button></div>';
+ bd.innerHTML='<div class="badge">HUY HIỆU<br>NHÀ SỬ HỌC<br>NHÍ</div><p class="q">Tuyệt vời! Em đã vượt qua cả 2 thử thách và nhận Huy hiệu Nhà sử học nhí.</p><div style="background:#FFF4DC;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5">'+TL.map(function(t){return '<div><b style="color:var(--red)">'+t[0]+' – '+t[2]+':</b> '+t[3]+'</div>'}).join('')+'</div><div class="th-acts"><button class="btn" id="thuX">Xem huy hiệu trong gian</button></div>';
  document.getElementById('thuX').onclick=dong;
 }
 function dong(){box.classList.remove('open')}
-window.dnThuMo=function(){gan=[null,null,null,null];chon=null;bank=tron([0,1,2,3]);ve();box.classList.add('open')};
+window.dnThuMo=function(){bat(1);box.classList.add('open')};
 box.addEventListener('click',function(e){if(e.target===box)dong()});
 })();
 </script>
