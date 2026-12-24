@@ -316,7 +316,7 @@ var ITEMS = [];
   var fsB = document.getElementById('fsBtn');
   function dangFS() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   fsB.onclick = function () { try { if (dangFS()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (MAIN.requestFullscreen || MAIN.webkitRequestFullscreen).call(MAIN); } catch (e) {} };
-  function fsUI() { var on = dangFS(); fsB.innerHTML = on ? '✕ <span>Thóat toàn màn hình</span>' : '⛶ <span>Toàn màn hình</span>'; fsB.classList.toggle('fs-on', on); }
+  function fsUI() { var on = dangFS(); fsB.innerHTML = on ? '✕ <span>Thoát toàn màn hình</span>' : '⛶ <span>Toàn màn hình</span>'; fsB.classList.toggle('fs-on', on); }
   document.addEventListener('fullscreenchange', fsUI); document.addEventListener('webkitfullscreenchange', fsUI);
   function tocSet(t) { LAY.classList.toggle('thu', t); if (!DT) DNK.set('cd-thu', t ? 1 : 0); }
   document.getElementById('tocBtn').onclick = function () { tocSet(!LAY.classList.contains('thu')); };
