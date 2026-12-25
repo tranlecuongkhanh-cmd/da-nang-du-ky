@@ -74,7 +74,10 @@ var ITEMS = [];
     var L = list(), i = L.indexOf(cur), nb = document.getElementById('nextBtn'), pv = document.getElementById('prevBtn');
     var conSau = TR.nh && TR.i < TR.n - 1, conTruoc = TR.nh && TR.i > 0;
     nb.hidden = i >= L.length - 1 && !conSau; pv.hidden = i <= 0 && !conTruoc;
-    nb.onclick = function () { if (TR.nh && TR.i < TR.n - 1) { var f = iframeMuc(); if (f) f.contentWindow.postMessage({ dnk: 'buoc', d: 1 }, '*'); } else if (i < L.length - 1) open(L[i + 1].id); };
+    var ket = cur.id === 'van-dung' && !conSau;
+    nb.classList.toggle('ket', ket); nb.innerHTML = ket ? '<b>Kết thúc bài học</b>' : '<span>Tiếp</span> ›';
+    if (ket) { nb.hidden = false; nb.onclick = function () { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} location.href = 'sanh.html'; }; }
+    else nb.onclick = function () { if (TR.nh && TR.i < TR.n - 1) { var f = iframeMuc(); if (f) f.contentWindow.postMessage({ dnk: 'buoc', d: 1 }, '*'); } else if (i < L.length - 1) open(L[i + 1].id); };
     pv.onclick = function () { if (TR.nh && TR.i > 0) { var f = iframeMuc(); if (f) f.contentWindow.postMessage({ dnk: 'buoc', d: -1 }, '*'); } else if (i > 0) open(L[i - 1].id); };
   }
   /* ---- Hoạt động học tập ngắn: trước – trong – sau khi khám phá ---- */

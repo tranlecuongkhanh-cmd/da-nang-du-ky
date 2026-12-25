@@ -36,6 +36,7 @@ html[data-role="gv"] .ds button .ma { display: inline; }
 html[data-role="hs"] .mhead .kind { display: none; }
 .mhead .sp { margin-left: auto; display: flex; gap: 6px; flex: 0 0 auto; }
 .mhead .sp button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 11px; font-weight: 600; color: var(--teal); font-size: .88rem; cursor: pointer; white-space: nowrap; }
+.mhead .sp button.ket { background: var(--sun); border-color: var(--sun-d); color: #4A3000; font-weight: 800; padding: 6px 16px; }
 .mhead .sp button.fs-on { background: var(--teal); color: #fff; border-color: var(--teal); }
 .mhead .toc { border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 36px; height: 32px; font-size: 1.1rem; color: var(--teal); cursor: pointer; flex: 0 0 auto; }
 .mhead .ve-fs { display: none; align-items: center; border: 1px solid var(--line); background: #fff; color: #163E7A; border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: .88rem; text-decoration: none; white-space: nowrap; }
