@@ -1772,13 +1772,13 @@ var C3L = (function () {
   return { galPage: galPage, torchPage: torchPage, mountGal: mountGal, mountTorch: mountTorch };
 })();
 
-/* 3.2.3 – Trang 1: Di sản văn hoá thế giới (con dấu, tiếng trống); Trang 2: Tìm 5 lỗi trong tranh */
+/* 3.2.3 – Trang 1: Di sản văn hoá thế giới; Trang 2: Tìm 5 lỗi trong tranh */
 var C3H = (function () {
   var IM = 'anh-cd1/';
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var PARAS = [
-    'Ngày 04 tháng 12 năm 1999, Tổ chức UNESCO công nhận Khu đền tháp Mỹ Sơn là Di sản văn hoá thế giới nhờ những giá trị nổi bật về lịch sử, nghệ thuật và kiến trúc.',
-    'Hằng năm, khu di tích đón hàng vạn lượt du khách trong và ngoài nước đến tham quan, nghiên cứu. Du khách còn được thưởng thức múa Chăm truyền thống trong tiếng trống Paranưng và kèn Saranai.'
+    'Năm 1999, UNESCO công nhận Khu đền tháp Mỹ Sơn là Di sản văn hoá thế giới.',
+    'Mỗi năm, rất nhiều du khách trong và ngoài nước đến tham quan Mỹ Sơn.'
   ];
   // ảnh minh hoạ đặt trên nền Mỹ Sơn (toạ độ theo ảnh nền 1672 x 941): [mã ảnh, x, y, rộng, cao, sai?, tên, lời nhắc]
   var SPOTS = [
@@ -1797,10 +1797,8 @@ var C3H = (function () {
   /* ---------- Trang 1 ---------- */
   function herPage(avail) {
     return '<div class="c3h" style="height:' + avail + 'px"><div class="c3h-text">' + PARAS.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-      '<div class="c3h-snd"><button type="button" class="c3h-drum">🥁 Nghe tiếng trống Paranưng</button><small>Âm thanh mô phỏng tiếng trống trong điệu múa Chăm</small></div>' +
-      '<button type="button" class="c3h-go">🧭 Em làm hướng dẫn viên nhí ›</button></div>' +
+      '<button type="button" class="c3h-go">Em làm hướng dẫn viên nhí ›</button></div>' +
       '<figure class="c3h-pic"><img src="' + IM + 'my-son-thap-gach.webp" alt="Đền tháp gạch ở Khu đền tháp Mỹ Sơn">' +
-      '<div class="c3h-stamp" aria-label="Di sản văn hoá thế giới, ngày 04 tháng 12 năm 1999"><span class="c3h-s1">DI SẢN VĂN HOÁ</span><b>THẾ GIỚI</b><span class="c3h-s2">04 · 12 · 1999</span></div>' +
       '<figcaption>Khu đền tháp Mỹ Sơn – Di sản văn hoá thế giới</figcaption></figure></div>';
   }
   var actx = null, playing = null;
@@ -1824,10 +1822,9 @@ var C3H = (function () {
   function stopDrum() { if (playing) { clearTimeout(playing); playing = null; } }
   function mountHer(root) {
     var box = root.querySelector('.c3h'); if (!box) return null;
-    var btn = box.querySelector('.c3h-drum'); btn.addEventListener('click', function () { drum(btn); });
     box.querySelector('.c3h-go').addEventListener('click', function () { var n = document.getElementById('nextBtn'); if (n) n.click(); });
     var txt = box.querySelector('.c3h-text');
-    function fit() { var f = 1; txt.style.fontSize = f + 'rem'; while (f < 1.9 && txt.scrollHeight <= txt.clientHeight) { f += .05; txt.style.fontSize = f + 'rem'; } if (txt.scrollHeight > txt.clientHeight && f > 1) txt.style.fontSize = (f - .05) + 'rem'; }
+    function fit() { var f = 1; txt.style.fontSize = f + 'rem'; while (f < 1.45 && txt.scrollHeight <= txt.clientHeight) { f += .05; txt.style.fontSize = f + 'rem'; } if (txt.scrollHeight > txt.clientHeight && f > 1) txt.style.fontSize = (f - .05) + 'rem'; }
     var ro = new ResizeObserver(fit); ro.observe(txt); fit();
     setTimeout(function () { box.classList.add('stamped'); }, 700);
     return function () { stopDrum(); ro.disconnect(); };
@@ -4506,6 +4503,6 @@ var C3S = (function () {
   return { page: page, mount: mount };
 })();
 </script>
-<script src="nhung.js?v=20261226b"></script>
+<script src="nhung.js?v=20261226e"></script>
 </body>
 </html>
