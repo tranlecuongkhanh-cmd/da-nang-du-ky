@@ -2133,6 +2133,9 @@ function prRender() {
     return '<button type="button" data-step="' + k + '" class="' + (k === pr.i ? 'on ' : '') + (ok ? 'done' : '') + (bad ? 'bad' : '') + '">' + s.no + '</button>';
   }).join('') + '</div>';
   var body = '', nq = PR.steps.filter(function (s) { return s.no; }).length;
+  PR.one = nq === 1;
+  var LL = byId[current], ttl = LL && LL.steps && S.no ? '<h2 class="pr-ttl">' + LL.label + '</h2>' : '';
+  if (PR.one) nums = '';
   if (S.t === 'intro') {
     body = '<div class="talk"><img class="talk-rong" id="talkRong" src="' + ROng(PR_TALK[0][0]) + '" alt="Rồng Nhỏ">' +
       '<div class="talk-side"><div class="talk-title">LUYỆN TẬP</div>' +
@@ -2151,9 +2154,9 @@ function prRender() {
   var foot = pr.rv && S.no ? '<div class="pr-foot rvfoot"><button class="wu-btn" type="button" data-act="prev"' + (PR.steps[pr.i - 1] && PR.steps[pr.i - 1].no ? '' : ' disabled') + '>‹ Câu trước</button>' +
     '<button class="wu-btn" type="button" data-act="rvback">↩ Quay lại kết quả</button>' +
     '<button class="wu-btn go" type="button" data-act="next">' + (PR.steps[pr.i + 1].no ? 'Câu sau ›' : 'Xem kết quả ›') + '</button></div>' : (S.t === 'finish' || S.t === 'intro') ? '' : '<div class="pr-foot"><button class="wu-btn" type="button" data-act="prev"' + (isFirst ? ' disabled' : '') + '>‹ Quay lại</button>' +
-    '<span class="lbl">' + (S.no || '') + '</span>' +
+    '<span class="lbl">' + (PR.one ? '' : (S.no || '')) + '</span>' +
     '<button class="wu-btn go" type="button" data-act="next">' + (S.t === 'intro' ? 'Bắt đầu ›' : (PR.steps[pr.i + 1].t === 'finish' ? 'Kết thúc ›' : 'Tiếp theo ›')) + '</button></div>';
-  root.innerHTML = (S.t === 'intro' ? '' : nums) + '<div class="pr-body" id="prb">' + body + '</div>' + foot;
+  root.innerHTML = (S.t === 'intro' ? '' : ttl + nums) + '<div class="pr-body" id="prb">' + body + '</div>' + foot;
   var fbx = root.querySelector('#prb .prfb'), lbl = root.querySelector('.pr-foot .lbl');
   if (fbx && lbl) lbl.replaceWith(fbx);
   clearTimeout(prTimer);
@@ -2265,7 +2268,7 @@ function prDone(k) { // câu đã làm xong (đúng hết)
 }
 function prQ(S) {
   var t = S.t, h = '';
-  var head = function (q) { return '<p class="prq"><span class="no">' + S.no + '</span>' + q + '</p>'; };
+  var head = function (q) { return '<p class="prq">' + (PR.one ? '' : '<span class="no">' + S.no + '</span>') + q + '</p>'; };
   if (window.CDQ && CDQ[t]) return CDQ[t].html(S, head);
   if ((t === 'compass' || t === 'mcq') && pr.a[t] && pr.a[t].locked) return prLockHTML(S);
   if (t === 'compass') {
@@ -3369,6 +3372,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); els
 </script>
 <style>
 /* ===== Bài tập mới Chủ đề 1: gắn tên lên sa bàn, bảng khí hậu, ô chữ ===== */
+.pr-ttl { margin: 0 0 6px; text-align: center; font: 800 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 'Baloo 2', sans-serif; color: #1F5E73; }
 .gn { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(210px, 1fr); gap: 14px; }
 .gn-map { position: relative; align-self: center; border-radius: 18px; overflow: hidden; background: #EAF3F1; box-shadow: 0 6px 18px -10px rgba(0,0,0,.35); }
 .gn-map img { display: block; width: 100%; height: auto; }
@@ -3587,6 +3591,6 @@ var CDQ = (function () {
 })();
 </script>
 
-<script src="nhung.js?v=20261225j"></script>
+<script src="nhung.js?v=20261225k"></script>
 </body>
 </html>
