@@ -102,11 +102,8 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
 </div>
 <div id="phong"><img alt=""></div>
 <script>
-/* Luyện tập Chủ đề 3 – 10 câu, mỗi câu một hình thức. Câu 10 là câu tự luận, không chấm điểm. */
+/* Luyện tập Chủ đề 3 – 9 câu, mỗi câu một hình thức. Câu cuối là câu tự luận, không chấm điểm. */
 var CAU = [
-  { k: 'mot', kieu: 'Trắc nghiệm', anh: 'anh-cd1/song-thu-bon.webp', de: 'Sông Thu Bồn bắt nguồn từ đâu?',
-    o: ['Bán đảo Sơn Trà', 'Khối núi Ngọc Linh', 'Đèo Hải Vân', 'Núi Ngũ Hành Sơn'], a: 1,
-    gt: 'Sông Thu Bồn khởi nguồn từ khối núi Ngọc Linh, chảy qua nhiều xã, phường rồi đổ ra Biển Đông qua Cửa Đại.' },
   { k: 'ds', kieu: 'Đúng hay sai', anhO: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/ms-thap.webp', 'anh-cd1/phuoc-kieu-cong.webp', 'anh-cd1/my-son-thap-gach.webp'], de: 'Em chọn Đ (đúng) hoặc S (sai) cho mỗi câu.',
     o: ['Hòn Kẽm Đá Dừng nằm ở vùng thượng nguồn sông Thu Bồn.', 'Khu đền tháp Mỹ Sơn được xây chủ yếu bằng gỗ.', 'Làng đúc đồng Phước Kiều có lịch sử hơn 400 năm.', 'Mỹ Sơn được UNESCO công nhận Di sản văn hóa thế giới năm 2009.'], a: [1, 0, 1, 0],
     gt: 'Đền tháp Mỹ Sơn xây chủ yếu bằng gạch nung. Mỹ Sơn được UNESCO công nhận ngày 04/12/1999.' },
@@ -268,7 +265,7 @@ function ketQua() {
   i = CAU.length; veDots();
   var cham = kq.filter(function (x) { return x !== null && x !== undefined; }), dung = cham.filter(Boolean).length;
   $('#card').className = 'card ket';
-  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/9</div><p class="de">' + (dung >= 8 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 5 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
+  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/8</div><p class="de">' + (dung >= 7 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 5 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
   $('#lai').onclick = function () { i = 0; kq = []; $('#card').className = 'card'; ve(); };
 }
 document.addEventListener('click', function (e) { var t = e.target; if (t.classList && t.classList.contains('zoom')) { $('#phong img').src = t.getAttribute('src'); $('#phong').classList.add('hien'); } });
