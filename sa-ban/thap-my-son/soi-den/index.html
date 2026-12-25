@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vào tháp soi đèn</title>
+<meta name="claude:search" content="Trò chơi khám phá 3D cho học sinh lớp 4: bước qua cửa tháp Mỹ Sơn, soi đèn pin trong lối đi tường gạch tối, rẽ vào ba gian phòng để tìm bảy hiện vật điêu khắc Chăm và xoay xem từng hiện vật. Còn gọi là soi đèn tìm bí mật, tham quan ảo Mỹ Sơn, vũ nữ Apsara, Ganesha, Garuda.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--kem:#FFF6E3;--vang:#FFC529;--nen:rgba(28,18,12,.88);--vien:rgba(255,214,150,.28);--gach:#C8693C}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#0a0706;color:var(--kem);font:400 17px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2,button,.b{font-family:'Baloo 2','Be Vietnam Pro',sans-serif}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--vang);outline-offset:3px}
+#canh{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#canh.den{cursor:none}
+.vangnut{background:var(--vang);color:#3b2400;border:0;border-radius:999px;font-weight:800;font-size:1.15rem;padding:12px 26px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vangnut:hover{background:#ffd45c}
+.phu{background:var(--nen);border:1px solid var(--vien);border-radius:999px;font-weight:700;font-size:1rem;min-height:44px;padding:6px 18px}
+.phu:hover{border-color:var(--vang)}
+#dau{position:fixed;left:16px;top:calc(14px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;z-index:3}
+#dem{background:var(--nen);border:1px solid var(--vien);border-radius:999px;padding:8px 18px;font:700 1.05rem 'Baloo 2',sans-serif}
+#dem b{color:var(--vang);font-variant-numeric:tabular-nums}
+#bando{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));width:176px;background:var(--nen);border:1px solid var(--vien);border-radius:16px;padding:8px;z-index:3;pointer-events:none}
+#bando svg{display:block;width:100%}
+#duoi{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 10px;pointer-events:none}#duoi>*{pointer-events:auto}
+#lai{display:flex;gap:12px;align-items:stretch;justify-content:center}
+#lai button{min-height:64px;border-radius:20px;background:var(--nen);border:2px solid var(--vien);display:flex;align-items:center;gap:12px;padding:8px 24px 8px 18px;font-weight:800;font-size:1.25rem;line-height:1.15;text-align:left}
+#lai button.chinh{background:var(--vang);color:#3b2400;border-color:var(--vang);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#lai button:hover{border-color:#fff}
+#lai button.nho{font-size:1rem;padding:6px 16px 6px 12px}#lai button.nho svg{width:22px;height:22px}
+#lai svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#lai small{display:block;font:600 .88rem/1.3 'Be Vietnam Pro',sans-serif;opacity:.85}
+#ds{display:flex;gap:6px}
+#ds button{width:44px;height:44px;padding:0;border-radius:50%;border:1.5px dashed rgba(255,230,190,.38);background:rgba(20,13,9,.8);font-weight:700;font-size:1.05rem;color:#c9b59a}
+#ds button.co{border:2px solid var(--vang);color:#3b2400;background:var(--vang)}#ds button:disabled{cursor:default}
+#nhac{background:var(--nen);border:1px solid var(--vien);border-radius:16px;padding:9px 20px;font-weight:500;width:max-content;max-width:min(620px,calc(100vw - 24px));text-align:center;text-wrap:balance}
+#duoi #nhac{pointer-events:none}#nhac.an{display:none}
+#thay{display:flex;align-items:center;gap:16px;background:#FFF6E3;color:#3b2400;border-radius:22px;padding:12px 14px 12px 22px;box-shadow:0 16px 44px rgba(0,0,0,.6);max-width:calc(100vw - 24px)}
+#thay p{margin:0;line-height:1.3}#thay small{display:block;font-size:.95rem;color:#7a4a1c}#thay b{font:800 1.25rem/1.25 'Baloo 2',sans-serif}
+#thay .vangnut{white-space:nowrap;padding:10px 20px;box-shadow:none}
+.mo #thay{animation:len .35s cubic-bezier(.2,.8,.3,1)}@keyframes len{from{transform:translateY(16px)}}
+#mo{position:fixed;inset:0;z-index:6;display:flex;align-items:flex-end;padding:clamp(18px,5vw,64px);background:linear-gradient(90deg,rgba(8,6,10,.82),rgba(8,6,10,.35) 48%,transparent 70%)}
+#mo>div{max-width:480px}
+#mo h1{font-weight:800;font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+#mo p{margin:0 0 16px;max-width:42ch}
+#mo .hd{color:#e9d6b8}
+#mo details{margin-top:18px;font-size:.95rem;color:#dcc8a8}#mo summary{cursor:pointer;padding:8px 0;font-weight:600}
+#mo details p{margin:4px 0 0}
+#tai{height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;width:240px;margin:18px 0}#tai i{display:block;height:100%;width:0;background:var(--vang)}
+#xem{position:fixed;inset:0;z-index:5;pointer-events:none}
+#xem aside{pointer-events:auto;position:absolute;right:0;top:0;bottom:0;width:min(430px,42vw);background:#FFFAF0;color:#33231a;padding:26px 28px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+#xem .noi{overflow:auto;flex:1;min-height:0;padding-right:4px}
+#xem h2{margin:0 0 4px;font-weight:800;font-size:2rem;line-height:1.15;color:#9a3f14}
+#xem .o{margin:0 0 14px;color:#7c6552;font-size:.95rem}
+#xem .noi p{margin:0 0 12px}#xem sup a{color:#9a3f14;font-weight:700;text-decoration:none;padding:0 2px}
+#xem .hoi{background:#FFE9B0;border-radius:14px;padding:12px 16px;margin:16px 0}#xem .hoi b{display:block;font-family:'Baloo 2',sans-serif}
+#xem .nguon{font-size:.86rem;color:#6b5a4b;line-height:1.45}#xem .nguon p{margin:0 0 5px}#xem .nguon a{color:#8a3c17}
+#xem .vangnut{box-shadow:none}
+#xem .meo{position:absolute;left:0;right:min(430px,42vw);bottom:22px;text-align:center;color:#e9d6b8;pointer-events:none;margin:0;padding:0 12px}
+#xong{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(6,4,3,.72);padding:20px}
+#xong>div{background:#FFFAF0;color:#33231a;border-radius:26px;padding:30px 34px;max-width:470px;text-align:center}
+#xong h2{margin:0 0 8px;font-weight:800;font-size:2.1rem;line-height:1.15;color:#9a3f14}#xong p{margin:0 0 20px}
+#xong .hang{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#xong .phu{background:none;border:2px solid #9a3f14;color:#9a3f14}
+#khoa{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;transition:opacity .25s}
+@media(max-width:700px){
+ body{font-size:16px}
+ #bando{width:96px;right:8px;top:60px;padding:5px}#dau{left:8px;right:8px;top:8px;gap:5px;justify-content:space-between}#ds{gap:3px}#ds button{width:36px;height:40px;border-radius:12px;font-size:1rem}.phu{padding:5px 9px;font-size:.9rem;white-space:nowrap}
+ #duoi{bottom:12px;gap:9px}#lai{gap:7px;flex-wrap:wrap}#lai button:nth-child(n+1):has(small){flex-direction:column;gap:2px;text-align:center;padding:8px 10px;flex:1 0 30%}#lai button{padding:8px 12px 8px 9px;gap:7px;font-size:1.02rem;min-height:58px}#lai svg{width:22px;height:22px}#lai button.nho{min-height:44px;padding:5px 14px 5px 9px}#lai small{font-size:.78rem}
+ #thay{padding:10px 10px 10px 16px;gap:10px;width:calc(100vw - 24px);justify-content:space-between}#thay .vangnut{padding:9px 15px;font-size:1.05rem}
+ #mo{background:linear-gradient(0deg,rgba(8,6,10,.92) 30%,transparent 90%)}
+ #xem aside{left:0;top:auto;width:auto;height:46%;padding:16px 18px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;gap:8px}#xem h2{font-size:1.5rem}#xem .meo{right:0;bottom:calc(46% + 8px);font-size:.92rem}
+ #xem .vangnut{padding:9px}
+}
+@media(max-height:520px){#duoi{bottom:8px;gap:8px}#lai button{min-height:50px}#mo{align-items:center}#mo p{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="canh" tabindex="0" aria-label="Cảnh 3D trong tháp. Phím mũi tên lên để đi tới, xuống để lùi, trái và phải để quay đèn hoặc vào phòng ở ngã rẽ."></canvas>
+<div id="khoa"></div>
+<div id="dau" hidden><div id="ds"></div><button class="phu" id="tieng" aria-pressed="true">Tiếng: bật</button></div>
+<div id="bando" hidden role="img" aria-label="Sơ đồ lối đi và vị trí của em"></div>
+<div id="duoi">
+ <div id="thay" hidden><p><small>Em vừa tìm thấy</small><b></b></p><button class="vangnut">Xem 3D</button></div>
+ <div id="nhac" class="an" role="status"></div>
+ <div id="lai" hidden></div>
+</div>
+<section id="xem" hidden aria-live="polite"><p class="meo">Kéo để xoay hiện vật. Di chuột hoặc ngón tay để đổi hướng đèn.</p><aside><div class="noi"></div><button class="vangnut" id="dong">Soi đèn tiếp</button></aside></section>
+<section id="mo"><div>
+ <h1>Vào tháp soi đèn</h1>
+ <p>Trong tháp tối đen. Em cầm đèn pin đi vào, rọi lên tường và tìm đủ 7 hiện vật nhé.</p>
+ <p class="hd">Các hiện vật trong trò chơi là điêu khắc Chăm. Phần lớn đang được trưng bày ở Bảo tàng Điêu khắc Chăm Đà Nẵng, có hiện vật tìm thấy ở nơi khác như Trà Kiệu, Tháp Mẫm.</p>
+ <p class="hd" id="huong">Di chuột để rọi đèn, đưa ra mép màn hình để quay vòng. Bấm nút ở cuối màn hình để đi.</p>
+ <div id="tai"><i></i></div>
+ <button class="vangnut" id="vao" hidden>Bật đèn, bước vào tháp</button>
+ <details><summary>Cảnh trong tháp có thật không?</summary><p>Mặt ngoài dựng theo tháp C1. Lối rẽ và ba gian phòng là tưởng tượng để em khám phá. Lòng tháp Chăm thật chỉ có một gian vuông.<sup><a href="https://www.vietnammonpaysnatal.fr/kalans-du-champa/" style="color:inherit">nguồn</a></sup> Hiện vật được dựng 3D từ ảnh chụp; phần lưng và độ sâu là ước lượng. Nhiều hiện vật đang ở bảo tàng, không nằm trong tháp.</p></details>
+</div></section>
+<section id="xong" hidden><div><h2>Nhà khảo cổ nhí!</h2><p>Em đã soi đèn tìm đủ 7 hiện vật. Em có thể bấm số ở góc trên bên trái để xem lại từng hiện vật.</p><div class="hang"><button class="vangnut" id="xemlai">Xem lại hiện vật</button><button class="phu" id="choilai">Chơi lại từ đầu</button><button class="phu" id="rathap" onclick="parent!==window?parent.postMessage({soiDen:'ra'},'*'):history.back()">Ra khỏi tháp</button></div></div></section>
+<script src="../lib/giai-nen.js"></script>
+<script src="noi-dung.js"></script>
+<script type="module" src="soi-den.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Lời giải thích từng hiện vật. [n] = câu có nguồn trong NGUON; câu không có số là quan sát từ ảnh, chưa có nguồn xác nhận. */
+window.NGUON={
+ 1:['Bảo tàng Điêu khắc Chăm: Thần Ganesha','Cổng du lịch Đà Nẵng','https://danangfantasticity.com/bao-tang-dieu-khac-cham-da-nang/than-ganesha'],
+ 2:['The Birth of Brahma','Google Arts & Culture','https://artsandculture.google.com/asset/the-birth-of-brahma/PQGkDD_u7oC1LQ'],
+ 3:['Ngắm 9 bảo vật quốc gia ngàn năm tuổi','Tuổi Trẻ, 2024','https://tuoitre.vn/ngam-9-bao-vat-quoc-gia-ngan-nam-tuoi-tai-bao-tang-lau-doi-nhat-viet-nam-20240830164200377.htm'],
+ 4:['Bảo tàng Điêu khắc Chăm: Garuda','Cổng du lịch Đà Nẵng','https://danangfantasticity.com/danang-museum-of-cham-sculpture/garuda'],
+ 5:['Apsara Trà Kiệu','Google Arts & Culture','https://artsandculture.google.com/asset/apsara-tra-kieu/MAEFGB6ZUCC_rg?hl=vi'],
+ 6:['Kalans du Champa','vietnammonpaysnatal.fr','https://www.vietnammonpaysnatal.fr/kalans-du-champa/'],
+ 7:['A sacred sanctuary of the Chams','Smarthistory','https://smarthistory.org/?p=51056']};
+window.HIEN_VAT=[
+ {ma:'gach',ten:'Tượng thần trên tường gạch',o:'Lối đi, tường bên trái',
+  chu:['Đền tháp Mỹ Sơn được xây chủ yếu bằng gạch nung. Chạm khắc trên gạch là nét nghệ thuật riêng của người Chăm.[6]','Vị thần đứng thẳng trong khung cửa nhỏ, hai tay đặt trước ngực. Phần đầu tượng không còn nguyên vẹn.'],
+  hoi:'Em hãy tìm đường ghép giữa các viên gạch chạy ngang qua thân tượng.'},
+ {ma:'hoavan',ten:'Dải hoa văn',o:'Lối đi, tường bên phải',
+  chu:['Những dải hoa văn uốn lượn như dây lá chạy dọc theo phiến chạm khắc. Ở giữa có một người đứng chắp tay dưới vòm cửa.'],
+  hoi:'Em xoay hiện vật sang một bên rồi xem phần nào nhô ra nhiều nhất.'},
+ {ma:'apsara',ten:'Vũ nữ Apsara',o:'Gian phòng bên trái',
+  chu:['Hiện vật bằng đá sa thạch, tìm thấy ở Trà Kiệu, có từ khoảng thế kỉ XI.[5] Đây là hình trang trí ở chân bệ thờ hoặc chân tháp.[5]','Vũ nữ nghiêng đầu, một tay đưa lên cao, hai chân khuỵu xuống theo điệu múa.'],
+  hoi:'Em thử làm theo dáng múa này. Tay nào của vũ nữ đưa lên cao?'},
+ {ma:'garuda',ten:'Chim thần Garuda',o:'Gian phòng bên phải',
+  chu:['Tượng đá sa thạch thế kỉ XII, thuộc di tích Tháp Mẫm ở vùng Bình Định.[4] Trong thần thoại Ấn Độ, Garuda là vật cưỡi của thần Vishnu.[4]','Người Chăm dùng tượng Garuda để trang trí tháp, cùng với tượng sư tử.[4]'],
+  hoi:'Bộ phận nào cho em biết đây là một loài chim?'},
+ {ma:'sutu',ten:'Sư tử đá',o:'Gian phòng bên phải',
+  chu:['Tượng sư tử được dùng để trang trí tháp Chăm.[4]','Sư tử ngồi, hai chân trước giơ cao như đang đỡ vật nặng trên đầu. Ngực đeo nhiều vòng trang sức.'],
+  hoi:'Sư tử và chim Garuda có tư thế giống nhau ở điểm nào?'},
+ {ma:'vithan',ten:'Thần Brahma ra đời',o:'Gian phòng cuối lối đi',
+  chu:['Phù điêu bằng đá sa thạch tìm thấy ở Mỹ Sơn, có từ khoảng thế kỉ VII đến VIII. Hiện vật thật cao 115 cm, rộng 250 cm.[2]','Thần Vishnu nằm bên dưới. Phía trên, thần Brahma ngồi xếp bằng trên đoá sen.[7] Phù điêu được công nhận là bảo vật quốc gia năm 2024.[3]'],
+  hoi:'Em hãy soi theo cuống sen, từ thần nằm bên dưới lên vị thần ngồi bên trên.'},
+ {ma:'voi',ten:'Thần voi Ganesha',o:'Gian phòng cuối lối đi',
+  chu:['Tượng đá sa thạch thế kỉ VII, tìm thấy ở tháp E5, Mỹ Sơn.[1]','Ganesha là vị thần may mắn, tri thức và văn học. Thần cầm một bát đồ ngọt.[1]'],
+  hoi:'Chiếc vòi của thần đang đưa về phía vật gì?'}];

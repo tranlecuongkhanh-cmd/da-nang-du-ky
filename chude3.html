@@ -2149,14 +2149,15 @@ var C3Q = (function () {
     paginate: function (l, avail) {
       if (l.activity === 'c3-sb') return [[sbPage(avail)], [C3X.page(avail)]];
       if (l.activity === 'c3-steps') return [[stepsPage(avail)]];
+      if (l.id === '3-2-2') return [['<div class="c3-ms c3-thap" style="height:' + avail + 'px"><iframe title="Sa bàn tháp Mỹ Sơn 3D" src="sa-ban/thap-my-son/index.html" allow="fullscreen"></iframe></div>']];
       if (l.activity === 'c3-time') return [[C3T.page(avail, true)], ['<div class="c3-ms" style="height:' + avail + 'px"><iframe title="Sa bàn Mỹ Sơn qua thời gian" src="sa-ban/my-son/index.html"></iframe></div>']];
       if (l.activity === 'c3-puzzle') return [[C3P.page(avail)]];
       return null;
     },
     page: function (l, pg, avail) { if (pg.t === 'gal') return C3L.galPage(avail); if (pg.t === 'torch') return C3L.torchPage(avail); if (pg.t === 'her') return C3H.herPage(avail); if (pg.t === 'spot') return C3H.spotPage(avail); if (pg.t === 'shop') return C3Q.shopPage(avail); if (pg.t === 'order') return C3Q.orderPage(avail); return ''; },
     resize: function (l, root) {
-      if (l.activity !== 'c3-sb') return false;
-      var f = root.querySelector('.c3-sb') || root.querySelector('.c3x'); if (f) f.style.height = root.clientHeight + 'px';
+      if (l.activity !== 'c3-sb' && l.id !== '3-2-2') return false;
+      var f = root.querySelector('.c3-sb') || root.querySelector('.c3x') || root.querySelector('.c3-thap'); if (f) f.style.height = root.clientHeight + 'px';
       return true;
     },
     cleanup: function () { close360(); closeDD(); if (stopT) { stopT(); stopT = null; } },
@@ -2216,7 +2217,6 @@ var LESSONS = [
 
   /* 2 trang: ngắm ảnh thật tại Mỹ Sơn, rồi soi đèn tìm 5 bí mật trên tường tháp */
   { id: '3-2-2', parent: '3-2', code: '3.2.2.', label: 'Nét độc đáo về kiến trúc và nghệ thuật điêu khắc',
-    pages: [{ t: 'gal' }, { t: 'torch' }],
     images: [['ms-thap', 'Đền tháp gạch nung tại Khu đền tháp Mỹ Sơn']] },
 
   /* 2 trang: Di sản văn hoá thế giới (con dấu, tiếng trống), rồi tìm 5 lỗi trong tranh */
@@ -4031,7 +4031,7 @@ function showPage(i, dir) {
 function fitSlide() {
   // Ưu tiên chữ to: khi trang chật thì thu nhỏ hình (cho cột chữ rộng ra), không co chữ.
   var slide = slidesEl.querySelector('.slide'); if (!slide) return;
-  if (slide.querySelector('.vd, .wu, .c3-sb, .c3x, .c3-steps, .c3t, .c3g, .c3l, .c3h, .c3s, .c3p, .c3q, .c3o, .c2-full, .c2-split, .c2-bcp, .c2-knowpage, .c2-gmap, .c2-fl, .c2-diff, .c2-mm')) { slide.style.zoom = ''; return; } // Vận dụng tự sắp xếp
+  if (slide.querySelector('.vd, .wu, .c3-sb, .c3x, .c3-thap, .c3-steps, .c3t, .c3g, .c3l, .c3h, .c3s, .c3p, .c3q, .c3o, .c2-full, .c2-split, .c2-bcp, .c2-knowpage, .c2-gmap, .c2-fl, .c2-diff, .c2-mm')) { slide.style.zoom = ''; return; } // Vận dụng tự sắp xếp
   var H = slidesEl.clientHeight;
   function over() {
     if (slide.scrollHeight > H + 1) return true;
@@ -4424,6 +4424,6 @@ var C3X = (function () {
   return { page: page, mount: mount };
 })();
 </script>
-<script src="nhung.js?v=20261225q"></script>
+<script src="nhung.js?v=20261225r"></script>
 </body>
 </html>
