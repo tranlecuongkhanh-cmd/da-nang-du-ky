@@ -92,6 +92,22 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
   .opt.co-anh img { height: 90px; }
   .nho { width: 52px; height: 40px; }
 }
+
+/* Rồng Nhỏ dẫn vào */
+.rn { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, #E3F1F4, #FBF7EC); }
+.rn[hidden] { display: none; }
+.rn-in { display: flex; align-items: flex-end; gap: clamp(12px, 3vw, 32px); width: min(900px, 100%); }
+.rn-in img { width: clamp(140px, 24vw, 260px); flex: none; animation: rnNhun 2.4s ease-in-out infinite; }
+@keyframes rnNhun { 50% { transform: translateY(-8px); } }
+.rn-bub { position: relative; flex: 1; background: #fff; border-radius: 24px; padding: clamp(18px, 3vw, 30px); box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); margin-bottom: 60px; }
+.rn-bub::before { content: ''; position: absolute; left: -16px; bottom: 34px; border: 12px solid transparent; border-right: 18px solid #fff; border-left: 0; }
+.rn-bub small { font: 800 .85rem 'Be Vietnam Pro', sans-serif; letter-spacing: .08em; color: #E0A21B; }
+.rn-bub p { margin: 6px 0 16px; font: 600 clamp(1.1rem, 2.2vw, 1.4rem)/1.55 'Baloo 2', sans-serif; color: #1F3B44; min-height: 3em; }
+.rn-nut { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.rn-nut i { margin-right: auto; display: flex; gap: 6px; } .rn-nut i b { width: 10px; height: 10px; border-radius: 50%; background: #e3dccb; } .rn-nut i b.on { background: #F2B705; }
+.rn-nut button { border: 0; border-radius: 999px; padding: 10px 22px; font: 800 1rem 'Baloo 2', sans-serif; cursor: pointer; background: #F2B705; color: #4A3000; }
+.rn-nut button.phu { background: #fff; border: 2px solid rgba(31,94,115,.25); color: #1F5E73; }
+@media (max-width: 640px) { .rn-in { flex-direction: column; align-items: center; } .rn-bub { margin-bottom: 0; } .rn-bub::before { display: none; } }
 </style>
 <script src="quay-lai.js"></script>
 </head>
@@ -102,7 +118,7 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
 </div>
 <div id="phong"><img alt=""></div>
 <script>
-/* Luyện tập Chủ đề 3 – 9 câu, mỗi câu một hình thức. Câu cuối là câu tự luận, không chấm điểm. */
+/* Luyện tập Chủ đề 3 – 8 câu, mỗi câu một hình thức. Câu cuối là câu tự luận, không chấm điểm. */
 var CAU = [
   { k: 'ds', kieu: 'Đúng hay sai', anhO: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/ms-thap.webp', 'anh-cd1/phuoc-kieu-cong.webp', 'anh-cd1/my-son-thap-gach.webp'], de: 'Em chọn Đ (đúng) hoặc S (sai) cho mỗi câu.',
     o: ['Hòn Kẽm Đá Dừng nằm ở vùng thượng nguồn sông Thu Bồn.', 'Khu đền tháp Mỹ Sơn được xây chủ yếu bằng gỗ.', 'Làng đúc đồng Phước Kiều có lịch sử hơn 400 năm.', 'Mỹ Sơn được UNESCO công nhận Di sản văn hóa thế giới năm 2009.'], a: [1, 0, 1, 0],
@@ -116,11 +132,6 @@ var CAU = [
     bank: ['Trung tâm tôn giáo của các vương triều Chăm-pa', 'Làng nghề đúc đồng hơn 400 năm', 'Hai vách đá vôi dựng đứng bên sông Thu Bồn'],
     a: ['Hai vách đá vôi dựng đứng bên sông Thu Bồn', 'Trung tâm tôn giáo của các vương triều Chăm-pa', 'Làng nghề đúc đồng hơn 400 năm'],
     gt: 'Hòn Kẽm Đá Dừng: hai vách đá vôi bên sông. Mỹ Sơn: trung tâm tôn giáo Chăm-pa. Phước Kiều: làng đúc đồng hơn 400 năm.' },
-  { k: 'hang', kieu: 'Sắp xếp thứ tự', anhB: { 'Tạo mẫu': 'anh-cd1/qt-1.webp', 'Làm khuôn': 'anh-cd1/qt-2.webp', 'Nấu đồng': 'anh-cd1/qt-3.webp', 'Rót đồng vào khuôn': 'anh-cd1/qt-4.webp', 'Làm nguội và hoàn thiện': 'anh-cd1/qt-5.webp' }, de: 'Sắp xếp các công đoạn đúc đồng theo đúng thứ tự.', goi: 'Bấm lần lượt các công đoạn trong khung, từ bước 1 đến bước 5.',
-    ten: ['Bước 1', 'Bước 2', 'Bước 3', 'Bước 4', 'Bước 5'], so: true,
-    bank: ['Rót đồng vào khuôn', 'Tạo mẫu', 'Nấu đồng', 'Làm nguội và hoàn thiện', 'Làm khuôn'],
-    a: ['Tạo mẫu', 'Làm khuôn', 'Nấu đồng', 'Rót đồng vào khuôn', 'Làm nguội và hoàn thiện'],
-    gt: 'Tạo mẫu → Làm khuôn → Nấu đồng → Rót đồng vào khuôn → Làm nguội và hoàn thiện.' },
   { k: 'nhieu', kieu: 'Chọn nhiều đáp án', de: 'Những sản phẩm nào là sản phẩm truyền thống của làng Phước Kiều?', goi: 'Chọn tất cả các ý đúng.',
     o: ['Cồng', 'Chiêng', 'Thổ cẩm Cơ Tu', 'Chuông đồng', 'Đá mĩ nghệ Non Nước'], a: [0, 1, 3], anhO: ['anh-cd1/sp-cong.webp', 'anh-cd1/sp-chieng.webp', 'kinh-te/anh/tho-cam-co-tu.webp', 'anh-cd1/sp-chuong.webp', 'kinh-te/anh/non-nuoc.webp'],
     gt: 'Sản phẩm truyền thống của Phước Kiều là cồng, chiêng, chuông đồng. Thổ cẩm là nghề của đồng bào Cơ Tu, đá mĩ nghệ là nghề của làng Non Nước.' },
@@ -265,7 +276,7 @@ function ketQua() {
   i = CAU.length; veDots();
   var cham = kq.filter(function (x) { return x !== null && x !== undefined; }), dung = cham.filter(Boolean).length;
   $('#card').className = 'card ket';
-  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/8</div><p class="de">' + (dung >= 7 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 5 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
+  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/7</div><p class="de">' + (dung >= 6 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 4 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
   $('#lai').onclick = function () { i = 0; kq = []; $('#card').className = 'card'; ve(); };
 }
 document.addEventListener('click', function (e) { var t = e.target; if (t.classList && t.classList.contains('zoom')) { $('#phong img').src = t.getAttribute('src'); $('#phong').classList.add('hien'); } });
@@ -273,6 +284,17 @@ $('#phong').onclick = function () { this.classList.remove('hien'); };
 /* Khi mở trong khung bài học, tên bài đã có ở thanh trên nên ẩn bớt tiêu đề. */
 if (window.self !== window.top) { $('.head h1').style.visibility = 'hidden'; }
 ve();
+</script>
+<div class="rn" id="rn"><div class="rn-in"><img src="anh-cd1/rong-chao.webp" alt="Rồng Nhỏ"><div class="rn-bub"><small>RỒNG NHỎ</small><p id="rnP"></p><div class="rn-nut"><i id="rnD"></i><button type="button" class="phu" id="rnBo">Bỏ qua</button><button type="button" id="rnTiep">Tiếp</button></div></div></div></div>
+<script>
+(function () {
+  var L = ["Chào các bạn! Chúng mình vừa cùng nhau xuôi dòng Thu Bồn, vào tháp Mỹ Sơn soi đèn và ghé làng đúc đồng Phước Kiều rồi đó.", "Bây giờ, mình có mấy câu hỏi nho nhỏ để xem các bạn còn nhớ được những gì nhé.", "Có câu chọn đáp án, có câu nối, có câu nghe âm thanh. Làm xong, các bạn nhớ bấm Kiểm tra nha!"], i = 0, box = document.getElementById('rn');
+  function ve() { document.getElementById('rnP').textContent = L[i]; document.getElementById('rnD').innerHTML = L.map(function (_, j) { return '<b class="' + (j === i ? 'on' : '') + '"></b>'; }).join(''); document.getElementById('rnTiep').textContent = i < L.length - 1 ? 'Tiếp' : 'Bắt đầu làm bài'; }
+  function dong() { box.hidden = true; }
+  document.getElementById('rnTiep').onclick = function () { if (i < L.length - 1) { i++; ve(); } else dong(); };
+  document.getElementById('rnBo').onclick = dong;
+  ve();
+})();
 </script>
 </body>
 </html>

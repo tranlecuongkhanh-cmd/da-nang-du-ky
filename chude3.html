@@ -2057,17 +2057,18 @@ var C3Q = (function () {
   }
   function mountOrder(root) {
     var box = root.querySelector('.c3o'); if (!box) return null;
-    var i = 0, busy = false, sold = {}, tm = [];
+    var i = 0, busy = false, sold = {}, tm = [], DS = tronD(ORD);
+    function tronD(a) { a = a.slice(); for (var j = a.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[r]; a[r] = t; } return a; }
     var say = box.querySelector('.c3o-say'), who = box.querySelector('.c3o-who'), fc = box.querySelector('.c3o-face'), cus = box.querySelector('.c3o-cus');
     function show() {
-      var o = ORD[i]; fc.innerHTML = face(o); who.textContent = o[0]; say.textContent = o[2];
+      var o = DS[i]; fc.innerHTML = face(o); who.textContent = o[0]; say.textContent = o[2];
       box.querySelector('.c3o-cnt').textContent = 'Khách ' + (i + 1) + '/' + ORD.length;
       cus.classList.remove('in'); void cus.offsetWidth; cus.classList.add('in'); cus.classList.remove('no', 'yes');
     }
     box.querySelector('.c3o-shelf').addEventListener('click', function (e) {
-      var b = e.target.closest('.c3o-it'); if (!b || busy || b.disabled) return; var k = b.dataset.p, o = ORD[i];
+      var b = e.target.closest('.c3o-it'); if (!b || busy || b.disabled) return; var k = b.dataset.p, o = DS[i];
       if (o[3].indexOf(k) >= 0) {
-        busy = true; sold[k] = 1; b.disabled = true; b.classList.add('sold'); cus.classList.add('yes'); say.textContent = i === 5 ? 'Cảm ơn bạn! Đúng món tôi cần rồi.' : 'Cảm ơn nhé! Đúng món cần tìm rồi.'; if (SING[k]) ring(k);
+        busy = true; sold[k] = 1; b.disabled = true; b.classList.add('sold'); cus.classList.add('yes'); say.textContent = o[0] === 'Du khách nước ngoài' ? 'Cảm ơn bạn! Đúng món tôi cần rồi.' : 'Cảm ơn nhé! Đúng món cần tìm rồi.'; if (SING[k]) ring(k);
         var bin = box.querySelector('.c3o-bin[data-g="' + byK[k][2] + '"] .c3o-got'), chip = document.createElement('span'); chip.className = 'c3o-chip'; chip.innerHTML = art(k) + '<small>' + esc(byK[k][1]) + '</small>'; bin.appendChild(chip);
         tm.push(setTimeout(function () { busy = false; i++; if (i < ORD.length) show(); else win(); }, 1500));
       } else {
@@ -2077,7 +2078,7 @@ var C3Q = (function () {
     });
     function win() { box.querySelector('.c3o-win').hidden = false; }
     box.querySelector('.c3o-again').addEventListener('click', function () {
-      i = 0; sold = {}; box.querySelector('.c3o-win').hidden = true; box.querySelectorAll('.c3o-got').forEach(function (g) { g.innerHTML = ''; });
+      i = 0; sold = {}; DS = tronD(ORD); box.querySelector('.c3o-win').hidden = true; box.querySelectorAll('.c3o-got').forEach(function (g) { g.innerHTML = ''; });
       box.querySelectorAll('.c3o-it').forEach(function (b) { b.disabled = false; b.classList.remove('sold'); }); show();
     });
     show();
@@ -2122,7 +2123,7 @@ var C3Q = (function () {
     dd.querySelector('.c3-ddx').onclick = closeDD;
     host.appendChild(dd);
   }
-  window.addEventListener('message', function (e) { if (e.data === 'dd-close') closeDD(); });
+  window.addEventListener('message', function (e) { if (e.data !== 'dd-close') return; if (dd) { closeDD(); return; } if (document.querySelector('.c3-ddp')) { var n = document.getElementById('nextBtn'); if (n) n.click(); } });
   document.addEventListener('keydown', function (e) { if (dd && e.key === 'Escape' && !document.fullscreenElement) closeDD(); });
   var V360 = 'https://myson360.vn/', ov = null;
   function close360() { if (!ov) return; try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} ov.remove(); ov = null; }
@@ -2154,15 +2155,16 @@ var C3Q = (function () {
       if (l.activity === 'c3-puzzle') return [[C3P.page(avail)]];
       return null;
     },
-    page: function (l, pg, avail) { if (pg.t === 'gal') return C3L.galPage(avail); if (pg.t === 'torch') return C3L.torchPage(avail); if (pg.t === 'her') return C3H.herPage(avail); if (pg.t === 'spot') return C3H.spotPage(avail); if (pg.t === 'shop') return C3Q.shopPage(avail); if (pg.t === 'order') return C3Q.orderPage(avail); return ''; },
+    page: function (l, pg, avail) { if (pg.t === 'ddgame') return '<div class="c3-ms c3-ddp" style="height:' + avail + 'px"><iframe title="Em làm thợ đúc đồng" src="tro-choi/duc-dong/index.html" allow="fullscreen; autoplay; microphone" allowfullscreen></iframe></div>'; if (pg.t === 'thutu') return C3S.page(avail); if (pg.t === 'gal') return C3L.galPage(avail); if (pg.t === 'torch') return C3L.torchPage(avail); if (pg.t === 'her') return C3H.herPage(avail); if (pg.t === 'spot') return C3H.spotPage(avail); if (pg.t === 'shop') return C3Q.shopPage(avail); if (pg.t === 'order') return C3Q.orderPage(avail); return ''; },
     resize: function (l, root) {
-      if (l.activity !== 'c3-sb' && l.id !== '3-2-2') return false;
-      var f = root.querySelector('.c3-sb') || root.querySelector('.c3x') || root.querySelector('.c3-thap'); if (f) f.style.height = root.clientHeight + 'px';
+      if (l.activity !== 'c3-sb' && l.id !== '3-2-2' && l.id !== '3-3-2') return false;
+      var f = root.querySelector('.c3-sb') || root.querySelector('.c3x') || root.querySelector('.c3-thap') || root.querySelector('.c3-ddp') || root.querySelector('.c3st'); if (f) f.style.height = root.clientHeight + 'px';
       return true;
     },
     cleanup: function () { close360(); closeDD(); if (stopT) { stopT(); stopT = null; } },
     init: function (l, root) {
       if (root.querySelector('.c3x')) stopT = C3X.mount(root);
+      if (root.querySelector('.c3st')) stopT = C3S.mount(root);
       if (root.querySelector('.c3t')) stopT = C3T.mount(root);
       if (root.querySelector('.c3g')) stopT = C3L.mountGal(root);
       if (root.querySelector('.c3l')) stopT = C3L.mountTorch(root);
@@ -2233,12 +2235,12 @@ var LESSONS = [
     images: [['phuoc-kieu-cong', 'Cổng làng đúc đồng Phước Kiều']] },
 
   /* 5 công đoạn đúc đồng; mô hình 3D trải nghiệm sẽ gắn vào trang này */
-  { id: '3-3-2', parent: '3-3', code: '3.3.2.', label: 'Kỹ thuật và quy trình đúc đồng truyền thống', activity: 'c3-steps',
+  { id: '3-3-2', parent: '3-3', code: '3.3.2.', label: 'Kỹ thuật và quy trình đúc đồng truyền thống', pages: [{ t: 'ddgame' }, { t: 'thutu' }],
     images: [['phuoc-kieu-cong', 'Làng đúc đồng Phước Kiều']] },
 
   /* 2 trang: gian hàng biết hát, rồi nhận đơn hàng */
   { id: '3-3-3', parent: '3-3', code: '3.3.3.', label: 'Sản phẩm tiêu biểu và ý nghĩa làng nghề',
-    pages: [{ t: 'shop' }, { t: 'order' }],
+    pages: [{ t: 'order' }],
     images: [['duc-dong', 'Làng đúc đồng Phước Kiều']] },
 
   { id: 'luyen-tap', kind: 'stage', label: 'LUYỆN TẬP', icon: 'pencil', empty: true },
@@ -4031,7 +4033,7 @@ function showPage(i, dir) {
 function fitSlide() {
   // Ưu tiên chữ to: khi trang chật thì thu nhỏ hình (cho cột chữ rộng ra), không co chữ.
   var slide = slidesEl.querySelector('.slide'); if (!slide) return;
-  if (slide.querySelector('.vd, .wu, .c3-sb, .c3x, .c3-thap, .c3-steps, .c3t, .c3g, .c3l, .c3h, .c3s, .c3p, .c3q, .c3o, .c2-full, .c2-split, .c2-bcp, .c2-knowpage, .c2-gmap, .c2-fl, .c2-diff, .c2-mm')) { slide.style.zoom = ''; return; } // Vận dụng tự sắp xếp
+  if (slide.querySelector('.vd, .wu, .c3-sb, .c3x, .c3-thap, .c3-ddp, .c3st, .c3-steps, .c3t, .c3g, .c3l, .c3h, .c3s, .c3p, .c3q, .c3o, .c2-full, .c2-split, .c2-bcp, .c2-knowpage, .c2-gmap, .c2-fl, .c2-diff, .c2-mm')) { slide.style.zoom = ''; return; } // Vận dụng tự sắp xếp
   var H = slidesEl.clientHeight;
   function over() {
     if (slide.scrollHeight > H + 1) return true;
@@ -4424,6 +4426,86 @@ var C3X = (function () {
   return { page: page, mount: mount };
 })();
 </script>
-<script src="nhung.js?v=20261225r"></script>
+<style>
+/* Ghép các bước đúc đồng theo thứ tự (trang 2 bài 3.3.2) */
+.c3st { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 14px 18px; box-sizing: border-box; background: linear-gradient(180deg, #F6EBDD, #FBF7EC); border-radius: 18px; overflow: auto; }
+.c3st h2 { margin: 0; text-align: center; font: 800 clamp(1.4rem, 2.6vw, 2rem)/1.2 'Baloo 2', sans-serif; color: #8A3B17; }
+.c3st .de { margin: 0; text-align: center; font: 600 1.05rem/1.4 'Be Vietnam Pro', sans-serif; color: #3B2A20; }
+.c3st-o { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.c3st-slot { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.c3st-slot > b { text-align: center; font: 800 1rem 'Baloo 2', sans-serif; color: #fff; background: #A84F2C; border-radius: 10px; padding: 2px 0; }
+.c3st-drop { min-height: 150px; border: 2.5px dashed #C9A45A; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; color: #9A8460; font-size: .9rem; text-align: center; padding: 6px; cursor: pointer; }
+.c3st-drop.over, .c3st-drop.can { background: #FFF4D0; border-color: #E0A21B; }
+.c3st-drop.co { border-style: solid; border-color: #A84F2C; padding: 0; overflow: hidden; }
+.c3st-drop.dung { border-color: #5CB531; box-shadow: 0 0 0 3px rgba(92,181,49,.3); }
+.c3st-drop.sai { border-color: #E53935; box-shadow: 0 0 0 3px rgba(229,57,53,.25); }
+.c3st-the { display: flex; flex-direction: column; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; border: 2px solid rgba(168,79,44,.35); cursor: grab; touch-action: none; user-select: none; }
+.c3st-the img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; pointer-events: none; }
+.c3st-the span { padding: 6px 6px 8px; font: 700 .95rem/1.25 'Baloo 2', sans-serif; color: #3B2A20; text-align: center; }
+.c3st-drop .c3st-the { border: 0; border-radius: 0; }
+.c3st-khay { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; min-height: 40px; padding: 10px; border-radius: 16px; background: rgba(168,79,44,.08); }
+.c3st-the.chon { outline: 3px solid #E0A21B; }
+.c3st-the.bay { position: fixed; z-index: 99; pointer-events: none; box-shadow: 0 10px 24px rgba(0,0,0,.3); transform: rotate(-2deg); }
+.c3st-the.an { visibility: hidden; }
+.c3st-fb { display: flex; align-items: center; gap: 10px; font-size: 1rem; line-height: 1.45; }
+.c3st-fb img { width: 50px; flex: none; }
+.c3st-fb.ok { color: #2E6B12; } .c3st-fb.no { color: #B3261E; }
+.c3st-fb .sp { flex: 1; }
+.c3st-fb button { border: 0; border-radius: 999px; padding: 10px 22px; font: 800 1rem 'Baloo 2', sans-serif; cursor: pointer; background: #F2B705; color: #4A3000; }
+.c3st-fb button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) { .c3st-o, .c3st-khay { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c3st-drop { min-height: 110px; } }
+</style>
+<script>
+var C3S = (function () {
+  var B = [['Tạo mẫu', 'anh-cd1/qt-1.webp'], ['Làm khuôn', 'anh-cd1/qt-2.webp'], ['Nấu đồng', 'anh-cd1/qt-3.webp'], ['Rót đồng vào khuôn', 'anh-cd1/qt-4.webp'], ['Làm nguội và hoàn thiện', 'anh-cd1/qt-5.webp']];
+  function tron(a) { a = a.slice(); for (var j = a.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[r]; a[r] = t; } return a; }
+  function page(avail) { return '<div class="c3st" style="height:' + avail + 'px"></div>'; }
+  function mount(root) {
+    var el = root.querySelector('.c3st'), gan, khay, chon, kq, xong;
+    function moi() { gan = [null, null, null, null, null]; khay = tron([0, 1, 2, 3, 4]); chon = null; kq = null; xong = false; ve(); }
+    function the(k) { return '<div class="c3st-the' + (chon === k ? ' chon' : '') + '" data-k="' + k + '"><img src="' + B[k][1] + '" alt=""><span>' + B[k][0] + '</span></div>'; }
+    function ve(msg) {
+      var h = '<h2>Các bước đúc đồng</h2><p class="de">Em hãy kéo các thẻ vào đúng thứ tự công đoạn đúc đồng, từ Bước 1 đến Bước 5.</p><div class="c3st-o">';
+      gan.forEach(function (k, i) { h += '<div class="c3st-slot"><b>Bước ' + (i + 1) + '</b><div class="c3st-drop' + (k != null ? ' co' : '') + (kq ? (gan[i] === i ? ' dung' : ' sai') : '') + '" data-s="' + i + '">' + (k != null ? the(k) : 'Thả thẻ vào đây') + '</div></div>'; });
+      h += '</div><div class="c3st-khay">' + khay.filter(function (k) { return gan.indexOf(k) < 0; }).map(the).join('') + '</div>';
+      var cls = xong ? 'ok' : msg ? 'no' : '', txt = xong ? 'Chính xác! Quy trình đúc đồng gồm: Tạo mẫu, Làm khuôn, Nấu đồng, Rót đồng vào khuôn, rồi Làm nguội và hoàn thiện.' : msg || 'Bấm vào thẻ đã đặt để gỡ ra. Đặt đủ 5 thẻ rồi bấm Kiểm tra.';
+      h += '<div class="c3st-fb ' + cls + '"><img src="' + ROng(xong ? 'vui' : msg ? 'buon' : 'ngac-nhien') + '" alt=""><span class="sp">' + txt + '</span>' +
+        (xong ? '<button type="button" data-lai>Làm lại</button>' : '<button type="button" data-kt' + (gan.indexOf(null) >= 0 ? ' disabled' : '') + '>Kiểm tra</button>') + '</div>';
+      el.innerHTML = h;
+    }
+    function dat(s, k) { var o = gan.indexOf(k); if (o >= 0) gan[o] = null; gan[s] = k; chon = null; kq = null; ve(); }
+    function onClick(e) {
+      if (e.target.closest('[data-lai]')) return moi();
+      if (e.target.closest('[data-kt]')) {
+        kq = true; var sai = gan.filter(function (k, i) { return k !== i; }).length;
+        if (!sai) { xong = true; ve(); return; }
+        ve(); setTimeout(function () { gan = gan.map(function (k, i) { return k === i ? k : null; }); kq = null; ve('Có ' + sai + ' bước chưa đúng chỗ, các thẻ sai đã được gỡ ra. Em thử lại nhé!'); }, 1300); return;
+      }
+    }
+    function onDown(e) {
+      var c = e.target.closest('.c3st-the'), d = e.target.closest('.c3st-drop');
+      if (!c) { if (d && chon != null) dat(+d.dataset.s, chon); return; }
+      if (xong) return;
+      var k = +c.dataset.k, x0 = e.clientX, y0 = e.clientY, r = c.getBoundingClientRect(), g = null, ov = null;
+      function at(x, y) { var t = document.elementFromPoint(x, y); return t && t.closest ? t.closest('.c3st-drop') : null; }
+      function mv(ev) {
+        if (!g && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) > 6) { g = c.cloneNode(true); g.classList.add('bay'); g.style.width = r.width + 'px'; document.body.appendChild(g); c.classList.add('an'); }
+        if (g) { g.style.left = (r.left + ev.clientX - x0) + 'px'; g.style.top = (r.top + ev.clientY - y0) + 'px'; var s2 = at(ev.clientX, ev.clientY); if (ov && ov !== s2) ov.classList.remove('over'); ov = s2; if (ov) ov.classList.add('over'); }
+      }
+      function up(ev) {
+        removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        if (!g) { var inS = c.closest('.c3st-drop'); if (inS && chon == null) { gan[+inS.dataset.s] = null; kq = null; ve(); } else { chon = chon === k ? null : k; ve(); } return; }
+        g.remove(); var s2 = at(ev.clientX, ev.clientY); if (s2) dat(+s2.dataset.s, k); else { c.classList.remove('an'); if (ov) ov.classList.remove('over'); }
+      }
+      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); e.preventDefault();
+    }
+    el.addEventListener('click', onClick); el.addEventListener('pointerdown', onDown);
+    moi();
+    return function () { el.removeEventListener('click', onClick); el.removeEventListener('pointerdown', onDown); };
+  }
+  return { page: page, mount: mount };
+})();
+</script>
+<script src="nhung.js?v=20261225s"></script>
 </body>
 </html>

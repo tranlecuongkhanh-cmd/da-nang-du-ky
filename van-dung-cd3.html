@@ -23,6 +23,22 @@ h1 { margin: 0; text-align: center; font: 800 clamp(1.5rem, 3vw, 2.1rem)/1.2 var
 .lon b { color: #fff; font: 800 clamp(1.3rem, 2.6vw, 1.9rem) var(--font-d); }
 .lon small { color: rgba(255,255,255,.7); font-size: .9rem; }
 @media (max-width: 900px) { .luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Rồng Nhỏ dẫn vào */
+.rn { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, #E3F1F4, #FBF7EC); }
+.rn[hidden] { display: none; }
+.rn-in { display: flex; align-items: flex-end; gap: clamp(12px, 3vw, 32px); width: min(900px, 100%); }
+.rn-in img { width: clamp(140px, 24vw, 260px); flex: none; animation: rnNhun 2.4s ease-in-out infinite; }
+@keyframes rnNhun { 50% { transform: translateY(-8px); } }
+.rn-bub { position: relative; flex: 1; background: #fff; border-radius: 24px; padding: clamp(18px, 3vw, 30px); box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); margin-bottom: 60px; }
+.rn-bub::before { content: ''; position: absolute; left: -16px; bottom: 34px; border: 12px solid transparent; border-right: 18px solid #fff; border-left: 0; }
+.rn-bub small { font: 800 .85rem 'Be Vietnam Pro', sans-serif; letter-spacing: .08em; color: #E0A21B; }
+.rn-bub p { margin: 6px 0 16px; font: 600 clamp(1.1rem, 2.2vw, 1.4rem)/1.55 'Baloo 2', sans-serif; color: #1F3B44; min-height: 3em; }
+.rn-nut { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.rn-nut i { margin-right: auto; display: flex; gap: 6px; } .rn-nut i b { width: 10px; height: 10px; border-radius: 50%; background: #e3dccb; } .rn-nut i b.on { background: #F2B705; }
+.rn-nut button { border: 0; border-radius: 999px; padding: 10px 22px; font: 800 1rem 'Baloo 2', sans-serif; cursor: pointer; background: #F2B705; color: #4A3000; }
+.rn-nut button.phu { background: #fff; border: 2px solid rgba(31,94,115,.25); color: #1F5E73; }
+@media (max-width: 640px) { .rn-in { flex-direction: column; align-items: center; } .rn-bub { margin-bottom: 0; } .rn-bub::before { display: none; } }
 </style>
 <script src="quay-lai.js"></script>
 </head>
@@ -52,6 +68,17 @@ luoi.addEventListener('click', function (e) {
 });
 lon.addEventListener('click', function () { lon.hidden = true; });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lon.hidden = true; });
+</script>
+<div class="rn" id="rn"><div class="rn-in"><img src="anh-cd1/rong-vui.webp" alt="Rồng Nhỏ"><div class="rn-bub"><small>RỒNG NHỎ</small><p id="rnP"></p><div class="rn-nut"><i id="rnD"></i><button type="button" class="phu" id="rnBo">Bỏ qua</button><button type="button" id="rnTiep">Tiếp</button></div></div></div></div>
+<script>
+(function () {
+  var L = ["Quê hương Đà Nẵng của chúng mình có biết bao cảnh đẹp và di sản quý, bạn bè khắp nơi đều muốn đến thăm.", "Hôm nay, các bạn hãy thử làm hướng dẫn viên nhí nhé! Chọn một nơi mà bạn thích nhất trong các bức ảnh.", "Rồi giới thiệu thật tự tin cho các bạn du khách nghe. Mình tin các bạn sẽ làm thật tốt!"], i = 0, box = document.getElementById('rn');
+  function ve() { document.getElementById('rnP').textContent = L[i]; document.getElementById('rnD').innerHTML = L.map(function (_, j) { return '<b class="' + (j === i ? 'on' : '') + '"></b>'; }).join(''); document.getElementById('rnTiep').textContent = i < L.length - 1 ? 'Tiếp' : 'Bắt đầu'; }
+  function dong() { box.hidden = true; }
+  document.getElementById('rnTiep').onclick = function () { if (i < L.length - 1) { i++; ve(); } else dong(); };
+  document.getElementById('rnBo').onclick = dong;
+  ve();
+})();
 </script>
 </body>
 </html>
