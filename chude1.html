@@ -3395,14 +3395,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); els
 .kh-sb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .kh-tb { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .kh.kh1 { grid-template-columns: minmax(0, 1fr); width: min(1100px, 100%); margin: 0 auto; }
-.kh1 .kh-t th { font-size: 1em; } .kh1 .kh-o { font-size: 1.08em; min-height: clamp(110px, 22vh, 170px); } .kh1 .kh-chips .prchip { font-size: 1.15em; } .kh1 .kh-tb { gap: 16px; }
+.kh1 .kh-t th { font-size: 1em; } .kh1 .kh-o { font-size: 1.2em; min-height: clamp(80px, 14vh, 120px); } .kh1 .kh-chips .prchip { font-size: 1.15em; } .kh1 .kh-tb { gap: 16px; }
 .kh-cap { font: 800 1.15em 'Baloo 2', sans-serif; color: #1F5E73; text-align: center; text-transform: uppercase; letter-spacing: .03em; }
 .kh-t { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; }
 .kh-t th, .kh-t td { border: 1.5px solid #6B7F84; padding: 0; text-align: center; }
 .kh-t th { font: 700 .82em/1.15 'Baloo 2', sans-serif; color: #1F3B44; padding: 6px 2px; background: #FFFDF7; }
 .kh-t th i { font-style: normal; }
 .kh-t th b { display: block; font-size: 1.35em; color: #1F5E73; }
-.kh-t th.ro { width: 9%; font-size: 1em; }
+.kh-t th.ro { width: 11%; font-size: 1em; }
 .kh-o { min-height: clamp(78px, 15vh, 120px); height: 100%; display: flex; align-items: center; justify-content: center; padding: 4px; font: 700 .9em/1.2 'Baloo 2', sans-serif; color: #1F3B44; cursor: pointer;
   background: color-mix(in srgb, var(--c) 30%, #fff); outline: 2.5px dashed color-mix(in srgb, var(--c) 80%, #1F5E73); outline-offset: -7px; }
 .kh-o.co { background: var(--c); outline: 0; }
@@ -3435,6 +3435,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); els
   .gn > *, .kh > *, .q10 > * { min-height: auto; } .gn-map { align-self: start; flex: none; }
   .gn-chips { flex-direction: row; flex-wrap: wrap; }
   .kh-sb { min-height: 240px; }
+  .kh1 .kh-t th { font-size: .8em; } .kh1 .kh-t th b { font-size: 1.1em; } .kh1 .kh-o { font-size: .82em; min-height: 70px; } .kh1 .kh-chips .prchip { font-size: .95em; }
   .kh-t th i { display: none; } .kh-t th.ro { width: 13%; font-size: .78em; } .kh-o { font-size: .68em; min-height: 92px; padding: 2px; outline-offset: -4px; } .kh-chips .prchip { font-size: .85em; }
   .gn-dot { min-width: 26px; height: 26px; font-size: .68em; padding: 0 5px; } .gn-dot b { width: 17px; height: 17px; }
 }
@@ -3494,26 +3495,27 @@ var CDQ = (function () {
   });
 
   /* ---------- Bảng thông tin về khí hậu ở Đà Nẵng (như Bảng 1 trong tài liệu GDĐP Đà Nẵng) ---------- */
-  var KH = [ // [id, nhãn, số tháng gộp, màu ô]
-    ['t1', 'Khô và lạnh', 1, '#7FD6C2'], ['t2', 'Khô mát', 1, '#5BC0EB'], ['t35', 'Khô ấm', 3, '#F6B98E'], ['t68', 'Khô và nóng', 3, '#FFE38F'],
-    ['t9', 'Mưa bão, lũ lụt và ấm', 1, '#A6D867'], ['t1011', 'Mưa bão, mát trời', 2, '#3DBB6E'], ['t12', 'Mưa, mát trời', 1, '#4FC3F7']
+  var KH = [ // [id, nhãn, số tháng gộp, màu ô, hàng]
+    ['kho', 'Mùa khô', 8, '#F6C68E', 'mua'], ['mua', 'Mùa mưa', 4, '#5BC0EB', 'mua'],
+    ['lanh', 'Lạnh', 2, '#7FD6C2', 'tt'], ['am', 'Ấm', 3, '#F6B98E', 'tt'], ['nong', 'Nóng', 3, '#FFE38F', 'tt'], ['bao', 'Mưa bão, lũ lụt', 4, '#3DBB6E', 'tt']
   ];
+  var KHR = [['mua', 'Mùa'], ['tt', 'Thời tiết']];
   Q.khihau = {
     html: function (S, head) {
       var s = st('khihau', function () { return { v: {}, checked: false, order: shuffle(KH.map(function (r) { return r[0]; })) }; });
       var name = {}; KH.forEach(function (r) { name[r[0]] = r[1]; });
       var used = {}; Object.keys(s.v).forEach(function (k) { used[s.v[k]] = 1; });
       var th = '<tr><th class="ro">Tháng</th>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (m) { return '<th><i>Tháng</i><b>' + m + '</b></th>'; }).join('') + '</tr>';
-      var row = '<tr><th class="ro">Mùa</th>' + KH.map(function (r) {
+      var row = KHR.map(function (h) { return '<tr><th class="ro">' + h[1] + '</th>' + KH.filter(function (r) { return r[4] === h[0]; }).map(function (r) {
         var v = s.v[r[0]], c = s.checked && v ? (v === r[0] ? ' right' : ' wrong') : '';
         return '<td colspan="' + r[2] + '"><div class="kh-o' + (v ? ' co' : '') + c + '" data-o="' + r[0] + '" style="--c:' + r[3] + '">' + (v ? E(name[v]) : '') + '</div></td>';
-      }).join('') + '</tr>';
+      }).join('') + '</tr>'; }).join('');
       return head('Em hãy kéo các thẻ vào đúng ô để hoàn thiện Bảng thông tin về khí hậu ở Đà Nẵng.') +
         '<div class="kh kh1">' +
         '<div class="kh-tb"><div class="kh-cap">Bảng thông tin về khí hậu ở Đà Nẵng</div><table class="kh-t">' + th + row + '</table>' +
         '<div class="kh-chips">' + s.order.filter(function (id) { return !used[id]; }).map(function (id) { return '<span class="prchip" data-id="' + id + '">' + E(name[id]) + '</span>'; }).join('') + '</div>' +
         '<p class="kh-note">Bấm vào ô đã gắn để gỡ thẻ ra.</p></div></div>' +
-        fb(s, 'khihau', 'Kéo thẻ thả vào ô trong hàng "Mùa" (hoặc bấm thẻ rồi bấm ô), gắn đủ 7 ô rồi bấm "Kiểm tra".', 'Chính xác! Mùa khô từ tháng 1 đến tháng 8, mùa mưa từ tháng 9 đến tháng 12. Những tháng cuối năm thường có mưa lớn và bão.', function (r) { return 'Em gắn đúng ' + r[0] + '/' + r[1] + ' ô. Ô viền đỏ chưa đúng, em sửa lại nhé!'; });
+        fb(s, 'khihau', 'Kéo thẻ thả vào ô trống (hoặc bấm thẻ rồi bấm ô), gắn đủ 6 ô rồi bấm "Kiểm tra".', 'Chính xác! Đà Nẵng có 2 mùa: mùa khô từ tháng 1 đến tháng 8, mùa mưa từ tháng 9 đến tháng 12. Đầu năm trời lạnh, rồi ấm dần, giữa năm nắng nóng, cuối năm hay có mưa bão, lũ lụt.', function (r) { return 'Em gắn đúng ' + r[0] + '/' + r[1] + ' ô. Ô viền đỏ chưa đúng, em sửa lại nhé!'; });
     },
     init: function (root, rr) {
       var s = pr.a.khihau;
@@ -3523,7 +3525,7 @@ var CDQ = (function () {
     result: function (s) { var n = KH.filter(function (r) { return s.v[r[0]] === r[0]; }).length; return [n, KH.length, Object.keys(s.v).length === KH.length]; },
     rows: function (s, R) {
       var name = {}; KH.forEach(function (r) { name[r[0]] = r[1]; });
-      var m = 1; KH.forEach(function (r) { var lb = r[2] > 1 ? 'Tháng ' + m + ' – ' + (m + r[2] - 1) : 'Tháng ' + m; m += r[2]; var v = s && s.v[r[0]]; R(lb, v ? name[v] : '—', r[1], v === r[0]); });
+      KHR.forEach(function (h) { var m = 1; KH.forEach(function (r) { if (r[4] !== h[0]) return; var lb = h[1] + ' · tháng ' + m + (r[2] > 1 ? ' – ' + (m + r[2] - 1) : ''); m += r[2]; var v = s && s.v[r[0]]; R(lb, v ? name[v] : '—', r[1], v === r[0]); }); });
     }
   };
 
@@ -3593,6 +3595,6 @@ var CDQ = (function () {
 })();
 </script>
 
-<script src="nhung.js?v=20261225z"></script>
+<script src="nhung.js?v=20261226b"></script>
 </body>
 </html>
