@@ -93,6 +93,46 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
   .nho { width: 52px; height: 40px; }
 }
 
+/* Toàn màn hình: thẻ câu hỏi lấp đầy khung, chữ và hình to hơn */
+.wrap { width: 100%; max-width: 1400px; height: 100vh; min-height: 0; padding: 12px clamp(12px, 2.4vw, 32px) 14px; gap: 10px; }
+.card { flex: 1; min-height: 0; overflow: auto; gap: clamp(10px, 2vh, 20px); padding: clamp(16px, 2.6vw, 32px); }
+.card > .nut { margin-top: auto; }
+.de { font-size: clamp(1.2rem, 1.9vw, 1.6rem); display: flex; gap: 12px; align-items: baseline; }
+.de .no { flex-shrink: 0; background: var(--teal); color: #fff; border-radius: 999px; padding: 2px 14px; font: 800 .8em var(--font-d); }
+.goi-y { font-size: 1.05rem; }
+.tf { flex: 1; justify-content: space-evenly; gap: clamp(8px, 1.6vh, 16px); }
+.tf-row { padding: clamp(8px, 1.4vh, 14px) 14px; gap: 16px; }
+.tf-row span { font-size: clamp(1.02rem, 1.5vw, 1.3rem); }
+.tf-row .nho { width: clamp(64px, 9vw, 120px); height: clamp(48px, 9vh, 84px); }
+.ds { width: 60px; height: 50px; font-size: 1.25rem; }
+.hang { padding: clamp(6px, 1.6vh, 16px) 0; gap: 16px; }
+.hang .ten { font-size: clamp(1.02rem, 1.5vw, 1.3rem); }
+.hang .nho { width: clamp(64px, 9vw, 120px); height: clamp(48px, 9vh, 84px); }
+.hang .slot { min-height: 56px; font-size: 1.1rem; }
+.bank { padding: 14px; gap: 10px; }
+.tu { font-size: clamp(1rem, 1.4vw, 1.2rem); padding: 10px 16px; }
+.opts { flex: 1; align-content: center; gap: 14px; }
+.opt.co-anh { font-size: clamp(1rem, 1.4vw, 1.2rem); padding: 10px; }
+.opt.co-anh img { height: clamp(110px, 30vh, 280px); }
+.the { width: min(100%, calc((100vh - 260px) * 2)); gap: 14px; }
+.th .truoc { font-size: clamp(1rem, 1.6vw, 1.35rem); }
+.th .sau { font-size: 2.6rem; }
+.lat-tt { font-size: 1.05rem; text-align: center; }
+.card > div:has(> .hang) { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.the { width: min(100%, calc((100vh - 290px) * 2)); }
+html:not(.nhung) .head { padding-left: 96px; }
+@media (max-width: 620px) {
+  .wrap { height: auto; min-height: 100vh; }
+  .card { overflow: visible; }
+  .the { width: 100%; gap: 6px; }
+  .th .truoc { font-size: .72rem; } .th .sau { font-size: 1.4rem; }
+  .opt.co-anh img { height: 90px; }
+  .tf-row .nho, .hang .nho { width: 52px; height: 40px; }
+  .ds { width: 40px; height: 38px; font-size: 1rem; }
+  .tf-row { gap: 8px; padding: 8px; } .tf-row span { font-size: .98rem; }
+  html:not(.nhung) .head { padding-left: 84px; }
+}
+
 /* Rồng Nhỏ dẫn vào */
 .rn { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, #E3F1F4, #FBF7EC); }
 .rn[hidden] { display: none; }
@@ -109,6 +149,7 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
 .rn-nut button.phu { background: #fff; border: 2px solid rgba(31,94,115,.25); color: #1F5E73; }
 @media (max-width: 640px) { .rn-in { flex-direction: column; align-items: center; } .rn-bub { margin-bottom: 0; } .rn-bub::before { display: none; } }
 </style>
+<script>if (window.self !== window.top || /[?&]nhung=1/.test(location.search)) document.documentElement.classList.add('nhung');</script>
 <script src="quay-lai.js"></script>
 </head>
 <body>
@@ -118,15 +159,11 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
 </div>
 <div id="phong"><img alt=""></div>
 <script>
-/* Luyện tập Chủ đề 3 – 5 câu, mỗi câu một hình thức. */
+/* Luyện tập Chủ đề 3 – 4 câu, mỗi câu một hình thức. */
 var CAU = [
   { k: 'ds', kieu: 'Đúng hay sai', anhO: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/ms-thap.webp', 'anh-cd1/phuoc-kieu-cong.webp', 'anh-cd1/my-son-thap-gach.webp'], de: 'Em chọn Đ (đúng) hoặc S (sai) cho mỗi câu.',
     o: ['Hòn Kẽm Đá Dừng nằm ở vùng thượng nguồn sông Thu Bồn.', 'Khu đền tháp Mỹ Sơn được xây chủ yếu bằng gỗ.', 'Làng đúc đồng Phước Kiều có lịch sử hơn 400 năm.', 'Mỹ Sơn được UNESCO công nhận Di sản văn hóa thế giới năm 2009.'], a: [1, 0, 1, 0],
     gt: 'Đền tháp Mỹ Sơn xây chủ yếu bằng gạch nung. Mỹ Sơn được UNESCO công nhận ngày 04/12/1999.' },
-  { k: 'dien', kieu: 'Điền từ', anh: 'kinh-te/anh/danh-ca-thu-bon.webp', de: 'Chọn từ trong khung, điền vào chỗ trống.',
-    doan: 'Sông Thu Bồn là trục {0} đường thủy tự nhiên, bồi đắp {1} cho hai bờ, rồi đổ ra Biển Đông qua {2}.',
-    bank: ['Cửa Đại', 'phù sa', 'giao thông'], a: ['giao thông', 'phù sa', 'Cửa Đại'],
-    gt: 'Sông Thu Bồn là trục giao thông đường thủy tự nhiên, bồi đắp phù sa cho hai bờ, rồi đổ ra Biển Đông qua Cửa Đại.' },
   { k: 'hang', kieu: 'Nối cột', anhT: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/my-son-toan-canh.webp', 'anh-cd1/phuoc-kieu-cong.webp'], de: 'Chọn lời giới thiệu phù hợp cho mỗi địa danh.',
     ten: ['Hòn Kẽm Đá Dừng', 'Khu đền tháp Mỹ Sơn', 'Làng Phước Kiều'],
     bank: ['Trung tâm tôn giáo của các vương triều Chăm-pa', 'Làng nghề đúc đồng hơn 400 năm', 'Hai vách đá vôi dựng đứng bên sông Thu Bồn'],
@@ -187,7 +224,7 @@ function giaTri(card) { return [].map.call(card.querySelectorAll('.slot'), funct
 
 function ve() {
   veDots(); st = {};
-  var c = CAU[i], card = $('#card'), h = '<span class="kieu">Câu ' + (i + 1) + ' · ' + c.kieu + '</span><p class="de">' + esc(c.de) + '</p>' + (c.goi ? '<p class="goi-y">' + esc(c.goi) + '</p>' : '') + (c.anh ? '<img class="minh zoom" src="' + c.anh + '" alt="">' : '');
+  var c = CAU[i], card = $('#card'), h = '<p class="de"><span class="no">Câu ' + (i + 1) + '</span>' + esc(c.de) + '</p>' + (c.goi ? '<p class="goi-y">' + esc(c.goi) + '</p>' : '') + (c.anh ? '<img class="minh zoom" src="' + c.anh + '" alt="">' : '');
   if (c.k === 'mot' || c.k === 'nhieu') h += '<div class="opts">' + c.o.map(function (o, j) { return '<button class="opt' + (c.anhO ? ' co-anh' : '') + '" data-j="' + j + '">' + (c.anhO ? '<img src="' + c.anhO[j] + '" alt="">' : '') + '<span>' + String.fromCharCode(65 + j) + '. ' + esc(o) + '</span></button>'; }).join('') + '</div>';
   if (c.k === 'ds') h += '<div class="tf">' + c.o.map(function (o, j) { return '<div class="tf-row" data-j="' + j + '">' + (c.anhO ? '<img class="nho zoom" src="' + c.anhO[j] + '" alt="">' : '') + '<span>' + String.fromCharCode(97 + j) + ') ' + esc(o) + '</span><button class="ds" data-v="1">Đ</button><button class="ds" data-v="0">S</button></div>'; }).join('') + '</div>';
   if (c.k === 'dien') h += '<div class="doan">' + esc(c.doan).replace(/\{(\d)\}/g, function (m, n) { return oTrong(n); }) + '</div>' + khungTu(c.bank);
@@ -268,7 +305,7 @@ function ketQua() {
   i = CAU.length; veDots();
   var cham = kq.filter(function (x) { return x !== null && x !== undefined; }), dung = cham.filter(Boolean).length;
   $('#card').className = 'card ket';
-  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/5</div><p class="de">' + (dung >= 5 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 3 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
+  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/4</div><p class="de">' + (dung >= 4 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 2 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
   $('#lai').onclick = function () { i = 0; kq = []; $('#card').className = 'card'; ve(); };
 }
 document.addEventListener('click', function (e) { var t = e.target; if (t.classList && t.classList.contains('zoom')) { $('#phong img').src = t.getAttribute('src'); $('#phong').classList.add('hien'); } });
