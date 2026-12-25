@@ -1287,6 +1287,13 @@ var LESSONS = [
     donts: ['Xả rác bừa bãi xuống đường phố, sông hồ, bãi biển', 'Bẻ cành ngắt hoa, phá hoại cây xanh', 'Săn bắt hoặc sử dụng các sản phẩm từ động vật hoang dã']
   },
 
+  /* Thử thách ngay sau từng phần học (dùng khung bài tập của Luyện tập) */
+  { id: 'tt-vi-tri', parent: '1-1', code: '', label: 'Thử thách: Vị trí địa lí', activity: 'practice', steps: [{ t: 'compass', no: 'Câu 1' }, { t: 'mcq', no: 'Câu 2' }, { t: 'finish' }] },
+  { id: 'tt-dia-hinh', parent: '1-2', code: '', label: 'Thử thách: Sa bàn địa hình', activity: 'practice', steps: [{ t: 'diahinh', no: 'Câu 1' }, { t: 'finish' }] },
+  { id: 'tt-khi-hau', parent: '1-2', code: '', label: 'Thử thách: Bảng khí hậu', activity: 'practice', steps: [{ t: 'khihau', no: 'Câu 1' }, { t: 'finish' }] },
+  { id: 'tt-song-ngoi', parent: '1-2', code: '', label: 'Thử thách: Sông ngòi', activity: 'practice', steps: [{ t: 'songngoi', no: 'Câu 1' }, { t: 'finish' }] },
+  { id: 'tt-dan-cu', parent: '1-3', code: '', label: 'Thử thách: Dân cư', activity: 'practice', steps: [{ t: 'slider', no: 'Câu 1' }, { t: 'tf', no: 'Câu 2' }, { t: 'finish' }] },
+
   { id: 'luyen-tap', kind: 'stage', label: 'LUYỆN TẬP', icon: 'pencil', activity: 'practice' },
   { id: 'van-dung', kind: 'stage', label: 'VẬN DỤNG', icon: 'rocket', activity: 'apply' }
 ];
@@ -2055,9 +2062,7 @@ var PR = {
   ],
   steps: [
     { t: 'intro' },
-    { t: 'compass', no: 'Câu 1' }, { t: 'mcq', no: 'Câu 2' }, { t: 'matchImg', no: 'Câu 3' }, { t: 'fill', no: 'Câu 4' },
-    { t: 'tf', no: 'Câu 5' }, { t: 'slider', no: 'Câu 6' }, { t: 'matchText', no: 'Câu 7' }, { t: 'sector', no: 'Câu 8' },
-    { t: 'trash', no: 'Câu 9' },
+    { t: 'q10', no: 'Câu 1' },
     { t: 'finish' }
   ],
   compass: { cards: [['n', 'Thành phố Huế'], ['w', 'Nước CHDCND Lào'], ['s', 'Tỉnh Quảng Ngãi'], ['e', 'Biển Đông']] },
@@ -2088,6 +2093,10 @@ function prReset() { pr = { i: 0, a: {}, first: {}, snap: {}, rv: false }; } // 
 var prKeep = false, prTimer = null, prRetry = null;
 // Mỗi câu ôn kiến thức của bài nào (để dẫn học sinh về ôn lại)
 var PR_LINK = {
+  q10: ['Ô chữ bí mật: ôn tập toàn chủ đề', '1-1', 0],
+  diahinh: ['Các vùng địa hình trên sa bàn', '1-2-1', 0],
+  khihau: ['Bảng khí hậu theo tháng của Đà Nẵng', '1-2-2', 0],
+  songngoi: ['Sông ngòi Đà Nẵng trên mô hình', '1-2-3', 0],
   compass: ['Các phía tiếp giáp của thành phố Đà Nẵng', '1-1', 0],
   mcq: ['Vị trí, ngày thành lập, trung tâm và số xã, phường', '1-1', 1],
   matchImg: ['Các cảnh thiên nhiên: sông Hàn, Bà Nà, hồ Phú Ninh, Sơn Trà', '1-2-1', 0],
@@ -2100,8 +2109,8 @@ var PR_LINK = {
 };
 var PR_TALK = [
   ['chao', 'Chào các bạn! Chúng mình vừa khám phá biết bao điều thú vị về thành phố Đà Nẵng rồi đó!'],
-  ['kinh-lup', 'Bây giờ, mình có 9 câu hỏi nho nhỏ để xem các bạn còn nhớ được những gì nhé.'],
-  ['ngac-nhien', 'Có câu thì kéo thả, có câu thì nối, có câu thì chọn đáp án. Làm xong, các bạn nhớ bấm "Kiểm tra" nha!'],
+  ['kinh-lup', 'Bây giờ, mình cùng giải một ô chữ bí mật để ôn lại cả chủ đề nhé.'],
+  ['ngac-nhien', 'Mỗi hàng ngang là một điều chúng mình đã học: vị trí, địa hình, khí hậu, sông ngòi, dân cư, kinh tế. Giải xong sẽ hiện từ khoá hàng dọc!'],
   ['vui', 'Lỡ sai cũng đừng lo, mình sẽ chỉ cho các bạn chỗ cần ôn lại. Sẵn sàng chưa nào? Bắt đầu thôi!']
 ];
 prReset();
@@ -2139,7 +2148,7 @@ function prRender() {
     body = prQ(S);
   }
   var isFirst = pr.i === 0;
-  var foot = pr.rv && S.no ? '<div class="pr-foot rvfoot"><button class="wu-btn" type="button" data-act="prev"' + (PR.steps[pr.i - 1].no ? '' : ' disabled') + '>‹ Câu trước</button>' +
+  var foot = pr.rv && S.no ? '<div class="pr-foot rvfoot"><button class="wu-btn" type="button" data-act="prev"' + (PR.steps[pr.i - 1] && PR.steps[pr.i - 1].no ? '' : ' disabled') + '>‹ Câu trước</button>' +
     '<button class="wu-btn" type="button" data-act="rvback">↩ Quay lại kết quả</button>' +
     '<button class="wu-btn go" type="button" data-act="next">' + (PR.steps[pr.i + 1].no ? 'Câu sau ›' : 'Xem kết quả ›') + '</button></div>' : (S.t === 'finish' || S.t === 'intro') ? '' : '<div class="pr-foot"><button class="wu-btn" type="button" data-act="prev"' + (isFirst ? ' disabled' : '') + '>‹ Quay lại</button>' +
     '<span class="lbl">' + (S.no || '') + '</span>' +
@@ -2193,10 +2202,10 @@ function prResultsHTML() {
     '<circle cx="64" cy="64" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" transform="rotate(-90 64 64)" class="ring-v" data-off="' + (C * (1 - pct / 100)).toFixed(1) + '"/>' +
     '<text x="64" y="66" text-anchor="middle" class="ring-t">' + sc.ok + '/' + sc.total + '</text><text x="64" y="84" text-anchor="middle" class="ring-s">' + pct + '% hoàn thành</text></svg>' +
     '<img class="res-rong" src="' + ROng('chao') + '" alt=""></div></div>' +
-    '<div class="res-r"><div class="res-k">Hoàn thành bài luyện tập</div><h3>Kết quả của em</h3><p class="res-say">' + say + '</p>' +
+    '<div class="res-r"><div class="res-k">' + (current === 'luyen-tap' ? 'Hoàn thành bài luyện tập' : 'Hoàn thành thử thách') + '</div><h3>Kết quả của em</h3><p class="res-say">' + say + '</p>' +
     '<div class="res-st"><div><b>' + sc.ok + '</b><span>Câu đúng</span></div><div><b>' + nw + '</b><span>Cần xem lại</span></div><div><b>' + pct + '%</b><span>Mức hoàn thành</span></div></div>' +
     (nw ? '<details class="rmenu"><summary><span>📋 Những câu em cần xem lại <em>' + nw + '</em></span><i aria-hidden="true">▾</i></summary><div class="rlist">' + list + '</div></details>' : '<div class="rall">🎉 Em không sai câu nào. Thật tuyệt!</div>') +
-    '<div class="row"><button class="wu-btn" type="button" data-act="review">Xem đáp án</button><button class="wu-btn" type="button" data-act="restart">↻ Làm lượt mới</button><button class="wu-btn go" type="button" data-act="vandung">Sang phần Vận dụng ›</button></div></div></div>';
+    '<div class="row"><button class="wu-btn" type="button" data-act="review">Xem đáp án</button><button class="wu-btn" type="button" data-act="restart">↻ Làm lượt mới</button>' + (current === 'luyen-tap' ? '<button class="wu-btn go" type="button" data-act="vandung">Sang phần Vận dụng ›</button>' : '') + '</div></div></div>';
 }
 function showBackRes(label) {
   var b = document.getElementById('backRes');
@@ -2211,6 +2220,7 @@ function prReviewRows(t) { // bài làm lần đầu của em so với đáp án
   var s = pr.snap[t], rows = [], none = '—';
   var R = function (c, mine, ans, ok, note) { rows.push({ c: c, mine: mine, ans: ans, ok: s ? ok : null, note: note || '' }); };
   var thumb = function (im) { return '<img class="rvimg" src="' + IMG + im + '.webp" alt="">'; };
+  if (window.CDQ && CDQ[t]) { CDQ[t].rows(s, R, thumb); return rows; }
   if (t === 'compass') {
     var nm = {}; PR.compass.cards.forEach(function (c) { nm[c[0]] = c[1]; });
     [['n', 'Phía Bắc'], ['e', 'Phía Đông'], ['s', 'Phía Nam'], ['w', 'Phía Tây']].forEach(function (d) { var v = s && s.place[d[0]]; R(d[1], v ? nm[v] : none, nm[d[0]], v === d[0]); });
@@ -2256,6 +2266,7 @@ function prDone(k) { // câu đã làm xong (đúng hết)
 function prQ(S) {
   var t = S.t, h = '';
   var head = function (q) { return '<p class="prq"><span class="no">' + S.no + '</span>' + q + '</p>'; };
+  if (window.CDQ && CDQ[t]) return CDQ[t].html(S, head);
   if ((t === 'compass' || t === 'mcq') && pr.a[t] && pr.a[t].locked) return prLockHTML(S);
   if (t === 'compass') {
     var st = prState('compass', function () { return { left: 3, place: {}, order: shuffle(PR.compass.cards.map(function (c) { return c[0]; })), checked: false }; });
@@ -2344,6 +2355,7 @@ function prLockHTML(S) {
 }
 function prResult(k) {
   var st = pr.a[k]; if (!st) return null;
+  if (window.CDQ && CDQ[k]) return CDQ[k].result(st);
   if (k === 'compass') { var n = PR.compass.cards.filter(function (c) { return st.place[c[0]] === c[0]; }).length; return [n, 4, Object.keys(st.place).length === 4]; }
   if (k === 'matchImg' || k === 'matchText') { var n2 = PR[k].L.filter(function (x) { return st.pairs[x[1]] === x[1]; }).length; return [n2, 4, Object.keys(st.pairs).length === 4]; }
   if (k === 'fill') { var ok = st.b[0] && st.b[1] && st.b[0] !== st.b[1] && PR.fill.ans.indexOf(st.b[0]) >= 0 && PR.fill.ans.indexOf(st.b[1]) >= 0; return [ok ? 2 : (PR.fill.ans.indexOf(st.b[0]) >= 0) + (PR.fill.ans.indexOf(st.b[1]) >= 0 && st.b[1] !== st.b[0]), 2, !!(st.b[0] && st.b[1])]; }
@@ -2388,6 +2400,7 @@ function prDrag(root, cardSel, dropSel, onDrop) {
 function prInit(S) {
   var root = document.getElementById('prb'); if (!root) return;
   var t = S.t, rr = function () { prRender(); };
+  if (window.CDQ && CDQ[t]) CDQ[t].init(root, rr, S);
   if (t === 'compass') {
     var st = pr.a.compass;
     var fitMap = function () { // bản đồ giữ đúng tỉ lệ trong ô giữa
@@ -3131,6 +3144,7 @@ function openLesson(id, atEnd) {
   var br = document.getElementById('backRes'); if (br && l.activity === 'practice') br.remove();
   if (l.activity === 'warmup' && current !== l.id) wuReset();
   if (l.activity === 'apply' && current !== l.id) vdReset();
+  if (l.activity === 'practice') { if (!PR.stepsLT) PR.stepsLT = PR.steps; PR.steps = l.steps || PR.stepsLT; }
   if (l.activity === 'practice' && current !== l.id && !prKeep) { prReset(); delete ddState['luyen-tap:trash']; }
   if (l.activity === 'practice' && prKeep) { prKeep = false; if (prRetry) { delete pr.a[prRetry.t]; pr.i = prRetry.i; prRetry = null; } else pr.i = PR.steps.length - 1; } // vào lại phần Khởi động thì bắt đầu từ đầu
   current = l.id;
@@ -3353,6 +3367,226 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); els
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
-<script src="nhung.js?v=20261225g"></script>
+<style>
+/* ===== Bài tập mới Chủ đề 1: gắn tên lên sa bàn, bảng khí hậu, ô chữ ===== */
+.gn { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(210px, 1fr); gap: 14px; }
+.gn-map { position: relative; align-self: center; border-radius: 18px; overflow: hidden; background: #EAF3F1; box-shadow: 0 6px 18px -10px rgba(0,0,0,.35); }
+.gn-map img { display: block; width: 100%; height: auto; }
+.gn-dot { position: absolute; transform: translate(-50%, -50%); min-width: 34px; height: 34px; padding: 0 8px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: rgba(255,255,255,.92); border: 2.5px dashed #E0A21B; color: #1F5E73; font: 800 .8em/1.1 'Baloo 2', sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.gn-dot b { width: 22px; height: 22px; border-radius: 50%; background: #E0A21B; color: #fff; display: grid; place-items: center; font-size: .95em; flex: none; }
+.gn-dot.co { border-style: solid; border-color: #1F5E73; background: #fff; }
+.gn-dot.co b { background: #1F5E73; }
+.gn-dot.over, .gn-dot.can { box-shadow: 0 0 0 4px rgba(255,197,41,.6); }
+.gn-dot.right { border-color: #5CB531; background: #F1FAEC; } .gn-dot.right b { background: #5CB531; }
+.gn-dot.wrong { border-color: #E53935; background: #FFF0EF; } .gn-dot.wrong b { background: #E53935; }
+.gn-side { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.gn-rong { display: flex; gap: 10px; align-items: flex-start; background: #FFFDF7; border: 2px solid rgba(31,94,115,.15); border-radius: 16px; padding: 10px 12px; }
+.gn-rong img { width: 58px; flex: none; }
+.gn-rong p { margin: 0; font-size: .92em; line-height: 1.45; }
+.gn-chips { display: flex; flex-direction: column; gap: 8px; }
+.gn-chips .prchip { font-size: 1em; padding: .5em .9em; text-align: left; }
+.kh { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px; }
+.kh-sb { position: relative; border-radius: 18px; overflow: hidden; background: #F3EBDD; min-height: 260px; }
+.kh-sb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.kh-tb { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.kh-t { width: 100%; border-collapse: separate; border-spacing: 5px 8px; table-layout: fixed; background: #FFFDF7; border: 2px solid rgba(31,94,115,.15); border-radius: 16px; padding: 6px; }
+.kh-t th { font: 800 1.05em 'Baloo 2', sans-serif; color: #1F5E73; padding: 4px 0; }
+.kh-t th.ro { text-align: left; width: 24%; font-size: .95em; line-height: 1.25; padding-right: 4px; }
+.kh-t th.ro span { display: block; font-size: 1.3em; }
+.kh-t td { padding: 0; }
+.kh-t td button { width: 100%; aspect-ratio: 1 / 1.35; border: 2.5px solid rgba(31,94,115,.25); background: #fff; border-radius: 10px; cursor: pointer; font: 800 1.1em 'Baloo 2', sans-serif; color: #fff; }
+.kh-t td button:hover { border-color: #E0A21B; }
+.kh-t td button.on { background: var(--c, #1F5E73); border-color: var(--c, #1F5E73); }
+.kh-t td button.on::after { content: '✓'; }
+.kh-t td button.right { box-shadow: 0 0 0 3px #5CB531; }
+.kh-t td button.wrong { box-shadow: 0 0 0 3px #E53935; background: #FFF0EF; color: #E53935; }
+.kh-t td button.miss { box-shadow: 0 0 0 3px #E53935; }
+.kh-note { font-size: .86em; color: #5B6B6E; margin: 0; }
+.q10 { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
+.q10grid { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.q10r { display: flex; align-items: center; gap: 10px; padding: 3px 8px; border-radius: 12px; border: 2px solid transparent; background: none; cursor: pointer; }
+.q10r.cur { border-color: #E0A21B; background: #FFF6D6; } .q10r small { color: #8A9A9C; font-size: .78rem; white-space: nowrap; }
+.q10n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #1F5E73; color: #fff; display: grid; place-items: center; font: 800 .95rem 'Baloo 2', sans-serif; }
+.q10r.ok .q10n { background: #5CB531; }
+.q10cells { display: grid; grid-template-columns: repeat(var(--w), 1fr); gap: 3px; }
+.q10cells i { width: clamp(22px, 2.7vw, 36px); aspect-ratio: 1; display: grid; place-items: center; font: 800 1.1rem 'Baloo 2', sans-serif; font-style: normal; color: #1F5E73; border-radius: 6px; }
+.q10cells i.c { background: #fff; border: 2px solid #1F5E73; } .q10cells i.c.key { background: #FFE08A; border-color: #E0A21B; }
+.q10side { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.q10hint { background: #FFFDF7; border: 2px solid rgba(31,94,115,.18); border-radius: 16px; padding: 12px 14px; }
+.q10hint small { font: 700 .78rem 'Be Vietnam Pro', sans-serif; letter-spacing: .06em; color: #E0A21B; } .q10hint p { margin: 4px 0 8px; font-size: 1.05rem; line-height: 1.5; }
+.q10hint.key { border-color: #E0A21B; background: #FFF6D6; }
+.q10in { display: flex; gap: 8px; } .q10in input { flex: 1; min-width: 0; font: 700 1.1rem 'Baloo 2', sans-serif; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; border: 2px solid #1F5E73; border-radius: 10px; }
+.q10done { color: #2E6B12; font: 800 1.15rem 'Baloo 2', sans-serif; }
+.q10key { text-align: center; padding: 18px; border-radius: 18px; background: linear-gradient(135deg, #FFE08A, #FFC529); }
+.q10key small { font-weight: 800; letter-spacing: .1em; color: #7A4E00; } .q10key b { display: block; font: 800 2.6rem 'Baloo 2', sans-serif; color: #1F5E73; } .q10key p { margin: 4px 0 0; font-size: 1rem; line-height: 1.5; }
+@media (max-width: 600px) { .pr-foot { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; } .pr-foot .prfb { order: -1; flex: 1 0 100%; font-size: .85em; } .gn-rong { display: none; } }
+@media (max-width: 900px) {
+  .gn, .kh, .q10 { grid-template-columns: 1fr; overflow: auto; }
+  .gn > *, .kh > *, .q10 > * { min-height: auto; } .gn-map { align-self: start; flex: none; }
+  .gn-chips { flex-direction: row; flex-wrap: wrap; }
+  .kh-sb { min-height: 240px; }
+  .gn-dot { min-width: 26px; height: 26px; font-size: .68em; padding: 0 5px; } .gn-dot b { width: 17px; height: 17px; }
+}
+</style>
+<script>
+/* Bài tập riêng của Chủ đề 1 (chạy trong khung Luyện tập / Thử thách) */
+var CDQ = (function () {
+  var IM = 'anh-cd1/';
+  function E(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function st(k, init) { return prState(k, init); }
+  function fb(s, k, idle, okT, noT) {
+    var r = prResult(k), cls = '', txt = idle;
+    if (s.checked) { if (r[0] === r[1]) { cls = 'ok'; txt = okT; } else { cls = 'no'; txt = noT(r); } }
+    return '<div class="prfb ' + cls + '"><img src="' + ROng(cls === 'ok' ? 'vui' : cls === 'no' ? 'buon' : 'ngac-nhien') + '" alt=""><span class="sp">' + txt + '</span>' +
+      '<button class="wu-btn go" type="button" data-act="check"' + (r[2] ? '' : ' disabled') + '>Kiểm tra</button></div>';
+  }
+  function say(cls, txt) { return '<div class="prfb ' + cls + '"><img src="' + ROng(cls === 'ok' ? 'vui' : cls === 'no' ? 'buon' : 'ngac-nhien') + '" alt=""><span class="sp">' + txt + '</span></div>'; }
+  var Q = {};
+
+  /* ---------- Gắn tên lên ảnh sa bàn / mô hình ---------- */
+  function ganQ(k, C) {
+    return {
+      html: function (S, head) {
+        var s = st(k, function () { return { v: {}, checked: false, order: shuffle(C.items.map(function (x) { return x[0]; })) }; });
+        var used = {}; Object.keys(s.v).forEach(function (i) { used[s.v[i]] = 1; });
+        var name = {}; C.items.forEach(function (x) { name[x[0]] = x[1]; });
+        return head(C.q) + '<div class="gn"><div class="gn-map"><img src="' + IM + C.img + '" alt="' + E(C.alt) + '">' +
+          C.items.map(function (x, i) {
+            var v = s.v[i], c = s.checked && v ? (v === x[0] ? ' right' : ' wrong') : '';
+            return '<button type="button" class="gn-dot' + (v ? ' co' : '') + c + '" data-i="' + i + '" style="left:' + x[2] + '%;top:' + x[3] + '%"><b>' + (i + 1) + '</b>' + (v ? E(name[v]) : '') + '</button>';
+          }).join('') + '</div><aside class="gn-side"><div class="gn-rong"><img src="' + ROng('kinh-lup') + '" alt="Rồng Nhỏ"><p>' + C.rong + '</p></div><div class="gn-chips">' +
+          s.order.filter(function (id) { return !used[id]; }).map(function (id) { return '<span class="prchip" data-id="' + id + '">' + E(name[id]) + '</span>'; }).join('') + '</div></aside></div>' +
+          fb(s, k, 'Kéo thẻ tên thả vào đúng ô số trên ' + C.noi + ' (hoặc bấm thẻ rồi bấm ô số). Bấm vào ô đã gắn để gỡ ra.', C.ok, function (r) { return 'Em gắn đúng ' + r[0] + '/' + r[1] + ' vị trí. Ô màu đỏ chưa đúng, em sửa lại nhé!'; });
+      },
+      init: function (root, rr) {
+        var s = pr.a[k];
+        prDrag(root, '.prchip', '.gn-dot', function (c, d) { var i = d.dataset.i, id = c.dataset.id; Object.keys(s.v).forEach(function (j) { if (s.v[j] === id) delete s.v[j]; }); s.v[i] = id; s.checked = false; rr(); });
+        root.addEventListener('click', function (e) { var d = e.target.closest('.gn-dot'); if (d && s.v[d.dataset.i] && !root.querySelector('.prchip.sel')) { delete s.v[d.dataset.i]; s.checked = false; rr(); } });
+      },
+      result: function (s) { var n = C.items.filter(function (x, i) { return s.v[i] === x[0]; }).length; return [n, C.items.length, Object.keys(s.v).length === C.items.length]; },
+      rows: function (s, R) { var name = {}; C.items.forEach(function (x) { name[x[0]] = x[1]; }); C.items.forEach(function (x, i) { var v = s && s.v[i]; R('Ô số ' + (i + 1), v ? name[v] : '—', x[1], v === x[0]); }); }
+    };
+  }
+  Q.diahinh = ganQ('diahinh', {
+    img: 'bt-sa-ban-dia-hinh.webp', alt: 'Sa bàn địa hình thành phố Đà Nẵng', noi: 'sa bàn',
+    q: 'Quan sát sa bàn địa hình, em hãy gắn tên vùng địa hình vào đúng ô số.',
+    rong: 'Địa hình Đà Nẵng thấp dần từ tây sang đông. Em nhớ lại xem: phía tây là gì, giữa là gì, ven biển là gì và xa ngoài khơi là gì nhé!',
+    ok: 'Tuyệt vời! Địa hình Đà Nẵng có núi cao ở phía tây, trung du ở giữa, đồng bằng ven biển ở phía đông, xa ngoài Biển Đông là quần đảo Hoàng Sa.',
+    items: [['nui', 'Núi cao, rừng rậm', 15, 47], ['td', 'Trung du, đồi thấp', 24, 26], ['db', 'Đồng bằng ven biển', 36, 50], ['bien', 'Biển Đông', 57, 50], ['hs', 'Quần đảo Hoàng Sa', 78, 40]]
+  });
+  Q.songngoi = ganQ('songngoi', {
+    img: 'bt-mo-hinh-song-ngoi.webp', alt: 'Mô hình sông ngòi thành phố Đà Nẵng', noi: 'mô hình',
+    q: 'Quan sát mô hình sông ngòi, em hãy gắn tên vào đúng ô số.',
+    rong: 'Các con sông ở Đà Nẵng bắt nguồn từ vùng núi phía tây, chảy qua đồng bằng rồi đổ ra biển. Em nhìn đường màu xanh của dòng sông để tìm nhé!',
+    ok: 'Giỏi quá! Sông Vu Gia, sông Thu Bồn bắt nguồn từ dãy Trường Sơn, chảy qua đồng bằng; sông Hàn chảy qua trung tâm thành phố rồi đổ ra Biển Đông.',
+    items: [['ts', 'Dãy Trường Sơn', 19.5, 45], ['vg', 'Sông Vu Gia', 39.8, 36.5], ['tb', 'Sông Thu Bồn', 54, 55], ['han', 'Sông Hàn', 58.5, 26], ['bien', 'Biển Đông', 83.5, 45]]
+  });
+
+  /* ---------- Bảng khí hậu 12 tháng (chọn nhiều ô) ---------- */
+  var KH = [
+    ['mua', '🌧️', 'Các tháng mùa mưa', '#2E86C1', [9, 10, 11, 12]],
+    ['bao', '🌀', 'Các tháng hay có bão, lũ lụt', '#1E8449', [9, 10, 11]],
+    ['nang', '☀️', 'Các tháng nắng nóng gay gắt', '#E67E22', [6, 7, 8]]
+  ];
+  Q.khihau = {
+    html: function (S, head) {
+      var s = st('khihau', function () { var v = {}; KH.forEach(function (r) { v[r[0]] = {}; }); return { v: v, checked: false }; });
+      var th = '<tr><th class="ro">Tháng</th>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (m) { return '<th>' + m + '</th>'; }).join('') + '</tr>';
+      var rows = KH.map(function (r) {
+        return '<tr><th class="ro"><span>' + r[1] + '</span>' + r[2] + '</th>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function (m) {
+          var on = !!s.v[r[0]][m], ans = r[4].indexOf(m) >= 0, c = '';
+          if (s.checked) c = on && ans ? ' right' : on && !ans ? ' wrong' : !on && ans ? ' miss' : '';
+          return '<td><button type="button" class="' + (on ? 'on' : '') + c + '" style="--c:' + r[3] + '" data-r="' + r[0] + '" data-m="' + m + '" aria-label="' + E(r[2]) + ', tháng ' + m + '" aria-pressed="' + on + '"></button></td>';
+        }).join('') + '</tr>';
+      }).join('');
+      return head('Quan sát sa bàn khí hậu, em hãy bấm chọn các tháng để hoàn thiện Bảng khí hậu của Đà Nẵng (mỗi dòng có thể chọn nhiều tháng).') +
+        '<div class="kh"><div class="kh-sb"><iframe title="Sa bàn khí hậu Đà Nẵng" src="sa-ban/khi-hau.html?nhung=1" allow="fullscreen; autoplay"></iframe></div>' +
+        '<div class="kh-tb"><table class="kh-t">' + th + rows + '</table><p class="kh-note">Bấm vào ô để chọn, bấm lần nữa để bỏ chọn. Có thể kéo thanh tháng trên sa bàn để xem thời tiết từng tháng.</p></div></div>' +
+        fb(s, 'khihau', 'Mỗi dòng chọn ít nhất một tháng rồi bấm "Kiểm tra".', 'Chính xác! Mùa mưa từ tháng 9 đến tháng 12, bão và lũ lụt hay xảy ra vào tháng 9 – 11, nắng nóng gay gắt nhất vào tháng 6 – 8.', function (r) { return 'Em đúng ' + r[0] + '/' + r[1] + ' dòng. Ô viền đỏ là chọn nhầm hoặc còn thiếu, em quan sát sa bàn rồi sửa lại nhé!'; });
+    },
+    init: function (root, rr) {
+      var s = pr.a.khihau;
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('.kh-t button'); if (!b) return;
+        var v = s.v[b.dataset.r], m = +b.dataset.m; if (v[m]) delete v[m]; else v[m] = 1; s.checked = false; rr();
+      });
+    },
+    result: function (s) {
+      var n = KH.filter(function (r) { var on = Object.keys(s.v[r[0]]).map(Number).sort(function (a, b) { return a - b; }); return on.join() === r[4].join(); }).length;
+      return [n, KH.length, KH.every(function (r) { return Object.keys(s.v[r[0]]).length > 0; })];
+    },
+    rows: function (s, R) {
+      KH.forEach(function (r) { var on = s ? Object.keys(s.v[r[0]]).map(Number).sort(function (a, b) { return a - b; }) : []; R(r[1] + ' ' + r[2], s ? (on.length ? 'Tháng ' + on.join(', ') : '—') : '—', 'Tháng ' + r[4].join(', '), on.join() === r[4].join()); });
+    }
+  };
+
+  /* ---------- Ô chữ bí mật, từ khoá ĐÀ NẴNG ---------- */
+  var CW = [
+    ['BIENDONG', 4, 'Vùng biển rộng lớn nằm ở phía đông của thành phố Đà Nẵng.'],
+    ['MUAMUA', 2, 'Mùa có nhiều mưa, bão và lũ lụt ở Đà Nẵng, kéo dài từ tháng 9 đến tháng 12.'],
+    ['TRUONGSON', 4, 'Dãy núi cao ở phía tây Đà Nẵng, nơi các con sông bắt nguồn.'],
+    ['SONGHAN', 5, 'Con sông chảy qua trung tâm thành phố rồi đổ ra vịnh Đà Nẵng.'],
+    ['KINH', 2, 'Dân tộc có số dân đông nhất ở thành phố Đà Nẵng.'],
+    ['NONGNGHIEP', 3, 'Ngành kinh tế trồng lúa, rau, chè và chăn nuôi ở vùng đồng bằng, trung du.']
+  ];
+  var CWV = ['Biển Đông', 'Mùa mưa', 'Trường Sơn', 'Sông Hàn', 'Kinh', 'Nông nghiệp'];
+  var KEY = 'DANANG', KEYV = 'ĐÀ NẴNG', OFF = 5, TOT = CW.length + 1;
+  function norm(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z]/g, '').toUpperCase(); }
+  Q.q10 = {
+    html: function (S, head) {
+      var s = st('q10', function () { return { ok: {}, bad: {}, cur: 0, key: false, wrongN: 0 }; });
+      var W = 0; CW.forEach(function (r) { W = Math.max(W, OFF - r[1] + r[0].length); });
+      var grid = CW.map(function (r, i) {
+        var lead = OFF - r[1], cells = '';
+        for (var c = 0; c < W; c++) {
+          var k = c - lead, inW = k >= 0 && k < r[0].length, ch = inW && (s.ok[i] || (s.key && k === r[1])) ? r[0][k] : '';
+          cells += '<i class="' + (inW ? 'c' : 'e') + (c === OFF ? ' key' : '') + (ch ? ' on' : '') + '">' + ch + '</i>';
+        }
+        return '<button type="button" class="q10r' + (s.cur === i ? ' cur' : '') + (s.ok[i] ? ' ok' : '') + '" data-r="' + i + '"><span class="q10n">' + (i + 1) + '</span><span class="q10cells" style="--w:' + W + '">' + cells + '</span><small>' + r[0].length + ' chữ cái</small></button>';
+      }).join('');
+      var r = CW[s.cur], done = s.key;
+      return head('Giải các hàng ngang để tìm từ khoá ở cột màu vàng. Gõ đáp án không cần dấu, viết liền (ví dụ: SONGHAN).') +
+        '<div class="q10' + (done ? ' done' : '') + '"><div class="q10grid">' + grid + '</div><div class="q10side">' +
+        (done ? '<div class="q10key"><small>TỪ KHOÁ</small><b>' + KEYV + '</b><p>Biển Đông, dãy Trường Sơn, mùa mưa, sông Hàn, người dân cần cù và nhiều ngành kinh tế… tất cả làm nên thành phố Đà Nẵng thân yêu.</p></div>' :
+          '<div class="q10hint"><small>HÀNG ' + (s.cur + 1) + '</small><p>' + E(r[2]) + '</p>' + (s.ok[s.cur] ? '<b class="q10done">✓ ' + E(CWV[s.cur]) + '</b>' :
+            '<div class="q10in"><input id="q10a" type="text" autocomplete="off" spellcheck="false" placeholder="Gõ đáp án…" aria-label="Đáp án hàng ' + (s.cur + 1) + '"><button type="button" class="wu-btn go" data-cw="row">Trả lời</button></div>') + '</div>' +
+          '<div class="q10hint key"><small>TỪ KHOÁ HÀNG DỌC (' + KEY.length + ' chữ cái)</small><div class="q10in"><input id="q10k" type="text" autocomplete="off" spellcheck="false" placeholder="Đoán từ khoá…" aria-label="Từ khoá"><button type="button" class="wu-btn" data-cw="key">Đoán</button></div></div>') +
+        '</div></div>' +
+        (done ? say(s.wrongN ? 'no' : 'ok', s.wrongN ? 'Em đã tìm ra từ khoá ' + KEYV + '! Có ' + s.wrongN + ' lần trả lời chưa đúng.' : 'Xuất sắc! Em tìm ra từ khoá ' + KEYV + ' mà không trả lời sai lần nào.')
+          : s.msg ? say(s.msg[0], s.msg[1]) : say('', 'Bấm vào một hàng để xem gợi ý. Đoán được từ khoá sớm thì gõ luôn vào ô Từ khoá nhé!'));
+    },
+    init: function (root, rr) {
+      var s = pr.a.q10;
+      var fin = function () { s.checked = true; if (!('q10' in pr.first)) { pr.first.q10 = !s.wrongN; pr.snap.q10 = JSON.parse(JSON.stringify(s)); } };
+      function row() {
+        var a = norm((root.querySelector('#q10a') || {}).value); if (!a) return;
+        if (a === CW[s.cur][0]) { s.ok[s.cur] = 1; s.msg = ['ok', '✓ Đúng rồi: ' + CWV[s.cur] + '!']; var nx = CW.findIndex(function (_, i) { return !s.ok[i]; }); if (nx >= 0) s.cur = nx; }
+        else { s.bad[s.cur] = 1; s.wrongN++; s.msg = ['no', 'Chưa đúng rồi, em đọc lại gợi ý và thử lại nhé!']; }
+        if (CW.every(function (_, i) { return s.ok[i]; })) { s.key = true; fin(); }
+        rr(); var f = document.querySelector('#q10a'); if (f) f.focus();
+      }
+      function key() {
+        var a = norm((root.querySelector('#q10k') || {}).value); if (!a) return;
+        if (a === KEY) { s.key = true; fin(); } else { s.wrongN++; s.msg = ['no', 'Chưa phải từ khoá rồi! Em giải thêm vài hàng ngang để có thêm chữ cái nhé.']; }
+        rr();
+      }
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-r]'); if (b) { s.cur = +b.dataset.r; s.msg = null; rr(); var f = document.querySelector('#q10a'); if (f) f.focus(); return; }
+        var c = e.target.closest('[data-cw]'); if (c) { if (c.dataset.cw === 'row') row(); else key(); }
+      });
+      root.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; if (e.target.id === 'q10a') row(); if (e.target.id === 'q10k') key(); });
+    },
+    result: function (s) { var n = CW.filter(function (_, i) { return s.ok[i]; }).length + (s.key ? 1 : 0); return [s.key ? TOT : n, TOT, s.key]; },
+    rows: function (s, R) {
+      CW.forEach(function (r, i) { var bad = s && s.bad[i]; R('Hàng ' + (i + 1) + ': ' + E(r[2]), !s ? '—' : bad ? 'Có lần trả lời sai' : s.ok[i] ? CWV[i] : 'Chưa giải', CWV[i], !!s && !bad && !!s.ok[i]); });
+      R('Từ khoá hàng dọc', !s ? '—' : s.key ? KEYV : 'Chưa tìm ra', KEYV, !!s && s.key);
+    }
+  };
+  return Q;
+})();
+</script>
+
+<script src="nhung.js?v=20261225j"></script>
 </body>
 </html>
