@@ -118,7 +118,7 @@ textarea { width: 100%; min-height: 110px; border: 2px solid var(--line); border
 </div>
 <div id="phong"><img alt=""></div>
 <script>
-/* Luyện tập Chủ đề 3 – 8 câu, mỗi câu một hình thức. Câu cuối là câu tự luận, không chấm điểm. */
+/* Luyện tập Chủ đề 3 – 5 câu, mỗi câu một hình thức. */
 var CAU = [
   { k: 'ds', kieu: 'Đúng hay sai', anhO: ['kinh-te/anh/hon-kem-da-dung.webp', 'anh-cd1/ms-thap.webp', 'anh-cd1/phuoc-kieu-cong.webp', 'anh-cd1/my-son-thap-gach.webp'], de: 'Em chọn Đ (đúng) hoặc S (sai) cho mỗi câu.',
     o: ['Hòn Kẽm Đá Dừng nằm ở vùng thượng nguồn sông Thu Bồn.', 'Khu đền tháp Mỹ Sơn được xây chủ yếu bằng gỗ.', 'Làng đúc đồng Phước Kiều có lịch sử hơn 400 năm.', 'Mỹ Sơn được UNESCO công nhận Di sản văn hóa thế giới năm 2009.'], a: [1, 0, 1, 0],
@@ -135,19 +135,11 @@ var CAU = [
   { k: 'nhieu', kieu: 'Chọn nhiều đáp án', de: 'Những sản phẩm nào là sản phẩm truyền thống của làng Phước Kiều?', goi: 'Chọn tất cả các ý đúng.',
     o: ['Cồng', 'Chiêng', 'Thổ cẩm Cơ Tu', 'Chuông đồng', 'Đá mĩ nghệ Non Nước'], a: [0, 1, 3], anhO: ['anh-cd1/sp-cong.webp', 'anh-cd1/sp-chieng.webp', 'kinh-te/anh/tho-cam-co-tu.webp', 'anh-cd1/sp-chuong.webp', 'kinh-te/anh/non-nuoc.webp'],
     gt: 'Sản phẩm truyền thống của Phước Kiều là cồng, chiêng, chuông đồng. Thổ cẩm là nghề của đồng bào Cơ Tu, đá mĩ nghệ là nghề của làng Non Nước.' },
-  { k: 'nghe', kieu: 'Nghe âm thanh', de: 'Bấm nghe từng âm thanh. Mỗi âm thanh là tiếng của nhạc cụ nào?', goi: 'Tiếng trầm, ngân dài là cồng. Tiếng trong, cao hơn là chiêng.',
-    bank: ['cồng', 'chiêng', 'chuông đồng'], anhB: { 'cồng': 'anh-cd1/sp-cong.webp', 'chiêng': 'anh-cd1/sp-chieng.webp', 'chuông đồng': 'anh-cd1/sp-chuong.webp' },
-    gt: 'Âm thanh do máy mô phỏng tiếng cồng, chiêng, chuông đồng.' },
   { k: 'lat', kieu: 'Lật thẻ tìm cặp', de: 'Lật 2 thẻ mỗi lượt để tìm cặp hình và tên đúng của hình đó.',
     cap: [['kinh-te/anh/hon-kem-da-dung.webp', 'Hòn Kẽm Đá Dừng', 'Hai vách đá vôi dựng đứng ở thượng nguồn sông Thu Bồn.'],
       ['anh-cd1/my-son-toan-canh.webp', 'Khu đền tháp Mỹ Sơn', 'Các đền tháp gạch nằm trong thung lũng khép kín.'],
       ['anh-cd1/dk-apsara.webp', 'Vũ nữ Apsara', 'Hình tượng vũ nữ trong điêu khắc Chăm-pa ở Mỹ Sơn.'],
-      ['anh-cd1/sp-cong.webp', 'Cái cồng', 'Cồng có núm tròn ở giữa, tiếng trầm, ngân dài.']] },
-  { k: 'song', kieu: 'Quan sát sa bàn', de: 'Quan sát sa bàn sông Thu Bồn. Mỗi điểm 1, 2, 3 là nơi nào?', goi: 'Kéo để xoay sa bàn, lăn chuột hoặc chụm hai ngón để phóng to. Bấm tên trong khung để điền vào ô 1, 2, 3.', anhB: { 'Khối núi Ngọc Linh': 'anh-cd1/dd-ngoc-linh-1.webp', 'Hòn Kẽm Đá Dừng': 'kinh-te/anh/hon-kem-da-dung.webp' },
-    bank: ['Cửa Đại', 'Hòn Kẽm Đá Dừng', 'Khối núi Ngọc Linh'], a: ['Khối núi Ngọc Linh', 'Hòn Kẽm Đá Dừng', 'Cửa Đại'],
-    gt: 'Khối núi Ngọc Linh (nơi bắt nguồn) → Hòn Kẽm Đá Dừng (thượng nguồn) → Cửa Đại (đổ ra Biển Đông).' },
-  { k: 'viet', kieu: 'Vận dụng', anh: 'anh-cd1/duc-dong.webp', de: 'Theo em, làng đúc đồng Phước Kiều có ý nghĩa gì với người dân và với thành phố Đà Nẵng? Viết 2–3 câu.',
-    gt: 'Gợi ý: Làng nghề giữ gìn nghề thủ công truyền thống xứ Quảng, tạo việc làm và thu nhập cho người dân, đồng thời thu hút khách du lịch đến tham quan.' }
+      ['anh-cd1/sp-cong.webp', 'Cái cồng', 'Cồng có núm tròn ở giữa, tiếng trầm, ngân dài.']] }
 ];
 
 var i = 0, kq = [], st = {};
@@ -276,7 +268,7 @@ function ketQua() {
   i = CAU.length; veDots();
   var cham = kq.filter(function (x) { return x !== null && x !== undefined; }), dung = cham.filter(Boolean).length;
   $('#card').className = 'card ket';
-  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/7</div><p class="de">' + (dung >= 6 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 4 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
+  $('#card').innerHTML = '<span class="kieu">Hoàn thành</span><div class="diem">' + dung + '/5</div><p class="de">' + (dung >= 5 ? 'Tuyệt vời! Em nắm rất chắc kiến thức Chủ đề 3.' : dung >= 3 ? 'Khá lắm! Em xem lại những câu còn sai nhé.' : 'Em cùng ôn lại bài học rồi làm lại nhé!') + '</p><p class="goi-y">Câu 10 là câu viết, thầy cô sẽ nhận xét.</p><div class="nut"><button class="btn" id="lai">↻ Làm lại</button></div>';
   $('#lai').onclick = function () { i = 0; kq = []; $('#card').className = 'card'; ve(); };
 }
 document.addEventListener('click', function (e) { var t = e.target; if (t.classList && t.classList.contains('zoom')) { $('#phong img').src = t.getAttribute('src'); $('#phong').classList.add('hien'); } });
@@ -288,7 +280,7 @@ ve();
 <div class="rn" id="rn"><div class="rn-in"><img src="anh-cd1/rong-chao.webp" alt="Rồng Nhỏ"><div class="rn-bub"><small>RỒNG NHỎ</small><p id="rnP"></p><div class="rn-nut"><i id="rnD"></i><button type="button" class="phu" id="rnBo">Bỏ qua</button><button type="button" id="rnTiep">Tiếp</button></div></div></div></div>
 <script>
 (function () {
-  var L = ["Chào các bạn! Chúng mình vừa cùng nhau xuôi dòng Thu Bồn, vào tháp Mỹ Sơn soi đèn và ghé làng đúc đồng Phước Kiều rồi đó.", "Bây giờ, mình có mấy câu hỏi nho nhỏ để xem các bạn còn nhớ được những gì nhé.", "Có câu chọn đáp án, có câu nối, có câu nghe âm thanh. Làm xong, các bạn nhớ bấm Kiểm tra nha!"], i = 0, box = document.getElementById('rn');
+  var L = ["Chào các bạn! Chúng mình vừa cùng nhau xuôi dòng Thu Bồn, vào tháp Mỹ Sơn soi đèn và ghé làng đúc đồng Phước Kiều rồi đó.", "Bây giờ, mình có mấy câu hỏi nho nhỏ để xem các bạn còn nhớ được những gì nhé.", "Có câu chọn đúng sai, có câu nối, có câu lật thẻ tìm cặp. Làm xong, các bạn nhớ bấm Kiểm tra nha!"], i = 0, box = document.getElementById('rn');
   function ve() { document.getElementById('rnP').textContent = L[i]; document.getElementById('rnD').innerHTML = L.map(function (_, j) { return '<b class="' + (j === i ? 'on' : '') + '"></b>'; }).join(''); document.getElementById('rnTiep').textContent = i < L.length - 1 ? 'Tiếp' : 'Bắt đầu làm bài'; }
   function dong() { box.hidden = true; }
   document.getElementById('rnTiep').onclick = function () { if (i < L.length - 1) { i++; ve(); } else dong(); };
