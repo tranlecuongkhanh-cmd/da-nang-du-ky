@@ -30,7 +30,8 @@ var ITEMS = [];
   function gv() { return DNK.role() === 'gv'; }
   function veMenu() {
     side.innerHTML = '<div class="sh"><span>📖</span><div>Nội dung chủ đề<small>' + esc(B.ten) + '</small></div></div>' + NHOM.map(function (n, k) {
-      return '<div class="acc' + (n.gv ? ' gvi' : '') + '" data-n="' + k + '"><button type="button" class="gh" aria-expanded="false">' + esc(n.t) + '<span class="chev">›</span></button><div class="ds">' +
+      var bai = /^\d/.test(n.t), dau = bai && !NHOM.slice(0, k).some(function (x) { return /^\d/.test(x.t); });
+      return (dau ? '<div class="kp-h">Khám phá</div>' : '') + '<div class="acc' + (n.gv ? ' gvi' : '') + (bai ? ' kp' : '') + '" data-n="' + k + '"><button type="button" class="gh" aria-expanded="false">' + esc(n.t) + '<span class="chev">›</span></button><div class="ds">' +
         n.ds.map(function (m) { return '<button type="button" data-id="' + m.id + '"' + (m.gvOnly ? ' class="gvo"' : '') + '><span class="ma">' + (m.code || '•') + '</span><span>' + esc(m.t) + '</span><span class="k"></span></button>'; }).join('') + '</div></div>';
     }).join('');
   }
