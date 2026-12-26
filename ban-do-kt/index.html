@@ -78,6 +78,7 @@ button { font: inherit; cursor: pointer; }
 .the { flex: 0 0 132px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 5px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
 .the img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; pointer-events: none; display: block; }
 .the span { display: block; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.25; padding-top: 4px; }
+.the.dang { opacity: .35; }
 .the.chon { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(31,94,115,.25); }
 .bong { position: fixed; z-index: 50; pointer-events: none; opacity: .9; transform: rotate(-3deg); }
 .ttbar { display: flex; align-items: center; gap: 10px; }
@@ -288,16 +289,18 @@ function vaoThuThach() {
   speechSynthesis && speechSynthesis.cancel();
   $('#tKp').classList.remove('on'); $('#tTt').classList.add('on'); $('#tTt').disabled = false;
   $('#mapbox').classList.remove('mo', 'nho'); pinsG.innerHTML = '';
-  TT = { con: tron(BO.map(function (t) { return PTS.findIndex(function (p) { return p.ten === t; }); })), dat: [], saiLan: {}, chon: null };
+  /* mỗi lượt chơi chọn ngẫu nhiên 2 địa điểm của mỗi ngành */
+  var bo = []; NG.forEach(function (n) { tron(PTS.map(function (p, i) { return i; }).filter(function (i) { return PTS[i].ng === n.id; })).slice(0, 2).forEach(function (i) { bo.push(i); }); });
+  BO = bo.map(function (i) { return PTS[i].ten; });
+  TT = { con: tron(bo), dat: [], saiLan: {}, chon: null };
   veGhep();
 }
 function veGhep() {
-  side.innerHTML = '<div class="card"><div class="ttbar"><b>Lượt 1. Ghép thẻ vào đúng ngành</b><span id="dem"></span></div><p class="huong" style="margin:4px 0 8px">Kéo mỗi thẻ ảnh vào đúng ngành kinh tế. Ghép đúng, địa điểm sẽ hiện lên bản đồ.</p><div class="hop" id="hop"></div></div>'
+  side.innerHTML = '<div class="card"><div class="ttbar"><b>Lượt 1. Kéo thả thẻ vào đúng ngành</b><span id="dem"></span></div><p class="huong" style="margin:4px 0 8px">Giữ chuột (hoặc giữ ngón tay) vào từng thẻ ảnh, kéo và thả vào đúng ngành kinh tế. Thả đúng, nút tròn của địa điểm sẽ hiện trên bản đồ.</p><div class="hop" id="hop"></div></div>'
     + '<div class="card" style="padding:10px"><div class="khay" id="khay"></div></div>';
   $('#hop').innerHTML = NG.map(function (n) { return '<div class="o" data-ng="' + n.id + '" style="--c:' + n.c + '"><span class="ic">' + n.ic + '</span><b>' + n.ten + '</b><span class="da"></span></div>'; }).join('');
   TT.dat.forEach(function (i) { datVao(i, false); });
   veKhay();
-  $('#hop').querySelectorAll('.o').forEach(function (o) { o.onclick = function () { if (TT.chon != null) thuDat(TT.chon, o); }; });
 }
 function veKhay() {
   var k = $('#khay');
@@ -307,22 +310,24 @@ function veKhay() {
 }
 function keoDuoc(el) {
   el.addEventListener('pointerdown', function (e) {
-    var i = +el.dataset.i, x0 = e.clientX, y0 = e.clientY, bong = null, toi = null;
-    el.setPointerCapture(e.pointerId);
+    if (e.button > 0) return; e.preventDefault();
+    var i = +el.dataset.i, x0 = e.clientX, y0 = e.clientY, bong = null, toi = null, id = e.pointerId;
     function di(ev) {
-      if (!bong && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { bong = el.cloneNode(true); bong.classList.add('bong'); bong.style.width = el.offsetWidth + 'px'; document.body.appendChild(bong); }
+      if (ev.pointerId !== id) return;
+      if (!bong && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) { bong = el.cloneNode(true); bong.classList.add('bong'); bong.style.width = el.offsetWidth + 'px'; document.body.appendChild(bong); el.classList.add('dang'); }
       if (!bong) return;
       bong.style.left = (ev.clientX - el.offsetWidth / 2) + 'px'; bong.style.top = (ev.clientY - 40) + 'px';
       var o = document.elementsFromPoint(ev.clientX, ev.clientY).filter(function (n) { return n.classList && n.classList.contains('o'); })[0] || null;
       if (o !== toi) { toi && toi.classList.remove('toi'); toi = o; toi && toi.classList.add('toi'); }
     }
-    function tha() {
-      el.removeEventListener('pointermove', di); el.removeEventListener('pointerup', tha); el.removeEventListener('pointercancel', tha);
-      toi && toi.classList.remove('toi');
-      if (bong) { bong.remove(); if (toi) thuDat(i, toi); }
-      else { TT.chon = TT.chon === i ? null : i; document.querySelectorAll('.the').forEach(function (t) { t.classList.toggle('chon', +t.dataset.i === TT.chon); }); }
+    function tha(ev) {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); window.removeEventListener('pointercancel', tha);
+      toi && toi.classList.remove('toi'); el.classList.remove('dang');
+      if (bong) { bong.remove(); if (toi && ev.type === 'pointerup') thuDat(i, toi); }
+      else toast('Em giữ vào thẻ rồi kéo thả vào đúng ngành nhé!');
     }
-    el.addEventListener('pointermove', di); el.addEventListener('pointerup', tha); el.addEventListener('pointercancel', tha);
+    window.addEventListener('pointermove', di); window.addEventListener('pointerup', tha); window.addEventListener('pointercancel', tha);
   });
 }
 function thuDat(i, o) {
@@ -334,7 +339,8 @@ function toast2(t) { var d = document.createElement('div'); d.className = 'toast
 function datVao(i, moi) {
   var p = PTS[i], o = $('#hop .o[data-ng="' + p.ng + '"]');
   if (o) o.querySelector('.da').insertAdjacentHTML('beforeend', '<img src="' + anh(p) + '" alt="" title="' + esc(p.ten) + '">');
-  ghim(p, i, 'da');
+  var g = ghim(p, i, 'da');
+  if (moi && g) { g.classList.add('chon'); setTimeout(function () { g.classList.remove('chon'); }, 2600); }
   if (moi) toast('✓ ' + p.ten + ' – ' + NGc[p.ng].ten);
 }
 function veKetLuan() {
