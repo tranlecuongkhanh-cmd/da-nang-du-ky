@@ -139,7 +139,7 @@
   <div class="hd">
     <img src="anh-cd1/rong-kinh-lup.webp" alt=""><h1>Thư viện</h1><span class="sp"></span>
     <label class="tim"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Tìm: Cầu Rồng, voọc, bài chòi…" autocomplete="off"><button type="button" id="qx" hidden aria-label="Xóa">✕</button></label>
-    <div class="modebar" id="gvbar" hidden><button type="button" data-m="cay" class="on">🗂 Cây thư mục</button><button type="button" data-m="bst">🖼 Bộ sưu tập</button><button type="button" data-m="bo">⭐ Bộ học liệu của tôi <span id="boN"></span></button><button type="button" data-m="nguon">📑 Danh mục nguồn</button></div>
+    <div class="modebar" id="gvbar" hidden><button type="button" data-m="cay" class="on">🗂 Cây thư mục</button><button type="button" data-m="bst">🖼 Bộ sưu tập</button><button type="button" data-m="nguon">📑 Danh mục nguồn</button></div>
   </div>
   <div id="main"></div>
 </div>
@@ -168,7 +168,7 @@ var VIEW = DNK.get('tv-xem', 'luoi'), LOCF = 'tat', MODE = GV ? 'cay' : 'bst', D
 
 /* ---------- vẽ ---------- */
 function the(x, i) {
-  var a = anhCua(x), pick = GV ? '<button type="button" class="pick' + (BO.indexOf(x.id) >= 0 ? ' on' : '') + '" data-pick="' + x.id + '" title="Thêm vào Bộ học liệu của tôi">' + (BO.indexOf(x.id) >= 0 ? '✓' : '+') + '</button>' : '';
+  var a = anhCua(x), pick = '';
   var im = x.l === 'sotay' ? '<div class="im bia-st"><div><i>📒</i><b>' + esc(x.tam) + '</b><small>Sơ đồ tư duy · ' + x.nh.length + ' nhánh</small></div></div>' : '<div class="im"><img loading="lazy" src="' + a + '" alt=""' + (x.mh ? ' class="mh"' : '') + '>' + (x.l !== 'anh' ? '<span class="tag">' + (x.tag || LOAI[x.l]) + '</span>' : '') + '</div>';
   var ten = GV ? x.f : x.t;
   return '<div class="it' + (x.l === 'sotay' ? ' sotay' : '') + '" role="button" tabindex="0" data-i="' + i + '">' + im + '<div class="tx">' + esc(ten) + (x.gc ? '<span class="gc">' + esc(x.gc) + '</span>' : '') + '<span class="nguon">' + (GV ? '<span class="ma">' + x.id + '</span>' : '') + 'Nguồn: ' + esc(x.n) + '</span></div>' + pick + '</div>';
@@ -247,7 +247,6 @@ function ve() {
   var h = location.hash.slice(1), m;
   if (q.value.trim()) { main.innerHTML = veTim(q.value); return; }
   if (GV) document.querySelectorAll('#gvbar button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === MODE); });
-  if (GV && MODE === 'bo') { main.innerHTML = veBo(); return; }
   if (GV && MODE === 'nguon') { main.innerHTML = veNguon(); return; }
   m = h.match(/^cd([123])(?:\/([\w-]+))?$/);
   if (GV && MODE === 'cay') { main.innerHTML = veCay(m && m[2] && SEC[m[2]] ? m[2] : ''); return; }
@@ -289,7 +288,7 @@ function hien() {
   dv.querySelector('.in').innerHTML = '<span class="dem">' + (cur + 1) + ' / ' + DS.length + '</span><h2>' + esc(GV ? x.f : x.t) + '</h2>' + (x.gc ? '<p class="cap">' + esc(x.gc) + '</p>' : GV ? '' : '<p class="cap">' + esc(x.f) + '</p>') +
     '<dl><dt>Loại</dt><dd>' + (x.tag || LOAI[x.l]) + (x.mh ? ' (hình minh họa)' : '') + '</dd><dt>Nguồn</dt><dd>' + esc(x.n) + '</dd>' + (GV ? '<dt>Mã</dt><dd><span class="ma">' + x.id + '</span></dd>' : '') + '</dl>' +
     '<div class="acts">' + (x.d ? '<a href="' + x.s + '" download>⬇ Tải về</a>' : '') + '<button type="button" id="dvFs">⛶ Toàn màn hình</button>' +
-    (GV ? '<button type="button" id="dvPick">' + (BO.indexOf(x.id) >= 0 ? '✓ Trong bộ của tôi' : '+ Thêm vào bộ của tôi') + '</button>' : '') + '</div>' + (x.d ? '' : '<span class="dem">Học liệu này chỉ xem trực tuyến, không tải về.</span>');
+    '</div>' + (x.d ? '' : '<span class="dem">Học liệu này chỉ xem trực tuyến, không tải về.</span>');
   dv.querySelector('#dvFs').onclick = function () { var m = dv.querySelector('.md'); try { (m.requestFullscreen || m.webkitRequestFullscreen).call(m); } catch (e) {} };
   var pk = dv.querySelector('#dvPick'); if (pk) pk.onclick = function () { var k = BO.indexOf(x.id); if (k >= 0) BO.splice(k, 1); else BO.push(x.id); luuBo(); hien(); };
 }
