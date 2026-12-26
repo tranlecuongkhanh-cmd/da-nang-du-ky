@@ -310,6 +310,9 @@ function veBang() {
 
 /* ---------- mở đúng thẻ theo địa chỉ ---------- */
 var h = location.hash.slice(1);
+/* Giáo viên: không có Nhiệm vụ nhí và Hộ chiếu (chỉ dành cho học sinh) */
+if (GV) document.querySelectorAll('#tabs [data-v="nv"], #tabs [data-v="hc"]').forEach(function (b) { b.remove(); });
+if (GV && (h === 'nv' || h === 'hc')) h = 'tc';
 if (/^tc-\d$/.test(h)) { xem('tc'); moChuDe(+h.slice(3) - 1); } else if (['nv', 'hc', 'bl'].indexOf(h) >= 0) xem(h);
 </script>
 </body>
