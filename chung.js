@@ -39,6 +39,7 @@ var DNK = (function () {
       : '<a class="acclogin" href="index.html#dang-nhap">Đăng nhập</a>';
     var trang = (location.pathname.split('/').pop() || 'index.html'), ve = window.DNK_VE || VE[trang];
     var veNui = /^chu-de-\d\.html$/.test(trang); // trong bài học: Quay lại về thẳng sảnh ba ngọn núi
+    if (veNui) { document.documentElement.setAttribute('data-ql-tat', ''); var cu = document.querySelector('.dnk-ql'); if (cu) cu.remove(); }
     var nutVe = p && trang !== 'sanh.html' && trang !== 'index.html' ? (veNui ? '<a class="ve" href="chu-de.html">‹ Quay lại</a>' : '<a class="ve" href="#" data-ql>‹ Quay lại</a>') : '';
     var h = '<header class="top"><a class="brand" href="index.html" title="Về trang chủ"><img src="mascot.webp" alt=""><span>Đà Nẵng<b>Du Ký</b></span></a>' + nutVe + '<span class="sp"></span>' + acc + '</header>';
     (box || document.body).insertAdjacentHTML('afterbegin', h);
