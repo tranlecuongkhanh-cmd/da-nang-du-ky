@@ -62,6 +62,7 @@ html[data-role=gv] .gvbox { display: block; }
 .send { margin-top: 10px; font-size: .95rem; color: var(--muted); }
 @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .topic { flex-wrap: wrap; } .topic img { width: 64px; height: 52px; } .topic div { flex: 1 1 calc(100% - 80px); } .topic .btn { margin-left: 76px; } .head { gap: 10px; } .head img { width: 64px; } }
+.quiz.ngoai .qbody { padding: 0; } .quiz.ngoai .q { width: 100%; height: 100%; } .kt-khung { width: 100%; height: 100%; min-height: calc(100vh - 80px); border: 0; display: block; }
 .lopnote { margin: 6px 0 0; font-weight: 600; color: var(--teal); }
 </style>
 <script src="quay-lai.js"></script>
@@ -90,7 +91,7 @@ html[data-role=gv] .gvbox { display: block; }
 </div>
 <script src="chung.js"></script>
 <script src="firebase-cau-hinh.js"></script>
-<script src="tai-khoan.js?v=20261226m"></script>
+<script src="tai-khoan.js?v=20261226p"></script>
 <script>
 DNK.header('kiem-tra.html');
 var esc = DNK.esc;
@@ -119,11 +120,19 @@ var BO = {
       { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'kcn-hoa-cam', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 1 },
       { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'my-khe', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 2 },
       { q: 'Hình ảnh này thuộc ngành kinh tế nào?', img: 'tau-thuyen', o: ['Nông nghiệp', 'Công nghiệp', 'Du lịch', 'Kinh tế biển'], a: 3 } ] }
+  ] },
+  /* Chủ đề 2: 10 thử thách của cả chủ đề, làm trong khung bài tập của Chủ đề 2 */
+  cd2: { t: 'Chủ đề 2 · Lịch sử và văn hóa truyền thống', img: 'card-c2', ngoai: 'chude2.html?nhung=1&kt=1&v=20261226p#luyen-tap', trang: 'chu-de-2.html', parts: [
+    { t: 'Lễ hội truyền thống', link: ['2-1-1', 'Lễ hội và nghệ thuật dân gian'], qs: ['matchImg', 'tf'] },
+    { t: 'Nghệ thuật dân gian', link: ['2-1-1', 'Lễ hội và nghệ thuật dân gian'], qs: ['q4'] },
+    { t: 'Ẩm thực và trang phục', link: ['2-1-3', 'Ẩm thực đặc sản'], qs: ['q5', 'q6'] },
+    { t: 'Danh nhân và di tích', link: ['2-2', 'Bảo tàng ảo danh nhân và di tích'], qs: ['matchText', 'q8', 'q9'] },
+    { t: 'Ôn tập văn hóa quê hương', link: ['2-1-1', 'Văn hóa truyền thống'], qs: ['q10', 'q11'] }
   ] }
 };
 var TOPICS = [
   ['cd1', 'Chủ đề 1', 'Thiên nhiên và con người Đà Nẵng', 'card-c1', '17 câu · khoảng 10 phút'],
-  ['cd2', 'Chủ đề 2', 'Lịch sử và văn hóa truyền thống', 'card-c2', 'Đang chuyển sang khu này – tạm làm ở trang luyện tập', 'chude2.html?nhung=1#luyen-tap'],
+  ['cd2', 'Chủ đề 2', 'Lịch sử và văn hóa truyền thống', 'card-c2', '10 thử thách · khoảng 20 phút'],
   ['cd3', 'Chủ đề 3', 'Di sản và thắng cảnh quê hương', 'card-c3', 'Đang soạn']
 ];
 var PH = DNK.phien() || {}, lop = PH.lop || null, tenEl = document.getElementById('ten');
@@ -166,7 +175,13 @@ document.getElementById('xoa').onclick = function () { twice(this, 'Bấm lần 
 var quiz = document.getElementById('quiz'), qEl = document.getElementById('q'), foot = document.getElementById('qfoot'), S = null;
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function start(id) {
-    var B = BO[id], list = [];
+  var B = BO[id], list = [];
+  if (B.ngoai) {
+    S = { id: id, B: B, ngoai: true };
+    document.getElementById('qtt').textContent = 'Bài kiểm tra · ' + B.t.split(' · ')[0]; document.getElementById('qno').textContent = ''; document.getElementById('qpr').style.width = '0';
+    qEl.innerHTML = '<iframe class="kt-khung" src="' + B.ngoai + '" title="Bài kiểm tra ' + esc(B.t) + '" allow="fullscreen; autoplay"></iframe>'; foot.innerHTML = '';
+    quiz.classList.add('on', 'ngoai'); document.body.style.overflow = 'hidden'; return;
+  }
   B.parts.forEach(function (p, pi) { p.qs.forEach(function (q) { list.push({ pi: pi, q: q }); }); });
   // giữ thứ tự các phần, xáo câu trong từng phần
   var byPart = B.parts.map(function (_, pi) { return shuffle(list.filter(function (x) { return x.pi === pi; })); });
@@ -194,6 +209,12 @@ function pick(j) {
   document.getElementById('nx').onclick = function () { S.i++; if (S.i < S.list.length) show(); else done(); };
   document.getElementById('nx').focus();
 }
+window.addEventListener('message', function (e) {
+  var d = e.data; if (!d || d.dnk !== 'kt-xong' || !S || !S.ngoai || S.id !== d.cd) return;
+  var f = d.first || {}; S.right = S.B.parts.map(function (p) { return p.qs.filter(function (k) { return f[k]; }).length; });
+  S.list = []; S.B.parts.forEach(function (p) { p.qs.forEach(function (k) { S.list.push(k); }); });
+  quiz.classList.remove('ngoai'); done();
+});
 function done() {
   var tong = S.list.length, dung = S.right.reduce(function (a, b) { return a + b; }, 0);
   var rec = { at: Date.now(), dung: dung, tong: tong, p: S.right.slice() };
@@ -204,7 +225,7 @@ function done() {
   var pose = dung === tong ? 'rong-vui' : dung >= tong * .7 ? 'rong-chao' : 'rong-ngac-nhien';
   qEl.innerHTML = '<div class="res"><img src="anh-cd1/' + pose + '.webp" alt=""><div class="big">' + diem(rec) + '<small style="font-size:.35em"> điểm</small></div><p style="font-size:1.15rem;margin:6px 0">Em làm đúng ' + dung + '/' + tong + ' câu · Lần làm thứ ' + lan + '</p>' +
     (lan > 1 ? '<div style="text-align:left;margin-top:14px">' + cmpTable(S.id) + '</div>' : '<p class="muted">Đây là kết quả lần 1, được lưu lại để so sánh với các lần sau.</p>') +
-    (weak.length ? '<div class="rv card" style="padding:14px 18px"><b>Em nên ôn lại:</b><ul style="margin:6px 0 0;line-height:1.7">' + weak.map(function (p) { return '<li>' + esc(p.t) + ' – <a href="chu-de-1.html#' + p.link[0] + '">' + esc(p.link[1]) + ' ›</a></li>'; }).join('') + '</ul></div>' : '') +
+    (weak.length ? '<div class="rv card" style="padding:14px 18px"><b>Em nên ôn lại:</b><ul style="margin:6px 0 0;line-height:1.7">' + weak.map(function (p) { return '<li>' + esc(p.t) + ' – <a href="' + (S.B.trang || 'chu-de-1.html') + '#' + p.link[0] + '">' + esc(p.link[1]) + ' ›</a></li>'; }).join('') + '</ul></div>' : '') +
     '<p class="send" id="send"></p></div>';
   foot.innerHTML = '<button class="btn ghost" type="button" id="again">Làm lại</button><button class="btn teal" type="button" id="close">Về Hồ sơ học tập</button>';
   document.getElementById('again').onclick = function () { start(S.id); };
@@ -221,7 +242,7 @@ function sendResult(rec, lan) {
     .then(function () { el.textContent = '✔ Đã gửi kết quả về lớp ' + lop.ten + '.'; })
     .catch(function () { el.textContent = 'Chưa gửi được kết quả (máy chưa có mạng hoặc trang đang chạy ở bản xem thử). Kết quả vẫn được lưu trên máy này.'; });
 }
-function closeQuiz() { quiz.classList.remove('on'); document.body.style.overflow = ''; paintTopics(); paintHoso(); }
+function closeQuiz() { quiz.classList.remove('on', 'ngoai'); if (S && S.ngoai) qEl.innerHTML = ''; document.body.style.overflow = ''; paintTopics(); paintHoso(); }
 document.getElementById('qx').onclick = function () { if (!S || S.i === 0 || S.i >= S.list.length) closeQuiz(); else twice(this, 'Bấm lần nữa để thoát (không lưu)', closeQuiz); };
 document.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) start(g.dataset.go); });
 paintTopics(); paintHoso();

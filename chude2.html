@@ -5652,15 +5652,15 @@ var PR = {
   ],
   // Câu 1: nối ảnh lễ hội với đặc điểm
   matchImg: { q: 'Em hãy nối mỗi lễ hội với đặc điểm của lễ hội đó.',
-    L: [['lh-quan-the-am', 'a', 'Lễ hội Quán Thế Âm'], ['lh-ba-phuong-chao', 'b', 'Lễ hội Bà Phường Chào'], ['lh-co-ba', 'c', 'Lễ rước Cộ Bà Chợ Được'], ['lh-muc-dong', 'd', 'Lễ hội Mục đồng làng Phong Lệ']],
-    R: [['a', 'Diễn ra tại danh thắng Ngũ Hành Sơn'], ['b', 'Tưởng nhớ vị nữ thần, ngày 25 tháng Hai âm lịch ở xã Vu Gia'], ['c', 'Rước cộ vào tháng Giêng âm lịch ở xã Thăng An'], ['d', 'Các em nhỏ chăn trâu được tôn vinh']] },
+    L: [['lh-cn-le-cung', 'a', 'Lễ hội Cầu Ngư'], ['lh-dt-xuat-phat', 'b', 'Lễ hội Đua thuyền'], ['lh-qta-le-ruoc', 'c', 'Lễ hội Quán Thế Âm'], ['lh-md-dat-trau', 'd', 'Lễ hội Mục đồng làng Phong Lệ']],
+    R: [['a', 'Ngư dân thờ cá Ông, cầu mong ra khơi bình an'], ['b', 'Sôi nổi nhất vào dịp Quốc khánh 2/9 trên sông Hàn'], ['c', 'Diễn ra tại danh thắng Ngũ Hành Sơn'], ['d', 'Các em nhỏ chăn trâu được tôn vinh']] },
   // Câu 2: đúng – sai về nhiều lễ hội
   tfQ: 'Chọn Đúng hoặc Sai cho từng nhận định về các lễ hội ở Đà Nẵng.',
   tf: [
     ['Lễ hội Cầu Ngư gắn với tục thờ cá Ông của ngư dân các làng biển.', true, 'Ngư dân tôn kính cá Ông như vị thần che chở khi ra khơi.'],
     ['Đua thuyền thường diễn ra trên các con sông ở vùng núi cao.', false, 'Đua thuyền diễn ra trên các dòng sông, vùng biển ở đồng bằng và ven biển, như sông Hàn.'],
     ['Lễ hội đình làng là dịp tưởng nhớ các vị tiền hiền có công lập làng.', true, 'Người dân tri ân tiền hiền và cầu mong làng xóm bình yên.'],
-    ['Bà Phường Chào là vị nữ thần được triều Nguyễn sắc phong.', true, 'Lễ hội Bà Phường Chào tổ chức vào ngày 25 tháng Hai âm lịch.'],
+    ['Hò bả trạo được biểu diễn trong Lễ hội Cầu Ngư.', true, 'Các con trạo cầm mái chèo, vừa hò vừa diễn cảnh chèo thuyền ra khơi.'],
     ['Lễ hội Quán Thế Âm Ngũ Hành Sơn là Di sản văn hoá phi vật thể quốc gia.', true, 'Lễ hội diễn ra tại danh thắng Ngũ Hành Sơn.'],
     ['Lễ hội pháo hoa quốc tế Đà Nẵng (DIFF) là lễ hội truyền thống có từ lâu đời.', false, 'DIFF là lễ hội hiện đại, tổ chức bên bờ sông Hàn.']
   ],
@@ -5669,6 +5669,10 @@ var PR = {
     L: [['Thoại Ngọc Hầu', 'a', 'dn-thoai-ngoc-hau'], ['Phan Châu Trinh', 'b', 'dn-phan-chau-trinh'], ['Nguyễn Tri Phương', 'c', 'dn-nguyen-tri-phuong'], ['Thái Phiên', 'd', 'dn-thai-phien']],
     R: [['a', 'Khai hoang, lập làng, đào kênh Thoại Hà và kênh Vĩnh Tế ở phương Nam'], ['b', 'Khởi xướng phong trào Duy Tân "Khai dân trí, chấn dân khí, hậu dân sinh"'], ['c', 'Chỉ huy quân dân chống liên quân Pháp – Tây Ban Nha năm 1858'], ['d', 'Cùng Trần Cao Vân lãnh đạo khởi nghĩa của Việt Nam Quang phục hội năm 1916']] }
 };
+/* Hồ sơ học tập: bài kiểm tra tổng hợp tất cả thử thách của Chủ đề 2 (mở bằng ?kt=1) */
+var KT2 = /[?&]kt=1/.test(location.search);
+if (KT2) PR.steps = [{ t: 'intro' }, { t: 'matchImg', no: 'Câu 1' }, { t: 'tf', no: 'Câu 2' }, { t: 'q4', no: 'Câu 3' }, { t: 'q5', no: 'Câu 4' }, { t: 'q6', no: 'Câu 5' },
+  { t: 'matchText', no: 'Câu 6' }, { t: 'q8', no: 'Câu 7' }, { t: 'q9', no: 'Câu 8' }, { t: 'q10', no: 'Câu 9' }, { t: 'q11', no: 'Câu 10' }, { t: 'finish' }];
 var PR_LINK = {
   matchImg: ['Các lễ hội truyền thống ở Đà Nẵng', '2-1-1', 0],
   tf: ['Các lễ hội ở Đà Nẵng', '2-1-1', 0],
@@ -5683,7 +5687,7 @@ var PR_LINK = {
 };
 var PR_TALK = [
   ['chao', 'Chào các bạn! Chúng mình vừa đi hội, nghe bài chòi, ăn mì Quảng và gặp các danh nhân của quê hương rồi đó!'],
-  ['kinh-lup', 'Bây giờ, mình có 2 câu hỏi để xem các bạn còn nhớ được những gì nhé.'],
+  ['kinh-lup', KT2 ? 'Đây là bài kiểm tra cả chủ đề, gồm 10 câu tổng hợp các thử thách mà các bạn đã gặp trong bài học.' : 'Bây giờ, mình có 2 câu hỏi để xem các bạn còn nhớ được những gì nhé.'],
   ['ngac-nhien', 'Có câu nối, câu kéo thả, mâm cỗ xoay, câu mặc đồ cho ma-nơ-canh và cả ô chữ bí mật. Làm xong, các bạn nhớ bấm "Kiểm tra" nha!'],
   ['vui', 'Lỡ sai cũng đừng lo, mình sẽ chỉ cho các bạn chỗ cần ôn lại. Sẵn sàng chưa nào? Bắt đầu thôi!']
 ];
@@ -6890,6 +6894,7 @@ function prRender() {
       '<button class="wu-btn talk-skip" type="button" data-act="skip">Bỏ qua ›</button></div>';
   } else if (S.t === 'finish') {
     body = window.prResultsCD ? prResultsCD() : prResultsHTML();
+    if (KT2 && !pr.ktGui) { pr.ktGui = 1; try { var f = {}; PR.steps.forEach(function (x) { if (x.no) f[x.t] = pr.first[x.t] === true; }); window.parent.postMessage({ dnk: 'kt-xong', cd: 'cd2', first: f }, '*'); } catch (e) {} }
   } else if (pr.rv) {
     body = prReviewHTML(S);
   } else {
@@ -8101,7 +8106,7 @@ speakBtn.addEventListener('click', function () {
 
 // mở bài theo đường dẫn (#1-2-1...) hoặc mặc định là KHÁM PHÁ
 var start = (location.hash || '').slice(1);
-function boot() { openLesson(byId[start] ? start : 'khoi-dong'); lastSize = slidesEl.clientWidth + 'x' + slidesEl.clientHeight; }
+function boot() { if (KT2) start = 'luyen-tap'; openLesson(byId[start] ? start : 'khoi-dong'); lastSize = slidesEl.clientWidth + 'x' + slidesEl.clientHeight; }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
 </script>
 <script>
@@ -8186,7 +8191,7 @@ html.che-do-choi #choi .bc-rieng .c2-sb { height: 100%; overflow: auto; }
   };
 })();
 </script>
-<script src="tro-choi/trang-phuc/js/ma-no-canh-3d.js?v=20261226n" defer></script>
-<script src="nhung.js?v=20261226n"></script>
+<script src="tro-choi/trang-phuc/js/ma-no-canh-3d.js?v=20261226p" defer></script>
+<script src="nhung.js?v=20261226p"></script>
 </body>
 </html>
