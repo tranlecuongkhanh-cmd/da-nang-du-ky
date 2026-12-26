@@ -244,11 +244,9 @@ function xongHet() { return NG.every(function (n) { var c = demNg(n.id); return 
 function veKhamPha() {
   $('.main').classList.add('kp');
   side.innerHTML = '<div class="card"><p class="huong" id="huong">Chọn một ngành, rồi bấm vào từng điểm trên bản đồ để tìm hiểu.</p><div class="ngs" id="ngs"></div></div>'
-    + '<div><button type="button" class="mo-tt" id="moTT"></button><div style="text-align:center"><button type="button" class="xem-thu" id="xemThu">Mở thử thách luôn (để giáo viên xem thử)</button></div></div>';
+    + '<div><button type="button" class="mo-tt" id="moTT"></button></div>';
   veNgs(); capNhatNut();
   $('#moTT').onclick = function () { if (xongHet()) vaoThuThach(); };
-  $('#xemThu').onclick = vaoThuThach;
-  try { var ph = JSON.parse(localStorage.getItem('dnk-phien') || 'null'); if (!ph || ph.vaitro !== 'gv') $('#xemThu').hidden = true; } catch (e) { $('#xemThu').hidden = true; }
   if (ngDang) chonNg(ngDang);
 }
 function veNgs() {
