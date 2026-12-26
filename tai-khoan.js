@@ -63,7 +63,25 @@ var TK = (function () {
     return ready().then(function () { var c = db.collection('lop').doc(chuan(ma)).collection('bang'); return (tatCa ? c : c.where('duyet', '==', 1)).get(); })
       .then(function (q) { var a = []; q.forEach(function (d) { var x = d.data(); x.id = d.id; x.at = x.at && x.at.toMillis ? x.at.toMillis() : 0; a.push(x); }); a.sort(function (x, y) { return y.at - x.at; }); return a; });
   }
+  /* Hồ sơ học sinh: chỉ số thứ tự + các dấu hộ chiếu (không có họ tên) */
+  function guiDau(ma, stt, dau) {
+    var d = {}; Object.keys(dau || {}).forEach(function (k) { if (/^[a-z0-9-]{1,20}$/.test(k) && typeof dau[k] === 'number') d[k] = dau[k]; });
+    return ready().then(function () { return db.collection('lop').doc(chuan(ma)).collection('hoso').doc(String(+stt)).set({ stt: +stt, dau: d, at: firebase.firestore.FieldValue.serverTimestamp() }); });
+  }
+  function hoSo(ma) {
+    return ready().then(function () { return db.collection('lop').doc(chuan(ma)).collection('hoso').get(); })
+      .then(function (q) { var a = []; q.forEach(function (d) { var x = d.data(); x.at = x.at && x.at.toMillis ? x.at.toMillis() : 0; a.push(x); }); return a; });
+  }
+  function dongBoDau() {
+    try {
+      var p = JSON.parse(localStorage.getItem('dnk-phien') || 'null');
+      if (!co() || !p || p.vaitro === 'gv' || !p.lop || !p.stt) return Promise.resolve(false);
+      var k = 'dnk-dau-' + p.lop.ma + '-' + p.stt, d = JSON.parse(localStorage.getItem(k) || '{}'), sig = JSON.stringify(d);
+      if (!Object.keys(d).length || localStorage.getItem(k + '-gui') === sig) return Promise.resolve(false);
+      return guiDau(p.lop.ma, p.stt, d).then(function () { localStorage.setItem(k + '-gui', sig); return true; }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
   function suaBai(ma, id, doi) { return ready().then(function () { return db.collection('lop').doc(chuan(ma)).collection('bang').doc(id).update(doi); }); }
   function xoaBai(ma, id) { return ready().then(function () { return db.collection('lop').doc(chuan(ma)).collection('bang').doc(id).delete(); }); }
-  return { co: co, ready: ready, nguoiDung: nguoiDung, dangNhapGV: dangNhapGV, dangXuat: dangXuat, kiemMaLop: kiemMaLop, taoLop: taoLop, dsLop: dsLop, xoaLop: xoaLop, guiKetQua: guiKetQua, ketQua: ketQua, guiBai: guiBai, bangLop: bangLop, suaBai: suaBai, xoaBai: xoaBai, chuan: chuan };
+  return { co: co, ready: ready, nguoiDung: nguoiDung, dangNhapGV: dangNhapGV, dangXuat: dangXuat, kiemMaLop: kiemMaLop, taoLop: taoLop, dsLop: dsLop, xoaLop: xoaLop, guiKetQua: guiKetQua, ketQua: ketQua, guiBai: guiBai, bangLop: bangLop, suaBai: suaBai, guiDau: guiDau, hoSo: hoSo, dongBoDau: dongBoDau, xoaBai: xoaBai, chuan: chuan };
 })();

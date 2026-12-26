@@ -90,7 +90,7 @@ html[data-role=gv] .gvbox { display: block; }
 </div>
 <script src="chung.js"></script>
 <script src="firebase-cau-hinh.js"></script>
-<script src="tai-khoan.js"></script>
+<script src="tai-khoan.js?v=20261226m"></script>
 <script>
 DNK.header('kiem-tra.html');
 var esc = DNK.esc;
@@ -229,6 +229,8 @@ function toHoso() { if (location.hash === '#ho-so') { var h = document.getElemen
 addEventListener('hashchange', function () { location.reload(); }); setTimeout(toHoso, 300);
 (function () { var P = DNK.phien() || {}, n = document.getElementById('lopNote'); if (!n || P.vaitro === 'gv') return;
   n.textContent = P.lop ? 'Lớp ' + P.lop.ten + ' · kết quả được gửi cho thầy cô.' : 'Kết quả lưu trên máy này. Vào lớp bằng mã lớp để gửi kết quả cho thầy cô.'; })();
+
+try { if (window.TK && TK.dongBoDau) TK.dongBoDau(); } catch (e) {}
 </script>
 </body>
 </html>

@@ -129,7 +129,7 @@ h2.sec small { font: 600 .95rem var(--font-b); color: var(--muted); }
   </section>
 </div>
 <script src="firebase-cau-hinh.js"></script>
-<script src="tai-khoan.js"></script>
+<script src="tai-khoan.js?v=20261226m"></script>
 <script src="chung.js"></script>
 <script>
 DNK.header('trai-nghiem.html');
@@ -183,7 +183,8 @@ var DAU = [['bai-bien', '🏖', 'Bãi biển xanh', 'c1'], ['san-loai', '🐒', 
 var DANH = { c1: 'Nhà thám hiểm núi rừng – sông biển', c2: 'Người giữ hồn lễ hội', c3: 'Sứ giả di sản' };
 var KD = 'dau' + (LOP ? '-' + LOP.ma + '-' + PH.stt : ''), KN = 'nv' + (LOP ? '-' + LOP.ma + '-' + PH.stt : '');
 function dau() { return DNK.get(KD, {}); }
-function dongDau(id) { var d = dau(); if (!d[id]) { d[id] = Date.now(); DNK.set(KD, d); } }
+function dongDau(id) { var d = dau(); if (!d[id]) { d[id] = Date.now(); DNK.set(KD, d); } guiDau(); }
+function guiDau() { try { if (window.TK && TK.dongBoDau) TK.dongBoDau(); } catch (e) {} }
 function esc(s) { return DNK.esc(s == null ? '' : s); }
 
 /* ---------- chuyển thẻ ---------- */
@@ -283,7 +284,7 @@ function veHC() {
     THEMES.map(function (t) {
       var ds = DAU.filter(function (x) { return x[3] === t.id; }), du = ds.every(function (x) { return d[x[0]]; });
       return '<div class="nhom"><b>' + t.ten + (du ? '<em>🏅 Danh hiệu: ' + DANH[t.id] + '</em>' : '') + '</b><div class="daus">' + ds.map(function (x) { return '<div class="dau' + (d[x[0]] ? ' co' : '') + '"><div><span>' + x[1] + '</span>' + x[2] + '</div></div>'; }).join('') + '</div></div>';
-    }).join('') + '<p style="margin-top:14px;font-size:.85rem">Hộ chiếu lưu trên máy em đang dùng.</p>';
+    }).join('') + '<p style="margin-top:14px;font-size:.85rem">' + (LOP ? 'Dấu của em được gửi về cho thầy cô theo số thứ tự, không kèm họ tên.' : 'Hộ chiếu lưu trên máy em đang dùng.') + '</p>'; guiDau();
 }
 
 /* ---------- Bảng lớp mình ---------- */
@@ -310,6 +311,7 @@ function veBang() {
 
 /* ---------- mở đúng thẻ theo địa chỉ ---------- */
 var h = location.hash.slice(1);
+guiDau();
 /* Giáo viên: không có Nhiệm vụ nhí và Hộ chiếu (chỉ dành cho học sinh) */
 if (GV) document.querySelectorAll('#tabs [data-v="nv"], #tabs [data-v="hc"]').forEach(function (b) { b.remove(); });
 if (GV && (h === 'nv' || h === 'hc')) h = 'tc';
